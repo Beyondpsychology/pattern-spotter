@@ -143,16 +143,7 @@ export default function QuestionForm({
         )}
       </div>
       <p className="eyebrow text-base mb-2 text-center">
-        What you write here is private. It&apos;s processed by Anthropic&apos;s Claude AI only to generate your reading, never stored, and never seen by us. See our{" "}
-        <a
-          href="https://beyondpsychology.eu/privacy-policy/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline"
-        >
-          privacy policy
-        </a>
-        .
+        What you write here is private. It is used only to generate your reading, never stored, and never seen by us.
       </p>
       <p className={`text-xs text-dark/45 text-center max-w-md mx-auto ${voiceSupported ? "mb-2" : "mb-8"}`}>
         Answer in whatever language feels natural — your reading itself always comes back in English.
@@ -205,6 +196,18 @@ export default function QuestionForm({
         >
           Save my answers as a text file
         </button>
+        <p className="text-xs text-dark/40 text-center mt-6 max-w-md mx-auto">
+          Processed by Anthropic&apos;s Claude AI to generate your reading. See our{" "}
+          <a
+            href="https://beyondpsychology.eu/privacy-policy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline"
+          >
+            privacy policy
+          </a>
+          .
+        </p>
       </form>
     </div>
   );
