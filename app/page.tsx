@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Sparkles, Plus, Minus } from "lucide-react";
+import { Sparkles, Plus, Minus, Star } from "lucide-react";
 import { CRISIS_TEXT, DISCLAIMER_TEXT, AI_DISCLOSURE_TEXT } from "@/lib/legal";
 import { trackViewContent } from "@/lib/metaPixel";
 import { MEMBERSHIP_URL } from "@/lib/products";
@@ -139,6 +139,12 @@ const PS2_STYLES = `
         .ps2-faq-body { padding: 0 0 22px; font-size: 14.5px; color: #4a453c; line-height: 1.65; max-width: 620px; }
 
         .ps2-footer-note { text-align: center; padding: 32px 24px; font-size: 12px; color: #9a9284; }
+
+        .ps2-feat-stars { display: flex; justify-content: center; gap: 4px; color: var(--mint-btn); margin-bottom: 24px; }
+        .ps2-feat-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 24px; line-height: 1.5; color: var(--dark); text-align: center; margin: 0; }
+        @media (min-width: 768px) { .ps2-feat-quote { font-size: 28px; } }
+        .ps2-feat-quote strong { font-style: normal; font-weight: 700; }
+        .ps2-feat-name { margin: 24px 0 0; text-align: center; font-family: 'Open Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.04em; color: var(--dark); opacity: 0.6; text-transform: uppercase; }
 
         .ps2-announce { background: var(--mint-btn); color: #fff; text-align: center; padding: 12px 20px; font-size: 13px; font-weight: 600; line-height: 1.4; }
         .ps2-announce a { color: #fff; text-decoration: underline; font-weight: 700; }
@@ -280,6 +286,21 @@ export default function PatternSpotterSalespageV2() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* FEATURED REVIEW */}
+      <section className="ps2-section" style={{ background: "var(--mint)" }}>
+        <div className="ps2-container" style={{ maxWidth: 740 }}>
+          <div className="ps2-feat-stars">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} size={20} fill="currentColor" strokeWidth={0} />
+            ))}
+          </div>
+          <p className="ps2-feat-quote">
+            &quot;Thank you for this! <strong>The results put tears in my eyes.</strong> It felt very personal and safe. Easy to use, and I liked the feature where you choose what fits best.&quot;
+          </p>
+          <p className="ps2-feat-name">— A Pattern Spotter reader</p>
         </div>
       </section>
 
@@ -521,6 +542,17 @@ export default function PatternSpotterSalespageV2() {
               Beyond Psychology membership
             </a>
             , with unlimited readings and guided sessions to help you work with what you discover.
+          </p>
+        </div>
+      </section>
+
+      {/* GUARANTEE */}
+      <section className="ps2-section cream">
+        <div className="ps2-container" style={{ maxWidth: 640 }}>
+          <p className="ps2-eyebrow">No risk</p>
+          <h2 className="ps2-h2 ps2-h center">Not what you hoped for?</h2>
+          <p className="ps2-p" style={{ textAlign: "center" }}>
+            If your reading doesn&apos;t land, or doesn&apos;t feel like it&apos;s actually you, email us within 7 days and we&apos;ll refund it, no questions asked. You have nothing to lose by finding out.
           </p>
         </div>
       </section>
