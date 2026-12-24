@@ -1,11 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  Frown, AlertTriangle, HelpCircle, CloudRain,
-  Sparkles, Heart, Sunrise, CheckCircle2,
-  ArrowRight, Check, Plus, Minus, Star,
-} from "lucide-react";
+import { Sparkles, Plus, Minus } from "lucide-react";
 import { CRISIS_TEXT, DISCLAIMER_TEXT, AI_DISCLOSURE_TEXT } from "@/lib/legal";
 import { trackViewContent } from "@/lib/metaPixel";
 import { MEMBERSHIP_URL } from "@/lib/products";
@@ -13,48 +9,22 @@ import { MEMBERSHIP_URL } from "@/lib/products";
 const MYRTHE_PHOTO_URL =
   "https://beyondpsychology.eu/wp-content/uploads/2025/07/Myrthe-team-photo-3.png";
 
-const painCards = [
-  { icon: Frown, title: "Something keeps not working, and you've tried everything", body: "A business that almost grows and then stalls. A relationship pattern you keep rebuilding under a new name." },
-  { icon: AlertTriangle, title: "A fear showed up that doesn't match the moment", body: "Suddenly scared of flying, of driving, of losing someone, and you can't quite explain why now." },
-  { icon: HelpCircle, title: "You keep playing the same role with the same people", body: "Around your parents, your family, certain old friends, you become a version of yourself you thought you'd outgrown." },
-  { icon: CloudRain, title: "You already know the word for it, but naming it hasn't changed anything", body: "You've read the books, done the therapy, and you can still feel it running." },
-];
-
-const shiftCards = [
-  { icon: Sparkles, title: "You know what you actually want", body: "Not what you've talked yourself into accepting, clearly enough to act on it." },
-  { icon: Heart, title: "You stop feeling like a guest in your own life", body: "You're in the room, in the decision, in the conversation, as yourself." },
-  { icon: Sunrise, title: "You see exactly where the pattern still has grip", body: "You stop being surprised by the moments you go small." },
-  { icon: CheckCircle2, title: "You understand why you built it, without shame", body: "The pattern made sense when it started. Seeing that clearly changes what it means about you." },
-];
-
-const steps = [
-  { title: "Describe the situation you keep finding yourself in", body: "A recurring moment where you hold back, shrink, perform, or act against what you actually want." },
-  { title: "Name what you tell yourself about why you do it", body: "The story you've been carrying, so the tool can show you what's underneath it." },
-  { title: "Name where you first learned this was the safest way to be", body: "A memory, a person, a period, whatever comes to mind first." },
-  { title: "Choose what feels most true, then receive your reading", body: "Pick the explanation that lands, even if it stings, then get five sections back, sent to your inbox as a PDF too." },
-  { title: "Use the practice to try, then run it again with new information", body: "Each pass goes deeper. Different situations, different layers, the same pattern seen from a new angle." },
-];
-
-const quickTestimonials = [
-  "The pattern spotter helped me get to the core of a wound I could not lay my finger on myself. Really helpful! I love how easy this is. Thank you!",
-  "The story I might be telling myself really resonated. A beautiful insight came out of it.",
-  "You don't get the feeling you did something wrong, but you do get complete honesty.",
-];
-
-const objections = [
-  { q: "I've done therapy, read all the books, journaled for years. Why would this be any different?", a: "Everything you've tried asked you to do more. This doesn't ask you to fix anything. It shows you what's been happening." },
-  { q: "What if I've been performing for so long I don't even know what's real about me anymore?", a: "That's exactly the state this was built for. You describe what you keep doing, the reading builds the picture from there." },
-  { q: "I'm scared that if I look at this, I'll have to blow up the life I've built.", a: "Seeing the pattern doesn't force you to do anything. It gives you back the ability to choose." },
-  { q: "What if the problem really is that I'm too sensitive or too needy?", a: "Sensitivity and neediness are labels you put on a response that made complete sense given what happened. The Pattern Spotter doesn't confirm the story that something is wrong with you. It shows you where the response came from and what it was protecting. That's not a character flaw. That's a pattern, and patterns can be seen." },
+const receiveItems = [
+  { label: "The pattern", body: "A description of what you keep doing and what it may help you avoid, protect, or preserve." },
+  { label: "Where it came from", body: "A way to understand how you may have learned this response and why it made sense at the time." },
+  { label: "Where it's still running", body: "The places it may be shaping how you relate, what you ask for, what you put off, or what you assume will happen next." },
+  { label: "Where you have a say", body: "The part you can begin to work with, even when what another person does is outside your control." },
+  { label: "A practice to try", body: "One specific thing to pay attention to or do differently the next time you catch yourself in the pattern." },
 ];
 
 const faqs = [
-  { q: "How does the Pattern Spotter actually work?", a: "You answer five questions, choose which explanation feels most true, and get five sections back: the pattern, where it came from, where it's still running, where you're less of a victim than you think, and a practice to try. Each section sits in its own card with a copy button, and you also get the whole thing as a PDF, downloadable on the spot and emailed to you." },
-  { q: "Is this AI?", a: "Yes — the Pattern Spotter is powered by AI, built on Myrthe's own clinical framework and the exact methodology she uses in real sessions, not a general-purpose chatbot. It's not a back-and-forth conversation: you answer five questions and get one structured reading built from them, and it's not a replacement for therapy." },
-  { q: "Is this private? Who sees what I type in?", a: "We ask for your email to give you your reading, that's it. What you write is used only to generate it." },
-  { q: "Do I need to answer in English?", a: "No — answer in whatever language feels natural, we'll understand it. Your reading itself always comes back in English." },
-  { q: "What does it cost?", a: "Answering the five questions and seeing your possible patterns is free. Once your reading is ready to reveal, unlocking it is €27 for a pack of 5 readings." },
-  { q: "Can I run it more than once?", a: "Yes — one pack gives you 5 readings to come back to later, any time you want to go deeper: different situations, different layers, the same pattern seen from a new angle." },
+  { q: "What if I already know what my pattern is?", a: "Bring the situation where knowing hasn't helped you understand why you still do it. You might know you pull away when someone wants to get closer. A reading can help you look at what you expect would happen if you stayed in that conversation, and why pulling away might feel like your only option in the moment." },
+  { q: "Is this AI? Who puts the reading together?", a: "Yes. Pattern Spotter uses AI to generate a structured reading from your answers and the explanation you choose. I built it around my psychological framework and Unshame Yourself, so the way it looks at shame, attachment, and coping comes from my work. You can consider what resonates and take the reading back into your own life to see where it fits." },
+  { q: "What if I don't know where it started?", a: "Begin with what you know. Describe the situation as it happens now, what you notice yourself doing, and what you usually tell yourself about it. You can be honest about what you're unsure of." },
+  { q: "What can I bring to a reading?", a: "One situation you genuinely want to understand. It might be about a partner, your family, a friendship, your work, or a step you keep putting off. The more clearly you can picture one moment, the more your reading has to work with." },
+  { q: "What happens after I get my reading?", a: "You can read it at your own pace and try the practice it suggests. If it brings up something else you want to explore, you can use another of your five readings. Your report also points you toward guided somatic sessions if you'd like to work more directly with what came up." },
+  { q: "Who can see what I share?", a: "We ask for your email so we can send you your reading, that's it. Your answers are processed by Anthropic's Claude AI only to generate the reading itself, never stored, and never seen by us. The finished reading is saved so you can come back to it, and a PDF copy is emailed to you." },
+  { q: "Can I get Pattern Spotter through the membership?", a: "Yes. You can buy five readings here for €27 as a one-time purchase. Beyond Psychology members get unlimited readings while their membership is active, along with guided somatic sessions and other tools to work with what they discover." },
 ];
 
 function FaqItem({ item }: { item: { q: string; a: string } }) {
@@ -143,20 +113,6 @@ const PS2_STYLES = `
         .ps2-stat-num { font-family: 'Abril Fatface', serif; font-size: 30px; color: var(--mint-btn); margin-bottom: 4px; }
         .ps2-stat-label { font-size: 13px; color: #4a453c; }
 
-        .ps2-grid2 { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
-        @media (min-width: 640px) { .ps2-grid2 { grid-template-columns: 1fr 1fr; } }
-
-        .ps2-card {
-          background: #fff; border-radius: 16px; padding: 24px;
-          box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-        }
-        .ps2-icon-chip {
-          width: 42px; height: 42px; border-radius: 10px; background: rgba(212,228,224,0.6);
-          display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: var(--dark);
-        }
-        .ps2-card-title { font-weight: 700; font-size: 16px; margin: 0 0 8px; color: var(--dark); }
-        .ps2-card-body { font-size: 14px; line-height: 1.6; color: #4a453c; margin: 0; }
-
         .ps2-steps { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
         .ps2-step { display: flex; gap: 20px; padding: 24px 0; border-top: 1px solid rgba(44,53,53,0.12); }
         .ps2-step:last-child { border-bottom: 1px solid rgba(44,53,53,0.12); }
@@ -164,31 +120,16 @@ const PS2_STYLES = `
         .ps2-step-title { font-weight: 700; font-size: 17px; margin: 0 0 6px; color: var(--dark); }
         .ps2-step-body { font-size: 14.5px; color: #4a453c; margin: 0; line-height: 1.6; }
 
-        .ps2-checklist { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
-        .ps2-check-item { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; line-height: 1.6; }
-        .ps2-check-icon { color: var(--lavender); flex-shrink: 0; margin-top: 2px; }
-
         .ps2-testimonial {
           background: #fff; border-radius: 16px; padding: 28px; margin-top: 20px;
           box-shadow: 0 4px 14px rgba(0,0,0,0.05);
-        }
-        .ps2-testimonial-placeholder {
-          text-align: center; padding: 40px 24px; border-radius: 16px;
-          border: 1.5px dashed rgba(44,53,53,0.25); color: #8a8073; font-style: italic; margin-top: 20px;
         }
 
         .ps2-price-box { text-align: center; margin-top: 32px; }
         .ps2-price-strike { font-size: 15px; color: rgba(245,240,232,0.55); text-decoration: line-through; margin-bottom: 4px; }
         .ps2-price-big { font-family: 'Abril Fatface', serif; font-size: 56px; margin: 8px 0 24px; }
 
-        .ps2-founder-wrap { display: flex; flex-direction: column; gap: 32px; align-items: center; }
-        @media (min-width: 768px) { .ps2-founder-wrap { flex-direction: row; align-items: flex-start; } }
-        .ps2-founder-photo { width: 220px; height: 220px; border-radius: 16px; object-fit: cover; flex-shrink: 0; }
-        .ps2-signature { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 28px; margin-top: 20px; color: var(--dark); }
-
-        .ps2-obj-card { background: #fff; border-radius: 16px; padding: 22px; margin-top: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
-        .ps2-obj-q { font-weight: 700; font-size: 15px; color: var(--dark); margin-bottom: 10px; }
-        .ps2-obj-a { font-size: 14.5px; color: #4a453c; line-height: 1.6; }
+        .ps2-signature { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; margin: 0 0 4px; color: var(--cream); }
 
         .ps2-faq-item { border-bottom: 1px solid rgba(44,53,53,0.15); }
         .ps2-faq-head {
@@ -202,41 +143,6 @@ const PS2_STYLES = `
         .ps2-announce { background: var(--mint-btn); color: #fff; text-align: center; padding: 12px 20px; font-size: 13px; font-weight: 600; line-height: 1.4; }
         .ps2-announce a { color: #fff; text-decoration: underline; font-weight: 700; }
         @media (min-width: 768px) { .ps2-announce { font-size: 14px; } }
-
-        .ps2-phones { display: flex; flex-direction: column; gap: 48px; margin-top: 48px; align-items: center; }
-        @media (min-width: 860px) { .ps2-phones { flex-direction: row; justify-content: center; align-items: flex-start; gap: 24px; } }
-        .ps2-phone-col { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 240px; }
-        .ps2-phone-num { font-family: 'Abril Fatface', serif; font-size: 14px; color: var(--lavender); letter-spacing: 0.1em; margin-bottom: 14px; }
-        .ps2-phone-frame { width: 200px; height: 406px; background: var(--dark); border-radius: 34px; padding: 10px; box-shadow: 0 20px 44px rgba(44,53,53,0.2); position: relative; flex-shrink: 0; }
-        .ps2-phone-notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 60px; height: 16px; background: var(--dark); border-radius: 0 0 10px 10px; z-index: 2; }
-        .ps2-phone-screen { width: 100%; height: 100%; background: #fff; border-radius: 24px; overflow: hidden; padding: 24px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
-        .ps2-phone-title { font-weight: 700; font-size: 16px; color: var(--dark); margin: 16px 0 4px; }
-        .ps2-phone-body { font-size: 13.5px; color: #4a453c; line-height: 1.55; }
-
-        .ps2-mock-field { text-align: left; border: 1.5px solid rgba(44,53,53,0.14); border-radius: 8px; padding: 8px 10px; }
-        .ps2-mock-label { display: block; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--lavender); margin-bottom: 4px; }
-        .ps2-mock-text { display: block; font-size: 11px; color: #4a453c; line-height: 1.4; }
-        .ps2-mock-text.short { width: 60%; }
-        .ps2-mock-btn { margin-top: auto; background: var(--mint-btn); color: #fff; text-align: center; border-radius: 6px; padding: 9px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-
-        .ps2-mock-option { text-align: left; border: 1.5px solid rgba(44,53,53,0.14); border-radius: 8px; padding: 10px; font-size: 11px; color: #4a453c; line-height: 1.4; display: flex; gap: 8px; align-items: flex-start; }
-        .ps2-mock-option.is-selected { border-color: var(--lavender); background: rgba(128,123,183,0.08); }
-        .ps2-mock-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(44,53,53,0.3); flex-shrink: 0; margin-top: 1px; }
-        .ps2-mock-option.is-selected .ps2-mock-dot { border-color: var(--lavender); background: var(--lavender); }
-
-        .ps2-mock-result { text-align: left; border-radius: 8px; background: #fafaf7; padding: 10px; position: relative; padding-left: 16px; }
-        .ps2-mock-result::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; background: var(--lavender); border-radius: 2px; }
-        .ps2-mock-result-h { font-size: 11px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
-        .ps2-mock-result-line { height: 6px; border-radius: 3px; background: rgba(44,53,53,0.12); margin-bottom: 5px; }
-
-        .ps2-quote-photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 3px solid var(--peach); display: block; margin: 0 auto; }
-        .ps2-quote-name { font-size: 12.5px; letter-spacing: 0.04em; color: rgba(255,255,255,0.75); text-align: center; margin: 14px 0 0; }
-
-        .ps2-teaser-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 36px; }
-        @media (min-width: 760px) { .ps2-teaser-grid { grid-template-columns: repeat(3, 1fr); } }
-        .ps2-teaser-card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
-        .ps2-teaser-stars { display: flex; gap: 2px; margin-bottom: 12px; color: var(--mint-btn); }
-        .ps2-teaser-quote { font-size: 14.5px; line-height: 1.6; color: #4a453c; font-style: italic; margin: 0; }
 
         .ps2-hero-grid { display: flex; flex-direction: column; gap: 56px; align-items: center; }
         @media (min-width: 900px) { .ps2-hero-grid { flex-direction: row; align-items: center; gap: 48px; } }
@@ -270,11 +176,40 @@ const PS2_STYLES = `
         .ps2-hero-sparkle--1 { top: -6px; right: 34%; width: 24px; height: 24px; }
         .ps2-hero-sparkle--2 { bottom: -28px; left: -10px; width: 18px; height: 18px; color: #fff; opacity: 0.8; }
 
-        .ps2-feat-stars { display: flex; justify-content: center; gap: 4px; color: var(--mint-btn); margin-bottom: 24px; }
-        .ps2-feat-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 24px; line-height: 1.5; color: var(--dark); text-align: center; margin: 0; }
-        @media (min-width: 768px) { .ps2-feat-quote { font-size: 28px; } }
-        .ps2-feat-quote strong { font-style: normal; font-weight: 700; }
-        .ps2-feat-name { margin: 24px 0 0; text-align: center; font-family: 'Open Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.04em; color: var(--dark); opacity: 0.6; text-transform: uppercase; }
+        .ps2-scene { margin-top: 36px; }
+        .ps2-scene:first-of-type { margin-top: 44px; }
+        .ps2-scene-lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.4; color: var(--dark); margin: 0 0 6px; }
+        @media (min-width: 768px) { .ps2-scene-lead { font-size: 25px; } }
+
+        .ps2-sauce-lines { margin: 36px 0 44px; text-align: center; }
+        .ps2-sauce-line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.5; color: var(--cream); margin: 0; }
+        @media (min-width: 768px) { .ps2-sauce-line { font-size: 27px; } }
+
+        .ps2-letter-highlight { font-style: italic; font-weight: 700; color: var(--dark); }
+
+        .ps2-portrait-wrap { display: flex; flex-direction: column; align-items: center; }
+        @media (min-width: 768px) {
+          .ps2-portrait-wrap { flex-direction: row-reverse; align-items: center; justify-content: center; gap: 56px; }
+          .ps2-portrait-wrap .ps2-quote { text-align: left; margin: 0; }
+          .ps2-portrait-wrap .ps2-p { text-align: left; margin-left: 0; margin-right: 0; }
+        }
+        .ps2-portrait-byline { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+        @media (min-width: 768px) { .ps2-portrait-byline { flex-direction: column; align-items: flex-start; margin-top: 0; flex-shrink: 0; } }
+        .ps2-portrait-photo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--peach); flex-shrink: 0; }
+        @media (min-width: 768px) { .ps2-portrait-photo { width: 180px; height: 180px; border-width: 4px; } }
+        .ps2-portrait-name { font-size: 13px; color: rgba(255,255,255,0.75); margin: 0; line-height: 1.5; }
+
+        .ps2-sample-grid { display: flex; flex-direction: column; gap: 40px; margin-top: 44px; }
+        @media (min-width: 900px) { .ps2-sample-grid { flex-direction: row; align-items: flex-start; gap: 56px; } }
+        .ps2-sample-text { flex: 1 1 55%; }
+        .ps2-sample-image { flex: 1 1 45%; }
+        .ps2-sample-image img { width: 100%; border-radius: 10px; box-shadow: 0 20px 44px rgba(26,18,8,0.18); display: block; }
+        .ps2-sample-line { font-weight: 700; color: var(--dark); margin: 0 0 8px; }
+
+        .ps2-howit-grid { display: flex; flex-direction: column; gap: 40px; margin-top: 44px; }
+        @media (min-width: 860px) { .ps2-howit-grid { flex-direction: row; align-items: flex-start; gap: 28px; } }
+        .ps2-howit-col { flex: 1; }
+        .ps2-howit-img { width: 100%; border-radius: 12px; box-shadow: 0 16px 36px rgba(26,18,8,0.15); display: block; margin-bottom: 20px; }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -297,7 +232,7 @@ export default function PatternSpotterSalespageV2() {
         </p>
       </div>
 
-      {/* HERO */}
+      {/* 1. HERO */}
       <section className="ps2-section lavender hero-pad" style={{ position: "relative" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -308,14 +243,14 @@ export default function PatternSpotterSalespageV2() {
         <div className="ps2-container" style={{ maxWidth: 1080 }}>
           <div className="ps2-hero-grid">
             <div className="ps2-hero-text">
-              <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>Introducing The Pattern Spotter</p>
+              <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>The Pattern Spotter</p>
               <h1 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>Discover the pattern that&apos;s subconsciously running your life.</h1>
               <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 20 }}>
-                Want someone to finally see the pattern that keeps you stuck, instead of piecing it together yourself from years of therapy, books, and journaling that only ever showed you part of it? That&apos;s exactly what the Pattern Spotter does.
+                Have you ever wanted someone to put into words what you&apos;ve spent years trying to understand about yourself, so clearly that you think, <em>Oh. That&apos;s exactly what&apos;s been happening.</em> That&apos;s what I built Pattern Spotter for. Bring me the situation you keep coming back to, and get a personal reading that shows you what you may have been too close to see.
               </p>
               <div className="ps2-cta-wrap">
-                <a href="/tool" className="ps2-btn on-mint">Yes, I want to see my pattern</a>
-                <p className="ps2-cta-subtext">€27 for 5 readings. Instant access, no account needed. Five questions, five sections back. Built by a psychologist. Sent to your inbox as a PDF.</p>
+                <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
+                <p className="ps2-cta-subtext">€27 for five personalized readings · One-time purchase · Instant access</p>
               </div>
               <div className="ps2-stat-grid">
                 <div className="ps2-stat-card"><div className="ps2-stat-num">€27</div><div className="ps2-stat-label">5 readings</div></div>
@@ -348,385 +283,271 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
-      {/* FEATURED REVIEW */}
-      <section className="ps2-section" style={{ background: "var(--mint)" }}>
-        <div className="ps2-container" style={{ maxWidth: 740 }}>
-          <div className="ps2-feat-stars">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} size={20} fill="currentColor" strokeWidth={0} />
-            ))}
-          </div>
-          <p className="ps2-feat-quote">
-            &quot;Thank you for this! <strong>The results put tears in my eyes.</strong> It felt very personal and safe. Easy to use, and I liked the feature where you choose what fits best.&quot;
-          </p>
-          <p className="ps2-feat-name">— A Pattern Spotter reader</p>
-        </div>
-      </section>
-
-      {/* THE STRUGGLE */}
+      {/* 2. THE PROBLEM */}
       <section className="ps2-section white">
         <div className="ps2-container">
           <p className="ps2-eyebrow" style={{ textAlign: "left" }}>Real talk</p>
-          <h2 className="ps2-h2 ps2-h">You know something is off. You just can't name it.</h2>
-          <p className="ps2-p">And until you can name it, nothing actually changes.</p>
-          <p className="ps2-p">Maybe it's the business that won't grow no matter what you try. Maybe it's a fear that showed up out of nowhere and doesn't seem to match the moment. Maybe it's the same role you keep playing with your parents, no matter how much distance you've put between you.</p>
-          <p className="ps2-p" style={{ fontWeight: 700, color: "var(--dark)" }}>This is probably closer to your reality than you'd expect:</p>
+          <h2 className="ps2-h2 ps2-h">You know you do it. You still don&apos;t quite know why.</h2>
 
-          <div className="ps2-grid2">
-            {painCards.map((c, i) => (
-              <div className="ps2-card" key={i}>
-                <div className="ps2-icon-chip"><c.icon size={20} /></div>
-                <p className="ps2-card-title">{c.title}</p>
-                <p className="ps2-card-body">{c.body}</p>
-              </div>
-            ))}
+          <div className="ps2-scene">
+            <p className="ps2-scene-lead">You want someone to come closer.</p>
+            <p className="ps2-p">Then they ask how you really feel and you say you&apos;re tired.</p>
+          </div>
+          <div className="ps2-scene">
+            <p className="ps2-scene-lead">You know what the next step is in your business.</p>
+            <p className="ps2-p">Every time you get close to taking it, you find something else that needs your attention first.</p>
+          </div>
+          <div className="ps2-scene">
+            <p className="ps2-scene-lead">You go home to see your family and hear yourself laughing at something that hurts.</p>
+            <p className="ps2-p">You only realize how angry you are on the way home.</p>
           </div>
 
-          <p className="ps2-p" style={{ textAlign: "center", fontStyle: "italic", marginTop: 40, color: "var(--dark)" }}>&quot;You&apos;re not broken. You&apos;re just still inside a pattern you haven&apos;t been able to see.&quot;</p>
-          <p className="ps2-p" style={{ textAlign: "center" }}>That&apos;s exactly what the Pattern Spotter gives you: the name of the pattern, where it came from, and where it&apos;s still running.</p>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Find my pattern</a>
-          </div>
+          <p className="ps2-p" style={{ marginTop: 36 }}>
+            You might already have a name for what you do. A lot of the people who sit down with me do. They&apos;ve read about it, talked about it, and can describe what happens in remarkable detail. Then it happens again, and they&apos;re left wondering how something they understand so well can still have such a hold on them.
+          </p>
+          <p className="ps2-p">
+            When someone tells me about a pattern like that, I&apos;m interested in the moment just before they do the familiar thing. Something is about to be felt, shown, asked for, or risked. Then they laugh, get busy, go quiet, or turn their attention to what someone else needs.
+          </p>
+
+          <p className="ps2-quote" style={{ color: "var(--dark)", marginTop: 44, marginBottom: 20 }}>
+            What would they have had to feel if they hadn&apos;t done that?
+          </p>
+          <p className="ps2-p" style={{ textAlign: "center" }}>Sometimes the answer changes the whole story.</p>
         </div>
       </section>
 
-      {/* WHY THIS EXISTS */}
+      {/* 3. SECRET SAUCE */}
       <section className="ps2-section dark">
         <div className="ps2-container">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="ps2-quote-photo" src={MYRTHE_PHOTO_URL} alt="Myrthe Glasbergen" />
-          <p className="ps2-quote-name">Myrthe Glasbergen, Founder &amp; Psychologist</p>
-          <p className="ps2-quote" style={{ color: "var(--cream)", marginTop: 28 }}>
-            Because I can see the whole architecture of a pattern within minutes, sitting across from someone, I built a way to give you that same reading,{" "}
-            <span className="ps2-quote-highlight">without needing me in the room</span>.
+          <h2 className="ps2-h2 ps2-h center" style={{ color: "var(--cream)" }}>I can usually tell within the first few minutes.</h2>
+
+          <div className="ps2-sauce-lines">
+            <p className="ps2-sauce-line">The sentence that stops halfway.</p>
+            <p className="ps2-sauce-line">The laugh after something that hurt.</p>
+            <p className="ps2-sauce-line">The apology nobody asked for.</p>
+          </div>
+
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
+            Someone sits across from me, and before they&apos;ve said much of anything, I already sense where the pattern lives. The way a sentence stops halfway. The small laugh right after something that clearly wasn&apos;t funny. The apology that arrives before anyone asked for one.
           </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 560, marginLeft: "auto", marginRight: "auto", marginTop: 28 }}>
-            Answer five questions and get the reading I&apos;d give you if you were sitting across from me: honest, precise, and kind. You finally see why you do what you do, where it started, and why it made complete sense. Not because something is wrong with you, because there never was, but because you had to learn this pattern to stay safe.
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
+            Those moments tell me a lot. I can hear where someone starts editing themselves, what happens when they get close to saying what they want, and how quickly they turn their attention back to the person in front of them. I&apos;m listening for what they&apos;ve learned about staying close to people, what they&apos;ve learned to feel ashamed of, and what they&apos;ve had to do to get by.
           </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 560, marginLeft: "auto", marginRight: "auto", marginTop: 16 }}>
-            Discover your Pattern Spotter, finally understand yourself on a deeper level, and get the knowledge to truly start changing your life.
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
+            I also want to know what&apos;s happening between them and the other person now. There&apos;s a reason speaking freely with a friend can feel very different from speaking freely with someone who decides whether you keep your job. The people and circumstances you depend on are part of what I&apos;m trying to understand.
           </p>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">See my pattern</a>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
+            A woman once told me she&apos;d spent twenty years in therapy. About twenty-five minutes into our first conversation, she told me how seen she felt. I&apos;d put words to the thing she&apos;d been struggling to explain. Another woman, who worked in a senior management role, told me how much it meant to hear someone describe what she was going through in words that felt like hers.
+          </p>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
+            That&apos;s the part of my work I wanted to build into Pattern Spotter. I wanted you to be able to bring something you&apos;re living through and get back what I&apos;d want to say to you if I were sitting across from you, hearing your story and seeing the connection you&apos;re too close to see.
+          </p>
+          <p className="ps2-quote" style={{ color: "var(--cream)", marginTop: 36, marginBottom: 36 }}>
+            I can&apos;t see my own blind spots either, by the way. I need a mirror outside my own head, too.
+          </p>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
+            I wrote about the way shame, attachment, and adaptation become patterns in <em>Unshame Yourself</em>. Pattern Spotter uses that framework and the way I work with it to turn your answers into a reading you can sit with, keep, and come back to.
+          </p>
+
+          <div style={{ textAlign: "center", marginTop: 32 }}>
+            <p className="ps2-signature">Myrthe Glasbergen, MSc.</p>
+            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.65)", margin: 0 }}>Psychologist, author of Unshame Yourself, and founder of Beyond Psychology</p>
           </div>
         </div>
       </section>
 
-      {/* QUICK TESTIMONIALS TEASER */}
+      {/* 4. TRANSFORMATION */}
       <section className="ps2-section cream">
-        <div className="ps2-container" style={{ maxWidth: 940 }}>
-          <p className="ps2-eyebrow">Already helped many</p>
-          <h2 className="ps2-h2 ps2-h center">What people are saying</h2>
-          <div className="ps2-teaser-grid">
-            {quickTestimonials.map((t, i) => (
-              <div className="ps2-teaser-card" key={i}>
-                <div className="ps2-teaser-stars">
-                  {Array.from({ length: 5 }).map((_, j) => (
-                    <Star key={j} size={15} fill="currentColor" strokeWidth={0} />
-                  ))}
-                </div>
-                <p className="ps2-teaser-quote">&quot;{t}&quot;</p>
-              </div>
-            ))}
-          </div>
+        <div className="ps2-container" style={{ maxWidth: 620 }}>
+          <h2 className="ps2-h2 ps2-h center">I thought I was afraid of losing connection.</h2>
+          <p className="ps2-p">
+            For a long time, I thought of myself as anxiously attached. I knew how much it affected me when I felt someone pulling away. I wanted closeness, and I spent a lot of time thinking about what might make it feel more secure.
+          </p>
+          <p className="ps2-p">
+            Then I began to notice what I did when closeness asked something of me. When a conversation needed me to say what I actually felt. When being understood meant letting someone see something I&apos;d rather keep to myself.{" "}
+            <span className="ps2-letter-highlight">I could be deeply afraid of losing the connection and avoid the very conversations that would have made it more real.</span>
+          </p>
+          <p className="ps2-p">
+            Once I saw that, I had something different to work with. I could begin to notice the moments when I wanted someone to come closer and was also holding something back. I could ask myself what I was waiting for them to understand, and what I hadn&apos;t actually told them.
+          </p>
+          <p className="ps2-p">
+            That discovery gave me somewhere to go. I could spend all evening trying to work out how someone felt about me. Or I could notice the one sentence I hadn&apos;t said, and get curious about what it would cost me to let them hear it.
+          </p>
+          <p className="ps2-p">
+            That&apos;s what I want a reading to open up for you. You might feel relief at finally seeing why something has been so hard. You might also spot a moment where you have a little more say in what happens next than you&apos;d realized.
+          </p>
         </div>
       </section>
 
-      {/* HOW IT WORKS / 3 PHONES */}
+      {/* 5. HOW IT WORKS */}
       <section className="ps2-section white">
-        <div className="ps2-container" style={{ maxWidth: 980 }}>
+        <div className="ps2-container" style={{ maxWidth: 1040 }}>
           <p className="ps2-eyebrow">How it works</p>
-          <h2 className="ps2-h2 ps2-h center">From five questions to your full pattern, in three steps</h2>
-          <div className="ps2-phones">
-            <div className="ps2-phone-col">
-              <span className="ps2-phone-num">STEP 01</span>
-              <div className="ps2-phone-frame">
-                <div className="ps2-phone-notch" />
-                <div className="ps2-phone-screen">
-                  <div className="ps2-mock-field">
-                    <span className="ps2-mock-label">Situation</span>
-                    <span className="ps2-mock-text">The same thing keeps happening when I...</span>
-                  </div>
-                  <div className="ps2-mock-field">
-                    <span className="ps2-mock-label">The story</span>
-                    <span className="ps2-mock-text short">I tell myself it&apos;s because...</span>
-                  </div>
-                  <div className="ps2-mock-field">
-                    <span className="ps2-mock-label">Where it started</span>
-                    <span className="ps2-mock-text short">I think it started when...</span>
-                  </div>
-                  <div className="ps2-mock-btn">Continue</div>
-                </div>
-              </div>
-              <p className="ps2-phone-title">Fill in your story</p>
-              <p className="ps2-phone-body">Answer five short questions about the situation you keep finding yourself in.</p>
+          <h2 className="ps2-h2 ps2-h center">Bring one situation. See what&apos;s been happening underneath it.</h2>
+          <div className="ps2-howit-grid">
+            <div className="ps2-howit-col">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="ps2-howit-img" src="/salespage/step-question.png" alt="Answering one of the five questions in the Pattern Spotter" />
+              <p className="ps2-step-title">1. Tell me what keeps happening.</p>
+              <p className="ps2-step-body">Answer five questions about a situation you&apos;d like to understand. It could be something you do in relationships, a decision you keep putting off, or a reaction that surprises you every time it happens.</p>
             </div>
-
-            <div className="ps2-phone-col">
-              <span className="ps2-phone-num">STEP 02</span>
-              <div className="ps2-phone-frame">
-                <div className="ps2-phone-notch" />
-                <div className="ps2-phone-screen">
-                  <div className="ps2-mock-option">
-                    <span className="ps2-mock-dot" />
-                    <span>You learned to go quiet to stay safe around conflict.</span>
-                  </div>
-                  <div className="ps2-mock-option is-selected">
-                    <span className="ps2-mock-dot" />
-                    <span>You learned your needs were too much, so you stopped voicing them.</span>
-                  </div>
-                  <div className="ps2-mock-option">
-                    <span className="ps2-mock-dot" />
-                    <span>You learned love was conditional on being easy.</span>
-                  </div>
-                  <div className="ps2-mock-btn">See my reading</div>
-                </div>
-              </div>
-              <p className="ps2-phone-title">Choose what resonates</p>
-              <p className="ps2-phone-body">Pick the explanation that actually lands, even if it stings.</p>
+            <div className="ps2-howit-col">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="ps2-howit-img" src="/salespage/step-hypothesis.png" alt="Choosing the explanation that feels most true" />
+              <p className="ps2-step-title">2. See which explanation feels closest.</p>
+              <p className="ps2-step-body">You&apos;ll see different ways of understanding what might be happening. Choose the one that fits your experience best. Sometimes the difference between two explanations is the thing worth paying attention to.</p>
             </div>
-
-            <div className="ps2-phone-col">
-              <span className="ps2-phone-num">STEP 03</span>
-              <div className="ps2-phone-frame">
-                <div className="ps2-phone-notch" />
-                <div className="ps2-phone-screen">
-                  <div className="ps2-mock-result">
-                    <div className="ps2-mock-result-h">The pattern</div>
-                    <div className="ps2-mock-result-line" style={{ width: "92%" }} />
-                    <div className="ps2-mock-result-line" style={{ width: "80%" }} />
-                    <div className="ps2-mock-result-line" style={{ width: "60%" }} />
-                  </div>
-                  <div className="ps2-mock-result">
-                    <div className="ps2-mock-result-h">Where it started</div>
-                    <div className="ps2-mock-result-line" style={{ width: "85%" }} />
-                    <div className="ps2-mock-result-line" style={{ width: "70%" }} />
-                  </div>
-                  <div className="ps2-mock-result">
-                    <div className="ps2-mock-result-h">Where it&apos;s still running</div>
-                    <div className="ps2-mock-result-line" style={{ width: "88%" }} />
-                  </div>
-                </div>
-              </div>
-              <p className="ps2-phone-title">Get your pattern in full</p>
-              <p className="ps2-phone-body">Five sections back: the pattern, its origin, and where it&apos;s still running.</p>
+            <div className="ps2-howit-col">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="ps2-howit-img" src="/salespage/step-reading.png" alt="Part of a finished Pattern Spotter reading" />
+              <p className="ps2-step-title">3. Read what comes back to you.</p>
+              <p className="ps2-step-body">You&apos;ll get a personal reading that brings together the pattern, how it might have formed, where it&apos;s still showing up, and what you can try when you notice it again. A copy comes to your inbox as a PDF.</p>
             </div>
           </div>
           <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">See my pattern</a>
+            <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
           </div>
         </div>
       </section>
 
-      {/* WHAT SHIFTS */}
-      <section className="ps2-section cream">
+      {/* 6. PORTRAIT QUOTE INTERLUDE */}
+      <section className="ps2-section dark">
         <div className="ps2-container">
-          <h2 className="ps2-h2 ps2-h center">What shifts when you can finally see the pattern</h2>
-          <div className="ps2-grid2">
-            {shiftCards.map((c, i) => (
-              <div className="ps2-card" key={i}>
-                <div className="ps2-icon-chip"><c.icon size={20} /></div>
-                <p className="ps2-card-title">{c.title}</p>
-                <p className="ps2-card-body">{c.body}</p>
-              </div>
-            ))}
-          </div>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Spot my pattern now</a>
-          </div>
-        </div>
-      </section>
-
-      {/* STEPS */}
-      <section className="ps2-section white">
-        <div className="ps2-container">
-          <h2 className="ps2-h2 ps2-h center">5 steps to your pattern, named precisely and in full</h2>
-          <p className="ps2-sub">You walk away knowing what the pattern is, where it came from, and where you&apos;re less stuck than you think.</p>
-          <div className="ps2-steps">
-            {steps.map((s, i) => (
-              <div className="ps2-step" key={i}>
-                <div className="ps2-step-num">{String(i + 1).padStart(2, "0")}</div>
-                <div>
-                  <p className="ps2-step-title">{s.title}</p>
-                  <p className="ps2-step-body">{s.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Start spotting for €27</a>
-          </div>
-        </div>
-      </section>
-
-      {/* NOTE FROM MYRTHE */}
-      <section className="ps2-section white">
-        <div className="ps2-container">
-          <h2 className="ps2-h2 ps2-h">A note from Myrthe</h2>
-          <div className="ps2-founder-wrap" style={{ marginTop: 32 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="ps2-founder-photo" src={MYRTHE_PHOTO_URL} alt="Myrthe Glasbergen" />
+          <div className="ps2-portrait-wrap">
             <div>
-              <p className="ps2-p" style={{ fontWeight: 700, color: "var(--dark)" }}>Hey, I&apos;m Myrthe.</p>
-              <p className="ps2-p">I&apos;m a psychologist and the founder of Beyond Psychology. My work is about helping you break free from the systems that kept you small: the family system you grew up in, the attachment patterns and coping strategies you built as a child that made sense then and don&apos;t now, and the wider forces, patriarchy, capitalism, gender conditioning, that reinforced all of it, by unshaming what was never actually wrong with you.</p>
-              <p className="ps2-p">I built the Pattern Spotter because you already know the word for what you do: people-pleasing, fawning, performing. What you don&apos;t have is someone looking at your specific situation and saying clearly, here is your pattern, here is where it came from, and here is the place you&apos;re less stuck than you think.</p>
-              <p className="ps2-p">That&apos;s what the Pattern Spotter gives you. Not soft coaching. Precise, accurate, and without judgment.</p>
-              <p className="ps2-signature">Myrthe</p>
-              <div className="ps2-cta-wrap" style={{ textAlign: "left", marginTop: 24 }}>
-                <a href="/tool" className="ps2-btn on-mint" style={{ width: "auto" }}>I&apos;m ready to see it</a>
-              </div>
+              <p className="ps2-quote" style={{ color: "var(--cream)" }}>
+                There&apos;s a moment in my sessions I love. I put something into words and the person in front of me says,{" "}
+                <span className="ps2-quote-highlight">&quot;Yes. That&apos;s exactly what&apos;s going on inside me.&quot;</span>
+              </p>
+              <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 480, marginLeft: "auto", marginRight: "auto", marginTop: 20 }}>
+                I wanted you to have that moment with Pattern Spotter, too.
+              </p>
+            </div>
+            <div className="ps2-portrait-byline">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="ps2-portrait-photo" src={MYRTHE_PHOTO_URL} alt="Myrthe Glasbergen" />
+              <p className="ps2-portrait-name">
+                Myrthe Glasbergen, MSc.
+                <br />
+                Psychologist &amp; founder of Beyond Psychology
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FOR YOU IF */}
-      <section className="ps2-section cream">
-        <div className="ps2-container">
-          <h2 className="ps2-h2 ps2-h center">This is for you if</h2>
-          <div className="ps2-checklist">
-            {[
-              "Something in your life keeps not working, no matter how many times you rebuild it differently",
-              "A fear or reaction showed up that doesn't seem to match what's actually happening right now",
-              "You become a different version of yourself around certain people, especially family",
-              "You've read the books, done the therapy, and can still feel the pattern running",
-              "You want to know what's actually driving it, not another label",
-            ].map((t, i) => (
-              <div className="ps2-check-item" key={i}>
-                <Check size={18} className="ps2-check-icon" />
-                <span>{t}</span>
+      {/* 7. SHOW WHAT'S INSIDE / SAMPLE READING */}
+      <section className="ps2-section white">
+        <div className="ps2-container" style={{ maxWidth: 1000 }}>
+          <div className="ps2-sample-grid">
+            <div className="ps2-sample-text">
+              <p className="ps2-eyebrow" style={{ textAlign: "left" }}>A reading, in practice</p>
+              <h2 className="ps2-h2 ps2-h">&quot;Why do I keep losing myself in relationships?&quot;</h2>
+              <p className="ps2-p">
+                In one Pattern Spotter reading, the person already knew what they did. They adapted so completely to the person they were with that after a while they missed themselves. They kept wondering whether they truly wanted to be alone or whether they were running away.
+              </p>
+              <p className="ps2-sample-line">Here&apos;s a line from the reading:</p>
+              <p className="ps2-quote" style={{ textAlign: "left", fontSize: 22, margin: "0 0 20px" }}>
+                &quot;The grief and longing you feel in relationships is not confusion. It is the cost you are paying to avoid the moment where you ask someone to stay with you as you actually are.&quot;
+              </p>
+              <p className="ps2-p">
+                There&apos;s a different question in that sentence. Imagine always making room for the other person&apos;s dreams, soothing their fears, becoming the person they&apos;d most want beside them. You can spend years doing that without having to find out what would happen if you brought your own dreams and needs into the relationship and waited to see how they responded.
+              </p>
+              <p className="ps2-p">
+                That changes what you can pay attention to the next time it happens. You might catch the moment you&apos;re about to make their disappointment your responsibility. For a second, you can feel what it would be like to let them have that feeling while you&apos;re still there with your own answer.
+              </p>
+              <p className="ps2-p" style={{ fontStyle: "italic", marginBottom: 0 }}>
+                Your reading will follow your situation. This is an example of how far one familiar question can take you.
+              </p>
+            </div>
+            <div className="ps2-sample-image">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/salespage/sample-pdf-crop.png" alt="A page from an example Pattern Spotter reading" />
+            </div>
+          </div>
+
+          <h3 className="ps2-h2 ps2-h center" style={{ marginTop: 64 }}>What you&apos;ll receive in your reading</h3>
+          <div className="ps2-steps" style={{ maxWidth: 680, marginLeft: "auto", marginRight: "auto" }}>
+            {receiveItems.map((item, i) => (
+              <div className="ps2-step" key={i}>
+                <div>
+                  <p className="ps2-step-title">{item.label}</p>
+                  <p className="ps2-step-body">{item.body}</p>
+                </div>
               </div>
             ))}
-          </div>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Unlock the Pattern Spotter</a>
           </div>
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="ps2-section white">
+      {/* 8. SOCIAL PROOF */}
+      <section className="ps2-section cream">
         <div className="ps2-container">
-          <h2 className="ps2-h2 ps2-h center">What people are saying</h2>
+          <h2 className="ps2-h2 ps2-h center">What readers recognized</h2>
+          <p className="ps2-quote" style={{ color: "var(--dark)", marginTop: 32 }}>
+            &quot;This isn&apos;t something you rush through. I really had to slow down and tune in to feel where it actually came from, especially since the options were so close to each other. There&apos;s so much nuance in how it spots the pattern and what&apos;s underneath it, it&apos;s brilliant. Your voice is woven through the whole thing. And the way it lands softly at the end, with something real to do next, felt really good.&quot;
+          </p>
           <div className="ps2-testimonial">
             <p className="ps2-p" style={{ fontStyle: "italic", marginBottom: 0 }}>&quot;The pattern spotter helped me get to the core of a wound I could not lay my finger on myself. Really helpful! I love how easy this is. Thank you!&quot;</p>
           </div>
           <div className="ps2-testimonial">
-            <p className="ps2-p" style={{ fontStyle: "italic", marginBottom: 0 }}>&quot;Thank you for this! The results put tears in my eyes. It felt very personal and safe. Easy to use, and I liked the feature where you choose what fits best.&quot;</p>
-          </div>
-          <div className="ps2-testimonial">
-            <p className="ps2-p" style={{ fontStyle: "italic", marginBottom: 0 }}>&quot;This isn&apos;t something you rush through. I really had to slow down and tune in to feel where it actually came from, especially since the options were so close to each other. There&apos;s so much nuance in how it spots the pattern and what&apos;s underneath it, it&apos;s brilliant. Your voice is woven through the whole thing. And the way it lands softly at the end, with something real to do next, felt really good.&quot;</p>
-          </div>
-          <div className="ps2-testimonial">
-            <p className="ps2-p" style={{ fontStyle: "italic", marginBottom: 0 }}>&quot;The story I might be telling myself really resonated. A beautiful insight came out of it.&quot;</p>
-          </div>
-          <div className="ps2-testimonial">
             <p className="ps2-p" style={{ fontStyle: "italic", marginBottom: 0 }}>&quot;I was hesitant to trust an AI tool. What I liked is that you get multiple possible answers, two didn&apos;t land, the third did. It&apos;s clearly reasoned, so you can choose the one that actually fits you. I came out of it more self-aware.&quot;</p>
           </div>
-          <div className="ps2-testimonial">
-            <p className="ps2-p" style={{ fontStyle: "italic", marginBottom: 0 }}>&quot;I really love the thorough explanation, and the way it lovingly acknowledges why the pattern developed in the first place.&quot;</p>
-          </div>
-          <div className="ps2-testimonial">
-            <p className="ps2-p" style={{ fontStyle: "italic", marginBottom: 0 }}>&quot;You don&apos;t get the feeling you did something wrong, but you do get complete honesty.&quot;</p>
-          </div>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
-            <p className="ps2-cta-subtext">€27 for 5 readings. Instant access, no account needed. Five questions, five sections back. Built by a psychologist. Sent to your inbox as a PDF.</p>
-          </div>
         </div>
       </section>
 
-      {/* GET IT NOW CTA block */}
-      <section className="ps2-section" style={{ background: "var(--lavender)", color: "#fff" }} id="tool">
+      {/* 9. MAIN OFFER */}
+      <section className="ps2-section lavender" id="tool">
         <div className="ps2-container">
-          <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>You are invited to</p>
-          <h2 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>Get the Pattern Spotter now</h2>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.9)", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}>A psychologist-led session that covers pattern identification, origin tracing, and blind spot mapping costs upward of €150 per hour, and rarely covers all five in one sitting. The Pattern Spotter delivers all five sections in minutes, the moment you answer your questions — no appointment needed.</p>
+          <h2 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>Five chances to look at something you&apos;ve been living with</h2>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.9)", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}>
+            Start with the situation you&apos;d want to tell me about if we sat down together.
+          </p>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.9)", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}>
+            You can use another reading when you notice the same thing happening somewhere you didn&apos;t expect. Or bring a completely different question. The thing you keep putting off. The kind of relationship you keep finding yourself in. The moment you feel yourself going quiet and can&apos;t quite say why.
+          </p>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.9)", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}>
+            A package of three individual sessions with me costs €650. Pattern Spotter gives you five written readings for €27, built from the same way I listen for patterns and put words to what I see.
+          </p>
           <div className="ps2-price-box">
-            <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)", marginBottom: 0 }}>Free to</p>
-            <div className="ps2-price-big">Begin now</div>
-            <a href="/tool" className="ps2-btn on-mint">I am ready</a>
-            <p className="ps2-cta-subtext" style={{ color: "rgba(255,255,255,0.85)" }}>€27 for 5 readings. Instant access, no account needed. Five questions, five sections back. Built by a psychologist. Sent to your inbox as a PDF.</p>
+            <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)", marginBottom: 0 }}>One-time purchase</p>
+            <div className="ps2-price-big">€27</div>
+            <a href="/tool" className="ps2-btn on-mint">Get my five readings</a>
+            <p className="ps2-cta-subtext" style={{ color: "rgba(255,255,255,0.85)" }}>Five personalized readings · Instant access · A PDF of each reading to keep</p>
           </div>
-        </div>
-      </section>
-
-      {/* GUARANTEE */}
-      <section className="ps2-section cream">
-        <div className="ps2-container" style={{ maxWidth: 640 }}>
-          <p className="ps2-eyebrow">No risk</p>
-          <h2 className="ps2-h2 ps2-h center">Not what you hoped for?</h2>
-          <p className="ps2-p" style={{ textAlign: "center" }}>
-            If your reading doesn&apos;t land, or doesn&apos;t feel like it&apos;s actually you, email us within 7 days and we&apos;ll refund it, no questions asked. You have nothing to lose by finding out.
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.75)", fontSize: 13, maxWidth: 480, marginLeft: "auto", marginRight: "auto", marginTop: 40 }}>
+            Pattern Spotter is also included in the{" "}
+            <a href={MEMBERSHIP_URL} target="_blank" rel="noopener noreferrer" style={{ color: "#fff", textDecoration: "underline" }}>
+              Beyond Psychology membership
+            </a>
+            , with unlimited readings and guided sessions to help you work with what you discover.
           </p>
         </div>
       </section>
 
-      {/* EVERY DAY WITHOUT A NAME */}
-      <section className="ps2-section dark">
-        <div className="ps2-container">
-          <h2 className="ps2-h1 ps2-h" style={{ color: "var(--cream)" }}>Every day without a name for it is another day inside it</h2>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(245,240,232,0.8)" }}>
-            Three months from now, without naming this, you are still editing yourself mid-sentence. The pattern doesn&apos;t dissolve on its own. Naming it doesn&apos;t take months. It takes five questions.
-          </p>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Name my pattern</a>
-          </div>
-        </div>
-      </section>
-
-      {/* OBJECTIONS */}
-      <section className="ps2-section cream">
-        <div className="ps2-container">
-          <h2 className="ps2-h2 ps2-h center">Are you ready, even if you&apos;ve tried everything before?</h2>
-          {objections.map((o, i) => (
-            <div className="ps2-obj-card" key={i}>
-              <div className="ps2-obj-q">&quot;{o.q}&quot;</div>
-              <div className="ps2-obj-a">{o.a}</div>
-            </div>
-          ))}
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Get my reading</a>
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT'S INSIDE / lavender RECAP */}
-      <section className="ps2-section lavender">
-        <div className="ps2-container">
-          <h2 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>RECAP: what&apos;s inside</h2>
-          <div className="ps2-checklist" style={{ marginTop: 32 }}>
-            {[
-              "Precise pattern identification: what you do, and what it's costing you now",
-              "Origin tracing: where the pattern came from, and why it was intelligent then",
-              "Blind spot mapping: exactly where it's still running in your life today",
-              "A real lever: the specific place the pattern loses its grip",
-              "A practice to try: one concrete thing to do with what you just saw",
-              "Delivered straight to your inbox as a PDF too, yours to keep",
-            ].map((t, i) => (
-              <div className="ps2-check-item" key={i} style={{ color: "#fff" }}>
-                <Check size={18} style={{ color: "var(--peach)", flexShrink: 0, marginTop: 2 }} />
-                <span>{t}</span>
-              </div>
-            ))}
-          </div>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Yes, I want to see my pattern</a>
-            <p className="ps2-cta-subtext">€27 for 5 readings. Instant access, no account needed. Five questions, five sections back. Built by a psychologist. Sent to your inbox as a PDF.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
+      {/* 10. OBJECTIONS AND FAQ */}
       <section className="ps2-section white">
         <div className="ps2-container">
-          <h2 className="ps2-h2 ps2-h">Do you have questions? Here are some answers.</h2>
+          <h2 className="ps2-h2 ps2-h">Questions you might still have</h2>
           <div style={{ marginTop: 24 }}>
             {faqs.map((f, i) => <FaqItem key={i} item={f} />)}
           </div>
+        </div>
+      </section>
+
+      {/* 11. FINAL CTA */}
+      <section className="ps2-section dark">
+        <div className="ps2-container">
+          <h2 className="ps2-h1 ps2-h" style={{ color: "var(--cream)" }}>Start with the thing you still can&apos;t quite explain.</h2>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(245,240,232,0.8)" }}>
+            You may already know what you usually do. What would it be like to finally understand why that particular moment has so much power over you?
+          </p>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(245,240,232,0.8)" }}>
+            Bring it to Pattern Spotter. I built it for the moment you recognize yourself in a sentence and suddenly see something you&apos;d been missing.
+          </p>
           <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Start my reading</a>
-            <p className="ps2-cta-subtext">€27 for 5 readings. Instant access, no account needed. Five questions, five sections back. Built by a psychologist. Sent to your inbox as a PDF.</p>
+            <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
+            <p className="ps2-cta-subtext">€27 for five personalized readings · One-time purchase · Instant access</p>
           </div>
         </div>
       </section>
