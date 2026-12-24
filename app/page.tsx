@@ -216,7 +216,7 @@ const PS2_STYLES = `
         .ps2-seen-grid { display: flex; flex-direction: column; gap: 24px; margin-top: 44px; }
         @media (min-width: 768px) { .ps2-seen-grid { flex-direction: row; } }
         .ps2-seen-card { flex: 1; padding: 36px 32px; border-top: 4px solid transparent; }
-        .ps2-seen-card--lavender { background: rgba(128,123,183,0.14); border-top-color: var(--lavender); }
+        .ps2-seen-card--lavender { background: var(--mint); border-top-color: var(--lavender); }
         .ps2-seen-card--peach { background: var(--peach); border-top-color: var(--mint-btn); }
         .ps2-seen-card-title { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 24px; line-height: 1.25; color: var(--dark); margin: 0 0 18px; }
         .ps2-seen-card-body { font-size: 16px; line-height: 1.7; color: #4a453c; margin: 0 0 14px; }
