@@ -256,7 +256,7 @@ export default function PatternSpotterSalespageV2() {
               <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>The Pattern Spotter</p>
               <h1 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>Discover the pattern that&apos;s subconsciously running your life.</h1>
               <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 20 }}>
-                Have you ever wanted someone to put into words what you&apos;ve spent years trying to understand about yourself, so clearly that you think, <em>Oh. That&apos;s exactly what&apos;s been happening.</em> That&apos;s what I built Pattern Spotter for. Bring me the situation you keep coming back to, and get a personal reading that shows you what you may have been too close to see.
+                Have you ever wanted someone to put into words what you&apos;ve spent years trying to understand about yourself, so clearly that you think, <em>oh, that&apos;s exactly what&apos;s been happening?</em> That&apos;s what I built Pattern Spotter for. Bring me the situation you keep coming back to, and get a personal reading that shows you what you may have been too close to see.
               </p>
               <div className="ps2-cta-wrap">
                 <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
@@ -346,39 +346,39 @@ export default function PatternSpotterSalespageV2() {
         <div className="ps2-container">
           <h2 className="ps2-h2 ps2-h center" style={{ color: "var(--cream)" }}>I can usually tell within the first few minutes.</h2>
 
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="ps2-sig-photo"
+            src="https://beyondpsychology.eu/wp-content/uploads/2026/05/IMG_8887-2-scaled.jpg"
+            alt="Myrthe Glasbergen"
+            style={{ width: 160, height: 160, marginBottom: 44 }}
+          />
+
           <div className="ps2-sauce-lines">
             <p className="ps2-sauce-line">The sentence that stops halfway.</p>
             <p className="ps2-sauce-line">The laugh after something that hurt.</p>
             <p className="ps2-sauce-line">The apology nobody asked for.</p>
           </div>
 
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="ps2-sig-photo"
-            src="https://beyondpsychology.eu/wp-content/uploads/2026/05/IMG_8887-2-scaled.jpg"
-            alt="Myrthe Glasbergen"
-            style={{ marginBottom: 44 }}
-          />
-
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 580, marginLeft: "auto", marginRight: "auto" }}>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 540, marginLeft: "auto", marginRight: "auto", fontSize: 16, lineHeight: 1.7 }}>
             Someone sits across from me, and before they&apos;ve said much of anything, I already sense where the pattern lives. The way a sentence stops halfway. The small laugh right after something that clearly wasn&apos;t funny. The apology that arrives before anyone asked for one.
           </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 580, marginLeft: "auto", marginRight: "auto" }}>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 540, marginLeft: "auto", marginRight: "auto", fontSize: 16, lineHeight: 1.7 }}>
             Those moments tell me a lot. I can hear where someone starts editing themselves, what happens when they get close to saying what they want, and how quickly they turn their attention back to the person in front of them. I&apos;m listening for what they&apos;ve learned about staying close to people, what they&apos;ve learned to feel ashamed of, and what they&apos;ve had to do to get by.
           </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 580, marginLeft: "auto", marginRight: "auto" }}>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 540, marginLeft: "auto", marginRight: "auto", fontSize: 16, lineHeight: 1.7 }}>
             I also want to know what&apos;s happening between them and the other person now. There&apos;s a reason speaking freely with a friend can feel very different from speaking freely with someone who decides whether you keep your job. The people and circumstances you depend on are part of what I&apos;m trying to understand.
           </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 580, marginLeft: "auto", marginRight: "auto" }}>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 540, marginLeft: "auto", marginRight: "auto", fontSize: 16, lineHeight: 1.7 }}>
             A woman once told me she&apos;d spent twenty years in therapy. About twenty-five minutes into our first conversation, she told me how seen she felt. I&apos;d put words to the thing she&apos;d been struggling to explain. Another woman, who worked in a senior management role, told me how much it meant to hear someone describe what she was going through in words that felt like hers.
           </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 580, marginLeft: "auto", marginRight: "auto" }}>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 540, marginLeft: "auto", marginRight: "auto", fontSize: 16, lineHeight: 1.7 }}>
             That&apos;s the part of my work I wanted to build into Pattern Spotter. I wanted you to be able to bring something you&apos;re living through and get back what I&apos;d want to say to you if I were sitting across from you, hearing your story and seeing the connection you&apos;re too close to see.
           </p>
           <p className="ps2-quote" style={{ color: "var(--cream)", marginTop: 36, marginBottom: 36 }}>
             I can&apos;t see my own blind spots either, by the way. I need a mirror outside my own head, too.
           </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 580, marginLeft: "auto", marginRight: "auto" }}>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 540, marginLeft: "auto", marginRight: "auto", fontSize: 16, lineHeight: 1.7 }}>
             I wrote about the way shame, attachment, and adaptation become patterns in <em>Unshame Yourself</em>. Pattern Spotter uses that framework and the way I work with it to turn your answers into a reading you can sit with, keep, and come back to.
           </p>
 
