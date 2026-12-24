@@ -250,7 +250,7 @@ const PS2_STYLES = `
           .ps2-hero-text .ps2-cta-subtext { margin-left: 0; margin-right: 0; }
           .ps2-hero-text .ps2-divider { margin-left: 0; }
         }
-        .ps2-hero-visual { position: relative; width: 100%; max-width: 420px; flex: 1 1 42%; }
+        .ps2-hero-visual { position: relative; width: 100%; max-width: 420px; flex: 1 1 42%; text-align: center; }
         .ps2-hero-blob { position: absolute; border-radius: 50%; filter: blur(46px); z-index: 0; }
         .ps2-hero-blob--mint { width: 210px; height: 210px; background: var(--mint); opacity: 0.55; top: -36px; left: -30px; }
         .ps2-hero-blob--sand { width: 190px; height: 190px; background: var(--mint-btn); opacity: 0.4; bottom: -24px; right: -24px; }
@@ -260,9 +260,9 @@ const PS2_STYLES = `
         .ps2-hero-photo { position: absolute; z-index: 2; top: -76px; right: 18px; width: 136px; height: 136px; object-fit: cover; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 16px 34px rgba(26,18,8,0.3); transform: rotate(4deg); }
         @media (min-width: 640px) { .ps2-hero-photo { width: 164px; height: 164px; top: -92px; right: 24px; } }
         .ps2-hero-badge {
-          position: absolute; z-index: 2; left: -14px; bottom: 20%; background: #fff; color: var(--dark);
+          position: relative; z-index: 2; margin-top: 24px; background: #fff; color: var(--dark);
           display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 30px;
-          font-size: 12px; font-weight: 700; box-shadow: 0 12px 26px rgba(26,18,8,0.2); transform: rotate(-5deg);
+          font-size: 12px; font-weight: 700; box-shadow: 0 12px 26px rgba(26,18,8,0.2); transform: rotate(-3deg);
           white-space: nowrap;
         }
         .ps2-hero-badge svg { color: var(--mint-btn); flex-shrink: 0; }
