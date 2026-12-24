@@ -213,14 +213,38 @@ const PS2_STYLES = `
         .ps2-quote-left { text-align: left; max-width: none; margin: 32px 0 24px; font-size: 24px; }
         @media (min-width: 768px) { .ps2-quote-left { font-size: 30px; } }
 
-        .ps2-seen-grid { display: flex; flex-direction: column; gap: 40px; margin-top: 44px; }
-        @media (min-width: 768px) { .ps2-seen-grid { flex-direction: row; gap: 64px; } }
-        .ps2-seen-card { flex: 1; padding-top: 24px; border-top: 3px solid transparent; }
-        .ps2-seen-card--lavender { border-top-color: var(--lavender); }
-        .ps2-seen-card--peach { border-top-color: var(--mint-btn); }
-        .ps2-seen-card-title { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 24px; line-height: 1.25; color: var(--dark); margin: 0 0 18px; }
-        .ps2-seen-card-body { font-size: 16px; line-height: 1.7; color: #4a453c; margin: 0 0 14px; }
-        .ps2-seen-card-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 19px; line-height: 1.6; color: var(--dark); margin: 0; }
+        .ps2-seen2 { background: var(--cream); padding: 88px 32px 84px; }
+        .ps2-seen2-inner { max-width: 1040px; margin: 0 auto; }
+        .ps2-seen2-head { text-align: center; margin-bottom: 48px; }
+        .ps2-seen2-eyebrow { display: block; font-weight: 600; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--eyebrow); margin-bottom: 14px; }
+        .ps2-seen2-h2 { font-size: 44px; line-height: 1.15; color: var(--dark); font-weight: 400; }
+        .ps2-seen2-story { display: grid; grid-template-columns: 340px 1fr; background: #fff; border: 1px solid rgba(26,18,8,0.08); border-radius: 16px; overflow: hidden; box-shadow: 0 14px 40px rgba(44,53,53,0.06); }
+        .ps2-seen2-stats { background: var(--lavender); color: var(--cream); padding: 48px 36px; display: flex; flex-direction: column; justify-content: center; gap: 30px; text-align: left; }
+        .ps2-seen2-num { display: block; font-family: 'Abril Fatface', serif; font-size: 76px; line-height: 1; color: var(--cream); }
+        .ps2-seen2-lbl { display: block; margin-top: 8px; font-weight: 600; font-size: 11px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--cream); opacity: 0.92; }
+        .ps2-seen2-sep { width: 36px; height: 1px; background: rgba(246,242,235,0.3); }
+        .ps2-seen2-quote { padding: 52px 52px 48px; text-align: left; }
+        .ps2-seen2-quote-title { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: var(--dark); margin-bottom: 14px; }
+        .ps2-seen2-quote-intro { font-size: 15px; line-height: 1.6; opacity: 0.75; margin-bottom: 22px; }
+        .ps2-seen2-blockquote { position: relative; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 27px; line-height: 1.45; color: var(--dark); padding-left: 30px; border-left: 3px solid var(--eyebrow); margin: 0; }
+        .ps2-seen2-blockquote strong { font-weight: 500; background: linear-gradient(transparent 62%, rgba(200,152,120,0.32) 62%); }
+        .ps2-seen2-second { max-width: 720px; margin: 48px auto 0; text-align: center; }
+        .ps2-seen2-mark { display: block; width: 44px; height: 3px; background: var(--lavender); margin: 0 auto 22px; border-radius: 2px; }
+        .ps2-seen2-second-p { font-size: 16.5px; line-height: 1.75; opacity: 0.82; }
+        @media (max-width: 860px) {
+          .ps2-seen2 { padding: 56px 20px 54px; }
+          .ps2-seen2-h2 { font-size: 31px; }
+          .ps2-seen2-head { margin-bottom: 32px; }
+          .ps2-seen2-story { grid-template-columns: 1fr; }
+          .ps2-seen2-stats { flex-direction: row; justify-content: space-around; align-items: center; gap: 14px; padding: 30px 20px; text-align: center; }
+          .ps2-seen2-sep { display: none; }
+          .ps2-seen2-num { font-size: 52px; }
+          .ps2-seen2-lbl { font-size: 10px; letter-spacing: 1.8px; }
+          .ps2-seen2-quote { padding: 32px 24px 30px; }
+          .ps2-seen2-quote-title { font-size: 22px; }
+          .ps2-seen2-blockquote { font-size: 22px; padding-left: 20px; }
+          .ps2-seen2-second { margin-top: 36px; }
+        }
 
         .ps2-portrait-wrap { display: flex; flex-direction: column; align-items: center; }
         @media (min-width: 768px) {
@@ -429,23 +453,38 @@ export default function PatternSpotterSalespageV2() {
       </section>
 
       {/* WHAT IT FEELS LIKE TO BE SEEN */}
-      <section className="ps2-section cream">
-        <div className="ps2-container" style={{ maxWidth: 1040 }}>
-          <h2 className="ps2-h2 ps2-h">What it feels like to be seen</h2>
-          <div className="ps2-seen-grid">
-            <div className="ps2-seen-card ps2-seen-card--lavender">
-              <h3 className="ps2-seen-card-title">Twenty years of therapy. One twenty-five-minute session.</h3>
-              <p className="ps2-seen-card-body">At the end of our first session, which lasted twenty-five minutes, she said:</p>
-              <p className="ps2-seen-card-quote">
-                &ldquo;I&apos;ve been in therapy for years and years. Twenty years. And this is my first time talking to you. It&apos;s been twenty-five minutes and you can see exactly what this is about, where things are going wrong, and what I keep running up against. I feel so seen!&rdquo;
-              </p>
+      <section className="ps2-seen2">
+        <div className="ps2-seen2-inner">
+          <div className="ps2-seen2-head">
+            <span className="ps2-seen2-eyebrow">A real session</span>
+            <h2 className="ps2-seen2-h2 ps2-h">What it feels like to be seen</h2>
+          </div>
+          <div className="ps2-seen2-story">
+            <div className="ps2-seen2-stats">
+              <div className="ps2-seen2-stat">
+                <span className="ps2-seen2-num">20</span>
+                <span className="ps2-seen2-lbl">Years of therapy</span>
+              </div>
+              <div className="ps2-seen2-sep" />
+              <div className="ps2-seen2-stat">
+                <span className="ps2-seen2-num">25</span>
+                <span className="ps2-seen2-lbl">Minutes, one session</span>
+              </div>
             </div>
-            <div className="ps2-seen-card ps2-seen-card--peach">
-              <h3 className="ps2-seen-card-title">When someone finally puts it into words</h3>
-              <p className="ps2-seen-card-body" style={{ marginBottom: 0 }}>
-                A woman in a senior management role told me how much it meant to hear me describe what she was going through. I&apos;d found words for something she knew from the inside, but couldn&apos;t quite put a finger on.
-              </p>
+            <div className="ps2-seen2-quote">
+              <h3 className="ps2-seen2-quote-title">Twenty years of therapy. One twenty-five-minute session.</h3>
+              <p className="ps2-seen2-quote-intro">At the end of our first session, which lasted twenty-five minutes, she said:</p>
+              <blockquote className="ps2-seen2-blockquote">
+                &ldquo;I&apos;ve been in therapy for years and years. Twenty years. And this is my first time talking to you. It&apos;s been twenty-five minutes and you can see exactly what this is about, where things are going wrong, and what I keep running up against. <strong>I feel so seen!</strong>&rdquo;
+              </blockquote>
             </div>
+          </div>
+          <div className="ps2-seen2-second">
+            <span className="ps2-seen2-mark" />
+            <h3 className="ps2-seen2-quote-title">When someone finally puts it into words</h3>
+            <p className="ps2-seen2-second-p">
+              A woman in a senior management role told me how much it meant to hear me describe what she was going through. I&apos;d found words for something she knew from the inside, but couldn&apos;t quite put a finger on.
+            </p>
           </div>
         </div>
       </section>
