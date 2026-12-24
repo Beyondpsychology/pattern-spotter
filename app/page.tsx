@@ -380,7 +380,7 @@ export default function PatternSpotterSalespageV2() {
       {/* 4. TRANSFORMATION */}
       <section className="ps2-section cream">
         <div className="ps2-container" style={{ maxWidth: 620 }}>
-          <h2 className="ps2-h2 ps2-h center">I thought I was afraid of losing connection.</h2>
+          <h2 className="ps2-h2 ps2-h center">I thought I was anxious. I was avoidant.</h2>
           <p className="ps2-p">
             For a long time, I thought of myself as anxiously attached. I knew how much it affected me when I felt someone pulling away. I wanted closeness, and I spent a lot of time thinking about what might make it feel more secure.
           </p>
