@@ -84,6 +84,9 @@ const PS2_STYLES = `
         .ps2-h2.center { text-align: center; }
         .ps2-divider { width: 100px; height: 1px; background: rgba(44,53,53,0.25); margin: 24px auto; }
         .ps2-sub { font-size: 18px; line-height: 1.75; text-align: center; color: #4a453c; max-width: 560px; margin: 0 auto; }
+        .ps2-hero-lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 22px; line-height: 1.45; text-align: center; max-width: 560px; margin: 0 auto; }
+        @media (min-width: 768px) { .ps2-hero-lead { font-size: 25px; } }
+        .ps2-hero-sub2 { font-size: 15px; line-height: 1.65; text-align: center; color: rgba(255,255,255,0.8); max-width: 560px; margin: 16px auto 0; }
         .ps2-p { font-size: 17px; line-height: 1.8; color: #4a453c; margin: 0 0 24px; }
         @media (min-width: 768px) { .ps2-p { font-size: 18px; } }
         .ps2-quote {
@@ -159,6 +162,8 @@ const PS2_STYLES = `
           .ps2-hero-text .ps2-eyebrow { text-align: left; }
           .ps2-hero-text .ps2-h1 { text-align: left; }
           .ps2-hero-text .ps2-sub { text-align: left; margin-left: 0; }
+          .ps2-hero-text .ps2-hero-lead { text-align: left; }
+          .ps2-hero-text .ps2-hero-sub2 { text-align: left; margin-left: 0; }
           .ps2-hero-text .ps2-cta-wrap { text-align: left; }
           .ps2-hero-text .ps2-cta-subtext { margin-left: 0; margin-right: 0; }
           .ps2-hero-text .ps2-divider { margin-left: 0; }
@@ -255,8 +260,11 @@ export default function PatternSpotterSalespageV2() {
             <div className="ps2-hero-text">
               <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>The Pattern Spotter</p>
               <h1 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>Discover the pattern that&apos;s subconsciously running your life.</h1>
-              <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 20 }}>
-                Have you ever wanted someone to put into words what you&apos;ve spent years trying to understand about yourself, so clearly that you think, <em>oh, that&apos;s exactly what&apos;s been happening?</em> That&apos;s what I built Pattern Spotter for. Bring me the situation you keep coming back to, and get a personal reading that shows you what you may have been too close to see.
+              <p className="ps2-hero-lead" style={{ color: "#fff", marginTop: 20 }}>
+                Have you ever wanted someone to put into words what you&apos;ve spent years trying to understand about yourself, so clearly that you think, oh, that&apos;s exactly what&apos;s been happening?
+              </p>
+              <p className="ps2-hero-sub2">
+                That&apos;s what I built Pattern Spotter for. Bring me the situation you keep coming back to, and get a personal reading that shows you what you may have been too close to see.
               </p>
               <div className="ps2-cta-wrap">
                 <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
