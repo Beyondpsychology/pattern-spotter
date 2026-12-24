@@ -363,6 +363,75 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
+      {/* THE STRUGGLE */}
+      <section className="ps2-section white">
+        <div className="ps2-container">
+          <p className="ps2-eyebrow" style={{ textAlign: "left" }}>Real talk</p>
+          <h2 className="ps2-h2 ps2-h">You know something is off. You just can't name it.</h2>
+          <p className="ps2-p">And until you can name it, nothing actually changes.</p>
+          <p className="ps2-p">Maybe it's the business that won't grow no matter what you try. Maybe it's a fear that showed up out of nowhere and doesn't seem to match the moment. Maybe it's the same role you keep playing with your parents, no matter how much distance you've put between you.</p>
+          <p className="ps2-p" style={{ fontWeight: 700, color: "var(--dark)" }}>This is probably closer to your reality than you'd expect:</p>
+
+          <div className="ps2-grid2">
+            {painCards.map((c, i) => (
+              <div className="ps2-card" key={i}>
+                <div className="ps2-icon-chip"><c.icon size={20} /></div>
+                <p className="ps2-card-title">{c.title}</p>
+                <p className="ps2-card-body">{c.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="ps2-p" style={{ textAlign: "center", fontStyle: "italic", marginTop: 40, color: "var(--dark)" }}>&quot;You&apos;re not broken. You&apos;re just still inside a pattern you haven&apos;t been able to see.&quot;</p>
+          <p className="ps2-p" style={{ textAlign: "center" }}>That&apos;s exactly what the Pattern Spotter gives you: the name of the pattern, where it came from, and where it&apos;s still running.</p>
+          <div className="ps2-cta-wrap">
+            <a href="/tool" className="ps2-btn on-mint">Find my pattern</a>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY THIS EXISTS */}
+      <section className="ps2-section dark">
+        <div className="ps2-container">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="ps2-quote-photo" src={MYRTHE_PHOTO_URL} alt="Myrthe Glasbergen" />
+          <p className="ps2-quote-name">Myrthe Glasbergen, Founder &amp; Psychologist</p>
+          <p className="ps2-quote" style={{ color: "var(--cream)", marginTop: 28 }}>
+            Because I can see the whole architecture of a pattern within minutes, sitting across from someone, I built a way to give you that same reading,{" "}
+            <span className="ps2-quote-highlight">without needing me in the room</span>.
+          </p>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 560, marginLeft: "auto", marginRight: "auto", marginTop: 28 }}>
+            Answer five questions and get the reading I&apos;d give you if you were sitting across from me: honest, precise, and kind. You finally see why you do what you do, where it started, and why it made complete sense. Not because something is wrong with you, because there never was, but because you had to learn this pattern to stay safe.
+          </p>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 560, marginLeft: "auto", marginRight: "auto", marginTop: 16 }}>
+            Discover your Pattern Spotter, finally understand yourself on a deeper level, and get the knowledge to truly start changing your life.
+          </p>
+          <div className="ps2-cta-wrap">
+            <a href="/tool" className="ps2-btn on-mint">See my pattern</a>
+          </div>
+        </div>
+      </section>
+
+      {/* QUICK TESTIMONIALS TEASER */}
+      <section className="ps2-section cream">
+        <div className="ps2-container" style={{ maxWidth: 940 }}>
+          <p className="ps2-eyebrow">Already helped many</p>
+          <h2 className="ps2-h2 ps2-h center">What people are saying</h2>
+          <div className="ps2-teaser-grid">
+            {quickTestimonials.map((t, i) => (
+              <div className="ps2-teaser-card" key={i}>
+                <div className="ps2-teaser-stars">
+                  {Array.from({ length: 5 }).map((_, j) => (
+                    <Star key={j} size={15} fill="currentColor" strokeWidth={0} />
+                  ))}
+                </div>
+                <p className="ps2-teaser-quote">&quot;{t}&quot;</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* HOW IT WORKS / 3 PHONES */}
       <section className="ps2-section white">
         <div className="ps2-container" style={{ maxWidth: 980 }}>
@@ -449,75 +518,6 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
-      {/* WHY THIS EXISTS */}
-      <section className="ps2-section dark">
-        <div className="ps2-container">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="ps2-quote-photo" src={MYRTHE_PHOTO_URL} alt="Myrthe Glasbergen" />
-          <p className="ps2-quote-name">Myrthe Glasbergen, Founder &amp; Psychologist</p>
-          <p className="ps2-quote" style={{ color: "var(--cream)", marginTop: 28 }}>
-            Because I can see the whole architecture of a pattern within minutes, sitting across from someone, I built a way to give you that same reading,{" "}
-            <span className="ps2-quote-highlight">without needing me in the room</span>.
-          </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 560, marginLeft: "auto", marginRight: "auto", marginTop: 28 }}>
-            Answer five questions and get the reading I&apos;d give you if you were sitting across from me: honest, precise, and kind. You finally see why you do what you do, where it started, and why it made complete sense. Not because something is wrong with you, because there never was, but because you had to learn this pattern to stay safe.
-          </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 560, marginLeft: "auto", marginRight: "auto", marginTop: 16 }}>
-            Discover your Pattern Spotter, finally understand yourself on a deeper level, and get the knowledge to truly start changing your life.
-          </p>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">See my pattern</a>
-          </div>
-        </div>
-      </section>
-
-      {/* QUICK TESTIMONIALS TEASER */}
-      <section className="ps2-section cream">
-        <div className="ps2-container" style={{ maxWidth: 940 }}>
-          <p className="ps2-eyebrow">Already helped many</p>
-          <h2 className="ps2-h2 ps2-h center">What people are saying</h2>
-          <div className="ps2-teaser-grid">
-            {quickTestimonials.map((t, i) => (
-              <div className="ps2-teaser-card" key={i}>
-                <div className="ps2-teaser-stars">
-                  {Array.from({ length: 5 }).map((_, j) => (
-                    <Star key={j} size={15} fill="currentColor" strokeWidth={0} />
-                  ))}
-                </div>
-                <p className="ps2-teaser-quote">&quot;{t}&quot;</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* THE STRUGGLE */}
-      <section className="ps2-section white">
-        <div className="ps2-container">
-          <p className="ps2-eyebrow" style={{ textAlign: "left" }}>Real talk</p>
-          <h2 className="ps2-h2 ps2-h">You know something is off. You just can't name it.</h2>
-          <p className="ps2-p">And until you can name it, nothing actually changes.</p>
-          <p className="ps2-p">Maybe it's the business that won't grow no matter what you try. Maybe it's a fear that showed up out of nowhere and doesn't seem to match the moment. Maybe it's the same role you keep playing with your parents, no matter how much distance you've put between you.</p>
-          <p className="ps2-p" style={{ fontWeight: 700, color: "var(--dark)" }}>This is probably closer to your reality than you'd expect:</p>
-
-          <div className="ps2-grid2">
-            {painCards.map((c, i) => (
-              <div className="ps2-card" key={i}>
-                <div className="ps2-icon-chip"><c.icon size={20} /></div>
-                <p className="ps2-card-title">{c.title}</p>
-                <p className="ps2-card-body">{c.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <p className="ps2-p" style={{ textAlign: "center", fontStyle: "italic", marginTop: 40, color: "var(--dark)" }}>&quot;You&apos;re not broken. You&apos;re just still inside a pattern you haven&apos;t been able to see.&quot;</p>
-          <p className="ps2-p" style={{ textAlign: "center" }}>That&apos;s exactly what the Pattern Spotter gives you: the name of the pattern, where it came from, and where it&apos;s still running.</p>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Find my pattern</a>
-          </div>
-        </div>
-      </section>
-
       {/* WHAT SHIFTS */}
       <section className="ps2-section cream">
         <div className="ps2-container">
@@ -555,6 +555,27 @@ export default function PatternSpotterSalespageV2() {
           </div>
           <div className="ps2-cta-wrap">
             <a href="/tool" className="ps2-btn on-mint">Start spotting for €27</a>
+          </div>
+        </div>
+      </section>
+
+      {/* NOTE FROM MYRTHE */}
+      <section className="ps2-section white">
+        <div className="ps2-container">
+          <h2 className="ps2-h2 ps2-h">A note from Myrthe</h2>
+          <div className="ps2-founder-wrap" style={{ marginTop: 32 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="ps2-founder-photo" src={MYRTHE_PHOTO_URL} alt="Myrthe Glasbergen" />
+            <div>
+              <p className="ps2-p" style={{ fontWeight: 700, color: "var(--dark)" }}>Hey, I&apos;m Myrthe.</p>
+              <p className="ps2-p">I&apos;m a psychologist and the founder of Beyond Psychology. My work is about helping you break free from the systems that kept you small: the family system you grew up in, the attachment patterns and coping strategies you built as a child that made sense then and don&apos;t now, and the wider forces, patriarchy, capitalism, gender conditioning, that reinforced all of it, by unshaming what was never actually wrong with you.</p>
+              <p className="ps2-p">I built the Pattern Spotter because you already know the word for what you do: people-pleasing, fawning, performing. What you don&apos;t have is someone looking at your specific situation and saying clearly, here is your pattern, here is where it came from, and here is the place you&apos;re less stuck than you think.</p>
+              <p className="ps2-p">That&apos;s what the Pattern Spotter gives you. Not soft coaching. Precise, accurate, and without judgment.</p>
+              <p className="ps2-signature">Myrthe</p>
+              <div className="ps2-cta-wrap" style={{ textAlign: "left", marginTop: 24 }}>
+                <a href="/tool" className="ps2-btn on-mint" style={{ width: "auto" }}>I&apos;m ready to see it</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -630,24 +651,14 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
-      {/* NOTE FROM MYRTHE */}
-      <section className="ps2-section white">
-        <div className="ps2-container">
-          <h2 className="ps2-h2 ps2-h">A note from Myrthe</h2>
-          <div className="ps2-founder-wrap" style={{ marginTop: 32 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="ps2-founder-photo" src={MYRTHE_PHOTO_URL} alt="Myrthe Glasbergen" />
-            <div>
-              <p className="ps2-p" style={{ fontWeight: 700, color: "var(--dark)" }}>Hey, I&apos;m Myrthe.</p>
-              <p className="ps2-p">I&apos;m a psychologist and the founder of Beyond Psychology. My work is about helping you break free from the systems that kept you small: the family system you grew up in, the attachment patterns and coping strategies you built as a child that made sense then and don&apos;t now, and the wider forces, patriarchy, capitalism, gender conditioning, that reinforced all of it, by unshaming what was never actually wrong with you.</p>
-              <p className="ps2-p">I built the Pattern Spotter because you already know the word for what you do: people-pleasing, fawning, performing. What you don&apos;t have is someone looking at your specific situation and saying clearly, here is your pattern, here is where it came from, and here is the place you&apos;re less stuck than you think.</p>
-              <p className="ps2-p">That&apos;s what the Pattern Spotter gives you. Not soft coaching. Precise, accurate, and without judgment.</p>
-              <p className="ps2-signature">Myrthe</p>
-              <div className="ps2-cta-wrap" style={{ textAlign: "left", marginTop: 24 }}>
-                <a href="/tool" className="ps2-btn on-mint" style={{ width: "auto" }}>I&apos;m ready to see it</a>
-              </div>
-            </div>
-          </div>
+      {/* GUARANTEE */}
+      <section className="ps2-section cream">
+        <div className="ps2-container" style={{ maxWidth: 640 }}>
+          <p className="ps2-eyebrow">No risk</p>
+          <h2 className="ps2-h2 ps2-h center">Not what you hoped for?</h2>
+          <p className="ps2-p" style={{ textAlign: "center" }}>
+            If your reading doesn&apos;t land, or doesn&apos;t feel like it&apos;s actually you, email us within 7 days and we&apos;ll refund it, no questions asked. You have nothing to lose by finding out.
+          </p>
         </div>
       </section>
 
