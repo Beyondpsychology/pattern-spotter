@@ -86,7 +86,8 @@ const PS2_STYLES = `
         .ps2-sub { font-size: 18px; line-height: 1.75; text-align: center; color: #4a453c; max-width: 560px; margin: 0 auto; }
         .ps2-hero-lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 22px; line-height: 1.45; text-align: center; max-width: 560px; margin: 0 auto; }
         @media (min-width: 768px) { .ps2-hero-lead { font-size: 25px; } }
-        .ps2-hero-sub2 { font-size: 15px; line-height: 1.65; text-align: center; color: rgba(255,255,255,0.8); max-width: 560px; margin: 16px auto 0; }
+        .ps2-hero-punch { font-weight: 700; font-size: 19px; line-height: 1.55; text-align: center; color: #fff; max-width: 560px; margin: 16px auto 0; }
+        @media (min-width: 768px) { .ps2-hero-punch { font-size: 21px; } }
         .ps2-p { font-size: 17px; line-height: 1.8; color: #4a453c; margin: 0 0 24px; }
         @media (min-width: 768px) { .ps2-p { font-size: 18px; } }
         .ps2-quote {
@@ -163,7 +164,7 @@ const PS2_STYLES = `
           .ps2-hero-text .ps2-h1 { text-align: left; }
           .ps2-hero-text .ps2-sub { text-align: left; margin-left: 0; }
           .ps2-hero-text .ps2-hero-lead { text-align: left; }
-          .ps2-hero-text .ps2-hero-sub2 { text-align: left; margin-left: 0; }
+          .ps2-hero-text .ps2-hero-punch { text-align: left; margin-left: 0; }
           .ps2-hero-text .ps2-cta-wrap { text-align: left; }
           .ps2-hero-text .ps2-cta-subtext { margin-left: 0; margin-right: 0; }
           .ps2-hero-text .ps2-divider { margin-left: 0; }
@@ -260,13 +261,13 @@ export default function PatternSpotterSalespageV2() {
             <div className="ps2-hero-text">
               <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>Introducing The Pattern Spotter</p>
               <h1 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>Discover the pattern that&apos;s subconsciously running your life.</h1>
-              <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 20 }}>
+              <p className="ps2-hero-lead" style={{ color: "#fff", marginTop: 20 }}>
                 Want someone to finally see the pattern that keeps you stuck, instead of piecing it together yourself from years of therapy, books, and journaling that only ever showed you part of it?
               </p>
-              <p className="ps2-hero-lead" style={{ color: "#fff", marginTop: 18 }}>
+              <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 18 }}>
                 You know that moment when someone puts it into words and you think, Oh. That&apos;s exactly what&apos;s been happening?
               </p>
-              <p className="ps2-hero-sub2">
+              <p className="ps2-hero-punch" style={{ marginTop: 14 }}>
                 That&apos;s exactly what the Pattern Spotter does.
               </p>
               <div className="ps2-cta-wrap">
