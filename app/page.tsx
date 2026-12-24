@@ -94,10 +94,10 @@ const PS2_STYLES = `
 
         .ps2-section { padding: 64px 0; }
         @media (min-width: 768px) { .ps2-section { padding: 88px 0; } }
-        .ps2-section.hero-pad { padding-top: 108px; }
-        @media (min-width: 768px) { .ps2-section.hero-pad { padding-top: 88px; } }
-        .ps2-hero-logo { position: absolute; top: 20px; left: 20px; height: 24px; width: auto; }
-        @media (min-width: 768px) { .ps2-hero-logo { top: 24px; left: 24px; height: 36px; } }
+        .ps2-section.hero-pad { padding-top: 140px; }
+        @media (min-width: 768px) { .ps2-section.hero-pad { padding-top: 132px; } }
+        .ps2-hero-logo { position: absolute; top: 32px; left: 28px; height: 24px; width: auto; }
+        @media (min-width: 768px) { .ps2-hero-logo { top: 40px; left: 40px; height: 36px; } }
         .ps2-section.white { background: #fff; }
         .ps2-section.cream { background: var(--cream); }
         .ps2-section.lavender { background: var(--lavender); color: #fff; }
