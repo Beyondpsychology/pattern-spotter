@@ -198,14 +198,20 @@ const PS2_STYLES = `
         .ps2-problem-scene-title { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 22px; color: var(--dark); margin: 0 0 10px; }
         .ps2-problem-scene-body { font-size: 16px; line-height: 1.7; color: #4a453c; margin: 0; }
 
-        .ps2-sauce-lines { margin: 48px 0 56px; text-align: center; }
-        .ps2-sauce-line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.6; color: var(--cream); margin: 0 0 14px; }
-        .ps2-sauce-line:last-child { margin-bottom: 0; }
-        @media (min-width: 768px) { .ps2-sauce-line { font-size: 27px; } }
-
         .ps2-letter-highlight { font-style: italic; font-weight: 700; color: var(--dark); }
 
-        .ps2-sig-photo { display: block; margin: 0 auto; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--peach); }
+        .ps2-sauce-grid { display: flex; flex-direction: column; gap: 40px; }
+        @media (min-width: 900px) { .ps2-sauce-grid { flex-direction: row; gap: 64px; align-items: flex-start; } }
+        .ps2-sauce-photo-col { flex: 0 0 auto; }
+        @media (min-width: 900px) { .ps2-sauce-photo-col { flex: 0 0 300px; } }
+        .ps2-sauce-photo { display: block; width: 100%; max-width: 300px; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 10px; }
+        .ps2-sauce-text-col { flex: 1 1 auto; }
+
+        .ps2-sauce-lines-left { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 20px; line-height: 1.6; color: var(--peach); margin: 24px 0; }
+        @media (min-width: 768px) { .ps2-sauce-lines-left { font-size: 23px; } }
+
+        .ps2-quote-left { text-align: left; max-width: none; margin: 32px 0 24px; font-size: 24px; }
+        @media (min-width: 768px) { .ps2-quote-left { font-size: 30px; } }
 
         .ps2-portrait-wrap { display: flex; flex-direction: column; align-items: center; }
         @media (min-width: 768px) {
@@ -358,48 +364,57 @@ export default function PatternSpotterSalespageV2() {
 
       {/* 3. SECRET SAUCE */}
       <section className="ps2-section dark">
-        <div className="ps2-container">
-          <h2 className="ps2-h2 ps2-h center" style={{ color: "var(--cream)" }}>I can usually tell within the first few minutes.</h2>
+        <div className="ps2-container" style={{ maxWidth: 1040 }}>
+          <div className="ps2-sauce-grid">
+            <div className="ps2-sauce-photo-col">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="ps2-sauce-photo"
+                src="https://beyondpsychology.eu/wp-content/uploads/2026/05/IMG_8887-2-scaled.jpg"
+                alt="Myrthe Glasbergen"
+              />
+              <p className="ps2-signature" style={{ fontFamily: "'Open Sans', sans-serif", fontStyle: "normal", fontWeight: 700, fontSize: 15, marginTop: 16, marginBottom: 2 }}>Myrthe Glasbergen, MSc.</p>
+              <p style={{ fontSize: 13, color: "rgba(255,255,255,0.65)", margin: 0 }}>Psychologist &amp; founder of Beyond Psychology</p>
+            </div>
+            <div className="ps2-sauce-text-col">
+              <h2 className="ps2-h2 ps2-h" style={{ color: "var(--cream)" }}>I can usually tell within the first few minutes.</h2>
 
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="ps2-sig-photo"
-            src="https://beyondpsychology.eu/wp-content/uploads/2026/05/IMG_8887-2-scaled.jpg"
-            alt="Myrthe Glasbergen"
-            style={{ width: 160, height: 160, marginBottom: 44 }}
-          />
+              <p className="ps2-p" style={{ color: "rgba(255,255,255,0.85)" }}>
+                Someone sits across from me, and before they&apos;ve said much of anything, I already sense where the pattern lives.
+              </p>
 
-          <div className="ps2-sauce-lines">
-            <p className="ps2-sauce-line">The sentence that stops halfway.</p>
-            <p className="ps2-sauce-line">The laugh after something that hurt.</p>
-            <p className="ps2-sauce-line">The apology nobody asked for.</p>
-          </div>
+              <p className="ps2-sauce-lines-left">
+                The way a sentence stops halfway.
+                <br />
+                The small laugh right after something that clearly wasn&apos;t funny.
+                <br />
+                The apology that arrives before anyone asked for one.
+              </p>
 
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 540, marginLeft: "auto", marginRight: "auto", fontSize: 16, lineHeight: 1.7 }}>
-            Someone sits across from me, and before they&apos;ve said much of anything, I already sense where the pattern lives. The way a sentence stops halfway. The small laugh right after something that clearly wasn&apos;t funny. The apology that arrives before anyone asked for one.
-          </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 540, marginLeft: "auto", marginRight: "auto", fontSize: 16, lineHeight: 1.7 }}>
-            Those moments tell me a lot. I can hear where someone starts editing themselves, what happens when they get close to saying what they want, and how quickly they turn their attention back to the person in front of them. I&apos;m listening for what they&apos;ve learned about staying close to people, what they&apos;ve learned to feel ashamed of, and what they&apos;ve had to do to get by.
-          </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 540, marginLeft: "auto", marginRight: "auto", fontSize: 16, lineHeight: 1.7 }}>
-            I also want to know what&apos;s happening between them and the other person now. There&apos;s a reason speaking freely with a friend can feel very different from speaking freely with someone who decides whether you keep your job. The people and circumstances you depend on are part of what I&apos;m trying to understand.
-          </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 540, marginLeft: "auto", marginRight: "auto", fontSize: 16, lineHeight: 1.7 }}>
-            A woman once told me she&apos;d spent twenty years in therapy. About twenty-five minutes into our first conversation, she told me how seen she felt. I&apos;d put words to the thing she&apos;d been struggling to explain. Another woman, who worked in a senior management role, told me how much it meant to hear someone describe what she was going through in words that felt like hers.
-          </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 540, marginLeft: "auto", marginRight: "auto", fontSize: 16, lineHeight: 1.7 }}>
-            That&apos;s the part of my work I wanted to build into Pattern Spotter. I wanted you to be able to bring something you&apos;re living through and get back what I&apos;d want to say to you if I were sitting across from you, hearing your story and seeing the connection you&apos;re too close to see.
-          </p>
-          <p className="ps2-quote" style={{ color: "var(--cream)", marginTop: 36, marginBottom: 36 }}>
-            I can&apos;t see my own blind spots either, by the way. I need a mirror outside my own head, too.
-          </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 540, marginLeft: "auto", marginRight: "auto", fontSize: 16, lineHeight: 1.7 }}>
-            I wrote about the way shame, attachment, and adaptation become patterns in <em>Unshame Yourself</em>. Pattern Spotter uses that framework and the way I work with it to turn your answers into a reading you can sit with, keep, and come back to.
-          </p>
+              <p className="ps2-p" style={{ color: "rgba(255,255,255,0.85)" }}>
+                If a behavior survives your own understanding of it, the behavior isn&apos;t the problem anymore.
+              </p>
 
-          <div style={{ textAlign: "center", marginTop: 32 }}>
-            <p className="ps2-signature">Myrthe Glasbergen, MSc.</p>
-            <p style={{ fontSize: 13, color: "rgba(255,255,255,0.65)", margin: 0 }}>Psychologist, author of Unshame Yourself, and founder of Beyond Psychology</p>
+              <p className="ps2-p" style={{ color: "#fff", fontWeight: 700 }}>
+                It&apos;s doing a job. Protecting something.
+              </p>
+
+              <p className="ps2-p" style={{ color: "rgba(255,255,255,0.85)" }}>
+                Usually something so old you built it before you had words for what you needed protecting from.
+              </p>
+
+              <p className="ps2-quote ps2-quote-left" style={{ color: "var(--peach)" }}>
+                What would you have had to feel if you hadn&apos;t done that?
+              </p>
+
+              <p className="ps2-p" style={{ color: "rgba(255,255,255,0.85)" }}>
+                Sometimes the answer changes the whole story.
+              </p>
+
+              <p className="ps2-p" style={{ color: "rgba(255,255,255,0.85)", marginBottom: 0 }}>
+                That&apos;s what I built the Pattern Spotter to be. A close read, the kind I&apos;d give you in a session, of what your pattern is actually protecting, and where it&apos;s costing you more than it&apos;s saving you.
+              </p>
+            </div>
           </div>
         </div>
       </section>
