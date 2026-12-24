@@ -189,10 +189,14 @@ const PS2_STYLES = `
         .ps2-hero-sparkle--1 { top: -6px; right: 34%; width: 24px; height: 24px; }
         .ps2-hero-sparkle--2 { bottom: -28px; left: -10px; width: 18px; height: 18px; color: #fff; opacity: 0.8; }
 
-        .ps2-scene { margin-top: 48px; }
-        .ps2-scene:first-of-type { margin-top: 56px; }
-        .ps2-scene-lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 23px; line-height: 1.45; color: var(--dark); margin: 0 0 10px; }
-        @media (min-width: 768px) { .ps2-scene-lead { font-size: 26px; } }
+        .ps2-problem-grid { display: flex; flex-direction: column; gap: 48px; }
+        @media (min-width: 900px) { .ps2-problem-grid { flex-direction: row; gap: 64px; align-items: flex-start; } }
+        .ps2-problem-left { flex: 1 1 55%; }
+        .ps2-problem-right { flex: 1 1 45%; display: flex; flex-direction: column; }
+        .ps2-problem-scene { padding: 26px 0; border-top: 1px solid rgba(44,53,53,0.15); }
+        .ps2-problem-scene:last-child { border-bottom: 1px solid rgba(44,53,53,0.15); }
+        .ps2-problem-scene-title { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 22px; color: var(--dark); margin: 0 0 10px; }
+        .ps2-problem-scene-body { font-size: 16px; line-height: 1.7; color: #4a453c; margin: 0; }
 
         .ps2-sauce-lines { margin: 48px 0 56px; text-align: center; }
         .ps2-sauce-line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.6; color: var(--cream); margin: 0 0 14px; }
@@ -322,34 +326,33 @@ export default function PatternSpotterSalespageV2() {
 
       {/* 2. THE PROBLEM */}
       <section className="ps2-section white">
-        <div className="ps2-container">
-          <p className="ps2-eyebrow" style={{ textAlign: "left" }}>Real talk</p>
-          <h2 className="ps2-h2 ps2-h">You know you do it. You still don&apos;t quite know why.</h2>
-
-          <div className="ps2-scene">
-            <p className="ps2-scene-lead">You want someone to come closer.</p>
-            <p className="ps2-p">Then they ask how you really feel and you say you&apos;re tired.</p>
+        <div className="ps2-container" style={{ maxWidth: 1040 }}>
+          <div className="ps2-problem-grid">
+            <div className="ps2-problem-left">
+              <p className="ps2-eyebrow" style={{ textAlign: "left" }}>Real talk</p>
+              <h2 className="ps2-h2 ps2-h">The same pattern can run through your whole life.</h2>
+              <p className="ps2-p">
+                You might already have a name for what you do. A lot of the people who sit down with me do. They&apos;ve read about it, talked about it, and can describe what happens in remarkable detail. Then it happens again, with someone else, and they wonder how something they understand so well can still have such a hold on them.
+              </p>
+              <p className="ps2-quote" style={{ color: "var(--dark)", textAlign: "left", maxWidth: "none", margin: "40px 0 0" }}>
+                Different people. Different situations. And still, there&apos;s a moment when you recognize yourself doing it again.
+              </p>
+            </div>
+            <div className="ps2-problem-right">
+              <div className="ps2-problem-scene">
+                <h3 className="ps2-problem-scene-title">With someone you love</h3>
+                <p className="ps2-problem-scene-body">You want them to come closer. Then they ask how you really feel and you say you&apos;re tired.</p>
+              </div>
+              <div className="ps2-problem-scene">
+                <h3 className="ps2-problem-scene-title">At work</h3>
+                <p className="ps2-problem-scene-body">You know what you think in the meeting. Then someone pushes back, and you hear yourself agreeing before you&apos;ve said what you came there to say.</p>
+              </div>
+              <div className="ps2-problem-scene">
+                <h3 className="ps2-problem-scene-title">Back with your family</h3>
+                <p className="ps2-problem-scene-body">You laugh at a comment that hurts. You only realize how angry you are on the way home.</p>
+              </div>
+            </div>
           </div>
-          <div className="ps2-scene">
-            <p className="ps2-scene-lead">You know what the next step is in your business.</p>
-            <p className="ps2-p">Every time you get close to taking it, you find something else that needs your attention first.</p>
-          </div>
-          <div className="ps2-scene">
-            <p className="ps2-scene-lead">You go home to see your family and hear yourself laughing at something that hurts.</p>
-            <p className="ps2-p">You only realize how angry you are on the way home.</p>
-          </div>
-
-          <p className="ps2-p" style={{ marginTop: 36 }}>
-            You might already have a name for what you do. A lot of the people who sit down with me do. They&apos;ve read about it, talked about it, and can describe what happens in remarkable detail. Then it happens again, and they&apos;re left wondering how something they understand so well can still have such a hold on them.
-          </p>
-          <p className="ps2-p">
-            When someone tells me about a pattern like that, I&apos;m interested in the moment just before they do the familiar thing. Something is about to be felt, shown, asked for, or risked. Then they laugh, get busy, go quiet, or turn their attention to what someone else needs.
-          </p>
-
-          <p className="ps2-quote" style={{ color: "var(--dark)", marginTop: 44, marginBottom: 20 }}>
-            What would they have had to feel if they hadn&apos;t done that?
-          </p>
-          <p className="ps2-p" style={{ textAlign: "center" }}>Sometimes the answer changes the whole story.</p>
         </div>
       </section>
 
