@@ -258,17 +258,20 @@ export default function PatternSpotterSalespageV2() {
         <div className="ps2-container" style={{ maxWidth: 1080 }}>
           <div className="ps2-hero-grid">
             <div className="ps2-hero-text">
-              <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>The Pattern Spotter</p>
+              <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>Introducing The Pattern Spotter</p>
               <h1 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>Discover the pattern that&apos;s subconsciously running your life.</h1>
-              <p className="ps2-hero-lead" style={{ color: "#fff", marginTop: 20 }}>
-                Have you ever wanted someone to put into words what you&apos;ve spent years trying to understand about yourself, so clearly that you think, oh, that&apos;s exactly what&apos;s been happening?
+              <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 20 }}>
+                Want someone to finally see the pattern that keeps you stuck, instead of piecing it together yourself from years of therapy, books, and journaling that only ever showed you part of it?
+              </p>
+              <p className="ps2-hero-lead" style={{ color: "#fff", marginTop: 18 }}>
+                You know that moment when someone puts it into words and you think, Oh. That&apos;s exactly what&apos;s been happening?
               </p>
               <p className="ps2-hero-sub2">
-                That&apos;s what I built Pattern Spotter for. Bring me the situation you keep coming back to, and get a personal reading that shows you what you may have been too close to see.
+                That&apos;s exactly what the Pattern Spotter does.
               </p>
               <div className="ps2-cta-wrap">
                 <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
-                <p className="ps2-cta-subtext">€27 for five personalized readings · One-time purchase · Instant access</p>
+                <p className="ps2-cta-subtext">€27 for five personalized readings · One-time purchase · Instant access — sent to your inbox as a PDF</p>
               </div>
               <div className="ps2-stat-grid">
                 <div className="ps2-stat-card"><div className="ps2-stat-num">€27</div><div className="ps2-stat-label">5 readings</div></div>
