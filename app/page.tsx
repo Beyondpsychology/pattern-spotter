@@ -62,8 +62,8 @@ const PS2_STYLES = `
         .ps2-container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 
 
-        .ps2-section { padding: 64px 0; }
-        @media (min-width: 768px) { .ps2-section { padding: 88px 0; } }
+        .ps2-section { padding: 76px 0; }
+        @media (min-width: 768px) { .ps2-section { padding: 112px 0; } }
         .ps2-section.hero-pad { padding-top: 140px; }
         @media (min-width: 768px) { .ps2-section.hero-pad { padding-top: 132px; } }
         .ps2-hero-logo { position: absolute; top: 32px; left: 28px; height: 24px; width: auto; }
@@ -77,14 +77,15 @@ const PS2_STYLES = `
           text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px;
           font-weight: 700; color: var(--eyebrow); text-align: center; margin-bottom: 16px;
         }
-        .ps2-h1 { font-size: 32px; line-height: 1.15; text-align: center; color: var(--dark); margin: 0 0 20px; }
-        @media (min-width: 768px) { .ps2-h1 { font-size: 46px; } }
-        .ps2-h2 { font-size: 26px; line-height: 1.2; color: var(--dark); margin: 0 0 16px; }
-        @media (min-width: 768px) { .ps2-h2 { font-size: 32px; } }
+        .ps2-h1 { font-size: 32px; line-height: 1.18; text-align: center; color: var(--dark); margin: 0 0 28px; }
+        @media (min-width: 768px) { .ps2-h1 { font-size: 46px; margin: 0 0 32px; } }
+        .ps2-h2 { font-size: 26px; line-height: 1.25; color: var(--dark); margin: 0 0 24px; }
+        @media (min-width: 768px) { .ps2-h2 { font-size: 34px; margin: 0 0 28px; } }
         .ps2-h2.center { text-align: center; }
         .ps2-divider { width: 100px; height: 1px; background: rgba(44,53,53,0.25); margin: 24px auto; }
-        .ps2-sub { font-size: 17px; line-height: 1.65; text-align: center; color: #4a453c; max-width: 560px; margin: 0 auto; }
-        .ps2-p { font-size: 16px; line-height: 1.7; color: #4a453c; margin: 0 0 16px; }
+        .ps2-sub { font-size: 18px; line-height: 1.75; text-align: center; color: #4a453c; max-width: 560px; margin: 0 auto; }
+        .ps2-p { font-size: 17px; line-height: 1.8; color: #4a453c; margin: 0 0 24px; }
+        @media (min-width: 768px) { .ps2-p { font-size: 18px; } }
         .ps2-quote {
           font-family: 'Cormorant Garamond', serif; font-weight: 700; font-style: normal;
           font-size: 26px; line-height: 1.35; text-align: center; max-width: 680px;
@@ -114,14 +115,14 @@ const PS2_STYLES = `
         .ps2-stat-label { font-size: 13px; color: #4a453c; }
 
         .ps2-steps { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
-        .ps2-step { display: flex; gap: 20px; padding: 24px 0; border-top: 1px solid rgba(44,53,53,0.12); }
+        .ps2-step { display: flex; gap: 20px; padding: 30px 0; border-top: 1px solid rgba(44,53,53,0.12); }
         .ps2-step:last-child { border-bottom: 1px solid rgba(44,53,53,0.12); }
         .ps2-step-num { font-family: 'Abril Fatface', serif; font-size: 22px; color: var(--lavender); flex-shrink: 0; width: 36px; }
-        .ps2-step-title { font-weight: 700; font-size: 17px; margin: 0 0 6px; color: var(--dark); }
-        .ps2-step-body { font-size: 14.5px; color: #4a453c; margin: 0; line-height: 1.6; }
+        .ps2-step-title { font-weight: 700; font-size: 18px; margin: 0 0 8px; color: var(--dark); }
+        .ps2-step-body { font-size: 15.5px; color: #4a453c; margin: 0; line-height: 1.7; }
 
         .ps2-testimonial {
-          background: #fff; border-radius: 16px; padding: 28px; margin-top: 20px;
+          background: #fff; border-radius: 16px; padding: 34px; margin-top: 24px;
           box-shadow: 0 4px 14px rgba(0,0,0,0.05);
         }
 
@@ -133,10 +134,10 @@ const PS2_STYLES = `
 
         .ps2-faq-item { border-bottom: 1px solid rgba(44,53,53,0.15); }
         .ps2-faq-head {
-          width: 100%; background: none; border: none; padding: 22px 0; text-align: left; cursor: pointer;
-          display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 16px; color: var(--dark);
+          width: 100%; background: none; border: none; padding: 26px 0; text-align: left; cursor: pointer;
+          display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 17px; color: var(--dark);
         }
-        .ps2-faq-body { padding: 0 0 22px; font-size: 14.5px; color: #4a453c; line-height: 1.65; max-width: 620px; }
+        .ps2-faq-body { padding: 0 0 26px; font-size: 15.5px; color: #4a453c; line-height: 1.75; max-width: 620px; }
 
         .ps2-footer-note { text-align: center; padding: 32px 24px; font-size: 12px; color: #9a9284; }
 
@@ -182,16 +183,19 @@ const PS2_STYLES = `
         .ps2-hero-sparkle--1 { top: -6px; right: 34%; width: 24px; height: 24px; }
         .ps2-hero-sparkle--2 { bottom: -28px; left: -10px; width: 18px; height: 18px; color: #fff; opacity: 0.8; }
 
-        .ps2-scene { margin-top: 36px; }
-        .ps2-scene:first-of-type { margin-top: 44px; }
-        .ps2-scene-lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.4; color: var(--dark); margin: 0 0 6px; }
-        @media (min-width: 768px) { .ps2-scene-lead { font-size: 25px; } }
+        .ps2-scene { margin-top: 48px; }
+        .ps2-scene:first-of-type { margin-top: 56px; }
+        .ps2-scene-lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 23px; line-height: 1.45; color: var(--dark); margin: 0 0 10px; }
+        @media (min-width: 768px) { .ps2-scene-lead { font-size: 26px; } }
 
-        .ps2-sauce-lines { margin: 36px 0 44px; text-align: center; }
-        .ps2-sauce-line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.5; color: var(--cream); margin: 0; }
+        .ps2-sauce-lines { margin: 48px 0 56px; text-align: center; }
+        .ps2-sauce-line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 22px; line-height: 1.6; color: var(--cream); margin: 0 0 14px; }
+        .ps2-sauce-line:last-child { margin-bottom: 0; }
         @media (min-width: 768px) { .ps2-sauce-line { font-size: 27px; } }
 
         .ps2-letter-highlight { font-style: italic; font-weight: 700; color: var(--dark); }
+
+        .ps2-sig-photo { display: block; margin: 0 auto; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--peach); }
 
         .ps2-portrait-wrap { display: flex; flex-direction: column; align-items: center; }
         @media (min-width: 768px) {
@@ -348,25 +352,33 @@ export default function PatternSpotterSalespageV2() {
             <p className="ps2-sauce-line">The apology nobody asked for.</p>
           </div>
 
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="ps2-sig-photo"
+            src="https://beyondpsychology.eu/wp-content/uploads/2026/05/IMG_8887-2-scaled.jpg"
+            alt="Myrthe Glasbergen"
+            style={{ marginBottom: 44 }}
+          />
+
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 580, marginLeft: "auto", marginRight: "auto" }}>
             Someone sits across from me, and before they&apos;ve said much of anything, I already sense where the pattern lives. The way a sentence stops halfway. The small laugh right after something that clearly wasn&apos;t funny. The apology that arrives before anyone asked for one.
           </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 580, marginLeft: "auto", marginRight: "auto" }}>
             Those moments tell me a lot. I can hear where someone starts editing themselves, what happens when they get close to saying what they want, and how quickly they turn their attention back to the person in front of them. I&apos;m listening for what they&apos;ve learned about staying close to people, what they&apos;ve learned to feel ashamed of, and what they&apos;ve had to do to get by.
           </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 580, marginLeft: "auto", marginRight: "auto" }}>
             I also want to know what&apos;s happening between them and the other person now. There&apos;s a reason speaking freely with a friend can feel very different from speaking freely with someone who decides whether you keep your job. The people and circumstances you depend on are part of what I&apos;m trying to understand.
           </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 580, marginLeft: "auto", marginRight: "auto" }}>
             A woman once told me she&apos;d spent twenty years in therapy. About twenty-five minutes into our first conversation, she told me how seen she felt. I&apos;d put words to the thing she&apos;d been struggling to explain. Another woman, who worked in a senior management role, told me how much it meant to hear someone describe what she was going through in words that felt like hers.
           </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 580, marginLeft: "auto", marginRight: "auto" }}>
             That&apos;s the part of my work I wanted to build into Pattern Spotter. I wanted you to be able to bring something you&apos;re living through and get back what I&apos;d want to say to you if I were sitting across from you, hearing your story and seeing the connection you&apos;re too close to see.
           </p>
           <p className="ps2-quote" style={{ color: "var(--cream)", marginTop: 36, marginBottom: 36 }}>
             I can&apos;t see my own blind spots either, by the way. I need a mirror outside my own head, too.
           </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 600, marginLeft: "auto", marginRight: "auto" }}>
+          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 580, marginLeft: "auto", marginRight: "auto" }}>
             I wrote about the way shame, attachment, and adaptation become patterns in <em>Unshame Yourself</em>. Pattern Spotter uses that framework and the way I work with it to turn your answers into a reading you can sit with, keep, and come back to.
           </p>
 
