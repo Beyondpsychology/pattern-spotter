@@ -237,6 +237,38 @@ const PS2_STYLES = `
         .ps2-teaser-card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
         .ps2-teaser-stars { display: flex; gap: 2px; margin-bottom: 12px; color: var(--mint-btn); }
         .ps2-teaser-quote { font-size: 14.5px; line-height: 1.6; color: #4a453c; font-style: italic; margin: 0; }
+
+        .ps2-hero-grid { display: flex; flex-direction: column; gap: 56px; align-items: center; }
+        @media (min-width: 900px) { .ps2-hero-grid { flex-direction: row; align-items: center; gap: 48px; } }
+        .ps2-hero-text { width: 100%; }
+        @media (min-width: 900px) {
+          .ps2-hero-text { flex: 1 1 54%; }
+          .ps2-hero-text .ps2-eyebrow { text-align: left; }
+          .ps2-hero-text .ps2-h1 { text-align: left; }
+          .ps2-hero-text .ps2-sub { text-align: left; margin-left: 0; }
+          .ps2-hero-text .ps2-cta-wrap { text-align: left; }
+          .ps2-hero-text .ps2-cta-subtext { margin-left: 0; margin-right: 0; }
+          .ps2-hero-text .ps2-divider { margin-left: 0; }
+        }
+        .ps2-hero-visual { position: relative; width: 100%; max-width: 420px; flex: 1 1 42%; }
+        .ps2-hero-blob { position: absolute; border-radius: 50%; filter: blur(46px); z-index: 0; }
+        .ps2-hero-blob--mint { width: 210px; height: 210px; background: var(--mint); opacity: 0.55; top: -36px; left: -30px; }
+        .ps2-hero-blob--sand { width: 190px; height: 190px; background: var(--mint-btn); opacity: 0.4; bottom: -24px; right: -24px; }
+        .ps2-hero-mockup-wrap { position: relative; margin-top: 78px; z-index: 1; }
+        @media (min-width: 640px) { .ps2-hero-mockup-wrap { margin-top: 92px; } }
+        .ps2-hero-mockup { display: block; width: 100%; transform: rotate(-3deg); border-radius: 14px; box-shadow: 0 30px 60px rgba(26,18,8,0.32); }
+        .ps2-hero-photo { position: absolute; z-index: 2; top: -76px; right: 18px; width: 136px; height: 136px; object-fit: cover; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 16px 34px rgba(26,18,8,0.3); transform: rotate(4deg); }
+        @media (min-width: 640px) { .ps2-hero-photo { width: 164px; height: 164px; top: -92px; right: 24px; } }
+        .ps2-hero-badge {
+          position: absolute; z-index: 2; left: -14px; bottom: 20%; background: #fff; color: var(--dark);
+          display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 30px;
+          font-size: 12px; font-weight: 700; box-shadow: 0 12px 26px rgba(26,18,8,0.2); transform: rotate(-5deg);
+          white-space: nowrap;
+        }
+        .ps2-hero-badge svg { color: var(--mint-btn); flex-shrink: 0; }
+        .ps2-hero-sparkle { position: absolute; z-index: 2; color: var(--peach); }
+        .ps2-hero-sparkle--1 { top: -6px; right: 34%; width: 24px; height: 24px; }
+        .ps2-hero-sparkle--2 { bottom: -28px; left: -10px; width: 18px; height: 18px; color: #fff; opacity: 0.8; }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -267,29 +299,45 @@ export default function PatternSpotterSalespageV2() {
           alt="Beyond Psychology"
           className="ps2-hero-logo"
         />
-        <div className="ps2-container">
-          <h1 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>Discover the pattern that&apos;s subconsciously running your life.</h1>
-          <div className="ps2-divider" style={{ background: "var(--mint-btn)", width: 140 }} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://beyondpsychology.eu/wp-content/uploads/2026/08/The-Pattern-Spotter-Header-Mock-Up-scaled.png"
-            alt="The Pattern Spotter reading shown on a monitor, laptop, tablet, and phone"
-            style={{ width: "100%", maxWidth: 640, display: "block", margin: "0 auto" }}
-          />
-          <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)", marginTop: 32 }}>Introducing</p>
-          <h2 className="ps2-h2 ps2-h" style={{ color: "#fff", textAlign: "center" }}>The Pattern Spotter</h2>
-          <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 20 }}>
-            Want someone to finally see the pattern that keeps you stuck, instead of piecing it together yourself from years of therapy, books, and journaling that only ever showed you part of it? That&apos;s exactly what the Pattern Spotter does.
-          </p>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Yes, I want to see my pattern</a>
-            <p className="ps2-cta-subtext">€27 for 5 readings. Instant access, no account needed. Five questions, five sections back. Built by a psychologist. Sent to your inbox as a PDF.</p>
-          </div>
-          <div className="ps2-stat-grid">
-            <div className="ps2-stat-card"><div className="ps2-stat-num">€27</div><div className="ps2-stat-label">5 readings</div></div>
-            <div className="ps2-stat-card"><div className="ps2-stat-num">5</div><div className="ps2-stat-label">Questions</div></div>
-            <div className="ps2-stat-card"><div className="ps2-stat-num">5</div><div className="ps2-stat-label">Sections</div></div>
-            <div className="ps2-stat-card"><div className="ps2-stat-num">Instant</div><div className="ps2-stat-label">Access</div></div>
+        <div className="ps2-container" style={{ maxWidth: 1080 }}>
+          <div className="ps2-hero-grid">
+            <div className="ps2-hero-text">
+              <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>Introducing The Pattern Spotter</p>
+              <h1 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>Discover the pattern that&apos;s subconsciously running your life.</h1>
+              <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 20 }}>
+                Want someone to finally see the pattern that keeps you stuck, instead of piecing it together yourself from years of therapy, books, and journaling that only ever showed you part of it? That&apos;s exactly what the Pattern Spotter does.
+              </p>
+              <div className="ps2-cta-wrap">
+                <a href="/tool" className="ps2-btn on-mint">Yes, I want to see my pattern</a>
+                <p className="ps2-cta-subtext">€27 for 5 readings. Instant access, no account needed. Five questions, five sections back. Built by a psychologist. Sent to your inbox as a PDF.</p>
+              </div>
+              <div className="ps2-stat-grid">
+                <div className="ps2-stat-card"><div className="ps2-stat-num">€27</div><div className="ps2-stat-label">5 readings</div></div>
+                <div className="ps2-stat-card"><div className="ps2-stat-num">5</div><div className="ps2-stat-label">Questions</div></div>
+                <div className="ps2-stat-card"><div className="ps2-stat-num">5</div><div className="ps2-stat-label">Sections</div></div>
+                <div className="ps2-stat-card"><div className="ps2-stat-num">Instant</div><div className="ps2-stat-label">Access</div></div>
+              </div>
+            </div>
+            <div className="ps2-hero-visual">
+              <div className="ps2-hero-blob ps2-hero-blob--mint" />
+              <div className="ps2-hero-blob ps2-hero-blob--sand" />
+              <Sparkles className="ps2-hero-sparkle ps2-hero-sparkle--1" />
+              <Sparkles className="ps2-hero-sparkle ps2-hero-sparkle--2" />
+              <div className="ps2-hero-mockup-wrap">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="ps2-hero-mockup"
+                  src="https://beyondpsychology.eu/wp-content/uploads/2026/08/The-Pattern-Spotter-Header-Mock-Up-scaled.png"
+                  alt="The Pattern Spotter reading shown on a monitor, laptop, tablet, and phone"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="ps2-hero-photo" src={MYRTHE_PHOTO_URL} alt="Myrthe Glasbergen" />
+                <div className="ps2-hero-badge">
+                  <Sparkles size={14} />
+                  Built by a psychologist
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
