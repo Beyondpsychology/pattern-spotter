@@ -269,6 +269,12 @@ const PS2_STYLES = `
         .ps2-hero-sparkle { position: absolute; z-index: 2; color: var(--peach); }
         .ps2-hero-sparkle--1 { top: -6px; right: 34%; width: 24px; height: 24px; }
         .ps2-hero-sparkle--2 { bottom: -28px; left: -10px; width: 18px; height: 18px; color: #fff; opacity: 0.8; }
+
+        .ps2-feat-stars { display: flex; justify-content: center; gap: 4px; color: var(--mint-btn); margin-bottom: 24px; }
+        .ps2-feat-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 24px; line-height: 1.5; color: var(--dark); text-align: center; margin: 0; }
+        @media (min-width: 768px) { .ps2-feat-quote { font-size: 28px; } }
+        .ps2-feat-quote strong { font-style: normal; font-weight: 700; }
+        .ps2-feat-name { margin: 24px 0 0; text-align: center; font-family: 'Open Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.04em; color: var(--dark); opacity: 0.6; text-transform: uppercase; }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -339,6 +345,21 @@ export default function PatternSpotterSalespageV2() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* FEATURED REVIEW */}
+      <section className="ps2-section" style={{ background: "var(--mint)" }}>
+        <div className="ps2-container" style={{ maxWidth: 740 }}>
+          <div className="ps2-feat-stars">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} size={20} fill="currentColor" strokeWidth={0} />
+            ))}
+          </div>
+          <p className="ps2-feat-quote">
+            &quot;Thank you for this! <strong>The results put tears in my eyes.</strong> It felt very personal and safe. Easy to use, and I liked the feature where you choose what fits best.&quot;
+          </p>
+          <p className="ps2-feat-name">— A Pattern Spotter reader</p>
         </div>
       </section>
 
