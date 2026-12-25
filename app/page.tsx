@@ -268,39 +268,24 @@ const PS2_STYLES = `
         .ps2-steps3 { background: var(--mint); padding: 92px 32px 88px; }
         .ps2-steps3-inner { max-width: 1100px; margin: 0 auto; }
         .ps2-steps3-head { text-align: center; max-width: 760px; margin: 0 auto 56px; }
-        .ps2-steps3-eyebrow { display: block; font-weight: 600; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #8a6a4a; margin-bottom: 16px; }
         .ps2-steps3-h2 { font-size: 44px; line-height: 1.15; color: var(--dark); font-weight: 400; }
         .ps2-steps3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-        .ps2-steps3-step { background: #fff; box-shadow: 0 14px 40px rgba(44,53,53,0.08); color: #1a1208; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
-        .ps2-steps3-well { height: 250px; display: flex; align-items: center; justify-content: center; padding: 24px; }
-        .ps2-steps3-w1 { background: #e4e2f1; }
-        .ps2-steps3-w2 { background: var(--cream); }
-        .ps2-steps3-w3 { background: #eadfcf; }
-        .ps2-steps3-ui { width: 100%; background: #fffefb; border-radius: 12px; padding: 18px; box-shadow: 0 8px 24px rgba(44,53,53,0.1); text-align: left; }
-        .ps2-steps3-pill { display: inline-block; font-weight: 600; font-size: 11px; background: #e4e9e6; color: var(--dark); padding: 4px 10px; border-radius: 12px; margin-bottom: 10px; }
-        .ps2-steps3-q { font-family: 'Abril Fatface', serif; font-size: 18px; line-height: 1.25; color: var(--dark); margin-bottom: 12px; }
-        .ps2-steps3-field { font-size: 13px; line-height: 1.45; color: #4a4560; background: #f6f4fc; border: 1px solid #d9d5ec; border-radius: 6px; padding: 10px 12px; }
-        .ps2-steps3-opt { font-size: 12.5px; line-height: 1.4; color: var(--dark); border: 1px solid rgba(26,18,8,0.12); border-radius: 6px; padding: 9px 11px; margin-top: 7px; background: #fff; }
-        .ps2-steps3-opt-on { background: #ece9f6; border-color: var(--lavender); color: #4a4560; }
-        .ps2-steps3-pat { border-left: 4px solid var(--lavender); }
-        .ps2-steps3-pat .ps2-steps3-q { margin-bottom: 8px; }
-        .ps2-steps3-it { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; line-height: 1.4; color: var(--dark); margin-bottom: 12px; }
-        .ps2-steps3-row { font-weight: 600; font-size: 12.5px; color: var(--dark); padding: 9px 0; border-top: 1px solid rgba(26,18,8,0.1); }
-        .ps2-steps3-body { padding: 28px 28px 32px; text-align: left; }
-        .ps2-steps3-num { display: inline-block; width: 32px; height: 32px; border-radius: 50%; background: var(--lavender); color: var(--cream); font-family: 'Abril Fatface', serif; font-size: 16px; line-height: 32px; text-align: center; margin-bottom: 14px; }
-        .ps2-steps3-body h3 { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: var(--dark); margin-bottom: 12px; }
-        .ps2-steps3-body p { font-size: 15.5px; line-height: 1.65; opacity: 0.85; }
-        .ps2-steps3-close { max-width: 760px; margin: 60px auto 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 30px; line-height: 1.4; color: var(--dark); }
+        .ps2-steps3-step { background: #fff; box-shadow: 0 14px 40px rgba(44,53,53,0.08); border-radius: 16px; padding: 36px 32px 40px; text-align: left; }
+        .ps2-steps3-num { display: inline-block; width: 40px; height: 40px; border-radius: 50%; background: var(--lavender); color: var(--cream); font-family: 'Abril Fatface', serif; font-size: 19px; line-height: 40px; text-align: center; margin-bottom: 20px; }
+        .ps2-steps3-step h3 { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 27px; line-height: 1.2; color: var(--dark); margin-bottom: 14px; }
+        .ps2-steps3-step p { font-size: 16px; line-height: 1.7; opacity: 0.85; }
+        .ps2-steps3-close { max-width: 820px; margin: 60px auto 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 28px; line-height: 1.4; color: var(--dark); }
+        .ps2-steps3-close strong { font-weight: 500; }
+        .ps2-steps3-close em { font-style: normal; font-weight: 500; }
         .ps2-steps3-close-mark { display: block; width: 44px; height: 3px; background: var(--lavender); border-radius: 2px; margin: 0 auto 26px; }
         @media (max-width: 900px) {
           .ps2-steps3 { padding: 58px 20px 56px; }
           .ps2-steps3-h2 { font-size: 31px; }
           .ps2-steps3-head { margin-bottom: 34px; }
           .ps2-steps3-grid { grid-template-columns: 1fr; gap: 20px; }
-          .ps2-steps3-well { height: auto; padding: 22px 18px; }
-          .ps2-steps3-body { padding: 24px 22px 28px; }
-          .ps2-steps3-body h3 { font-size: 23px; }
-          .ps2-steps3-close { font-size: 23px; margin-top: 40px; }
+          .ps2-steps3-step { padding: 28px 24px 32px; }
+          .ps2-steps3-step h3 { font-size: 24px; }
+          .ps2-steps3-close { font-size: 21px; margin-top: 40px; }
         }
 `;
 
@@ -526,58 +511,28 @@ export default function PatternSpotterSalespageV2() {
       <section className="ps2-steps3">
         <div className="ps2-steps3-inner">
           <div className="ps2-steps3-head">
-            <span className="ps2-steps3-eyebrow">How it works</span>
-            <h2 className="ps2-steps3-h2 ps2-h">Three steps that make a Pattern Spotter reading feel like it&apos;s about you.</h2>
+            <h2 className="ps2-steps3-h2 ps2-h">Here are the three things that make the Pattern Spotter feel like sitting with a psychologist.</h2>
           </div>
           <div className="ps2-steps3-grid">
             <div className="ps2-steps3-step">
-              <div className="ps2-steps3-well ps2-steps3-w1">
-                <div className="ps2-steps3-ui">
-                  <span className="ps2-steps3-pill">0 / 5 answered</span>
-                  <div className="ps2-steps3-q">The situation you keep finding yourself in</div>
-                  <div className="ps2-steps3-field">I get close to someone and slowly stop saying what I actually want.</div>
-                </div>
-              </div>
-              <div className="ps2-steps3-body">
-                <span className="ps2-steps3-num">1</span>
-                <h3>Start with your situation</h3>
-                <p>Start with a moment you keep coming back to. Five questions help you describe what happens and how you&apos;ve been making sense of it.</p>
-              </div>
+              <span className="ps2-steps3-num">1</span>
+              <h3>10+ years of sitting with people</h3>
+              <p>Behind every reading are 10+ years and 750+ clients. I know how a pattern really shows up in a life, and I&apos;ve built that into the tool, so your reading gives you back what I would say if you were sitting across from me.</p>
             </div>
             <div className="ps2-steps3-step">
-              <div className="ps2-steps3-well ps2-steps3-w2">
-                <div className="ps2-steps3-ui">
-                  <div className="ps2-steps3-q">Which of these feels most true?</div>
-                  <div className="ps2-steps3-opt">Being easy to love meant taking up less space.</div>
-                  <div className="ps2-steps3-opt ps2-steps3-opt-on">Voicing a need felt like putting the relationship at risk.</div>
-                  <div className="ps2-steps3-opt">Love had to be earned by being useful.</div>
-                </div>
-              </div>
-              <div className="ps2-steps3-body">
-                <span className="ps2-steps3-num">2</span>
-                <h3>Choose what rings true</h3>
-                <p>You&apos;ll see different explanations for what might be driving the pattern. Choose the one that best fits your experience.</p>
-              </div>
+              <span className="ps2-steps3-num">2</span>
+              <h3>A systemic lens, not self-blame</h3>
+              <p>The Pattern Spotter doesn&apos;t treat your pattern as a flaw in you. It looks at what it was protecting, and at the family, culture and systems that made it necessary, so you can stop blaming yourself for adapting.</p>
             </div>
             <div className="ps2-steps3-step">
-              <div className="ps2-steps3-well ps2-steps3-w3">
-                <div className="ps2-steps3-ui ps2-steps3-pat">
-                  <div className="ps2-steps3-q">The pattern</div>
-                  <div className="ps2-steps3-it">&ldquo;You lose yourself in relationships. Not all at once, but one adjustment at a time.&rdquo;</div>
-                  <div className="ps2-steps3-row">Where it came from</div>
-                  <div className="ps2-steps3-row">Where it&apos;s still running</div>
-                </div>
-              </div>
-              <div className="ps2-steps3-body">
-                <span className="ps2-steps3-num">3</span>
-                <h3>See what you&apos;ve been missing</h3>
-                <p>See what the pattern may be protecting, where it still shows up, and what you can try next. Your reading is sent to your inbox as a PDF.</p>
-              </div>
+              <span className="ps2-steps3-num">3</span>
+              <h3>Trauma-informed and emotionally literate</h3>
+              <p>Your pattern is put into words the way it&apos;s felt: in emotion, attachment and the body. Nothing pathologising, nothing pushed, just language you can recognise as true.</p>
             </div>
           </div>
           <p className="ps2-steps3-close">
             <span className="ps2-steps3-close-mark" />
-            I built these three steps into Pattern Spotter so you could bring in a situation you know by heart and leave with words for what you&apos;d been missing, and a place to begin when it happens again.
+            And I have taken <strong>ALL</strong> this experience, my systemic lens and the framework from my book <em>Unshame Yourself</em>, and poured this into the Pattern Spotter so you can see the pattern that&apos;s been running your life, all without piecing it together yourself from years of therapy, books and journaling that only ever showed you part of it.
           </p>
         </div>
       </section>
