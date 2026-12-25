@@ -522,29 +522,6 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
-      {/* 4. TRANSFORMATION */}
-      <section className="ps2-section cream">
-        <div className="ps2-container" style={{ maxWidth: 620 }}>
-          <h2 className="ps2-h2 ps2-h center">I thought I was anxious. I was avoidant.</h2>
-          <p className="ps2-p">
-            For a long time, I thought of myself as anxiously attached. I knew how much it affected me when I felt someone pulling away. I wanted closeness, and I spent a lot of time thinking about what might make it feel more secure.
-          </p>
-          <p className="ps2-p">
-            Then I began to notice what I did when closeness asked something of me. When a conversation needed me to say what I actually felt. When being understood meant letting someone see something I&apos;d rather keep to myself.{" "}
-            <span className="ps2-letter-highlight">I could be deeply afraid of losing the connection and avoid the very conversations that would have made it more real.</span>
-          </p>
-          <p className="ps2-p">
-            Once I saw that, I had something different to work with. I could begin to notice the moments when I wanted someone to come closer and was also holding something back. I could ask myself what I was waiting for them to understand, and what I hadn&apos;t actually told them.
-          </p>
-          <p className="ps2-p">
-            That discovery gave me somewhere to go. I could spend all evening trying to work out how someone felt about me. Or I could notice the one sentence I hadn&apos;t said, and get curious about what it would cost me to let them hear it.
-          </p>
-          <p className="ps2-p">
-            That&apos;s what I want a reading to open up for you. You might feel relief at finally seeing why something has been so hard. You might also spot a moment where you have a little more say in what happens next than you&apos;d realized.
-          </p>
-        </div>
-      </section>
-
       {/* 5. HOW IT WORKS */}
       <section className="ps2-steps3">
         <div className="ps2-steps3-inner">
@@ -601,6 +578,29 @@ export default function PatternSpotterSalespageV2() {
           <p className="ps2-steps3-close">
             <span className="ps2-steps3-close-mark" />
             I built these three steps into Pattern Spotter so you could bring in a situation you know by heart and leave with words for what you&apos;d been missing, and a place to begin when it happens again.
+          </p>
+        </div>
+      </section>
+
+      {/* 4. TRANSFORMATION */}
+      <section className="ps2-section cream">
+        <div className="ps2-container" style={{ maxWidth: 620 }}>
+          <h2 className="ps2-h2 ps2-h center">I thought I was anxious. I was avoidant.</h2>
+          <p className="ps2-p">
+            For a long time, I thought of myself as anxiously attached. I knew how much it affected me when I felt someone pulling away. I wanted closeness, and I spent a lot of time thinking about what might make it feel more secure.
+          </p>
+          <p className="ps2-p">
+            Then I began to notice what I did when closeness asked something of me. When a conversation needed me to say what I actually felt. When being understood meant letting someone see something I&apos;d rather keep to myself.{" "}
+            <span className="ps2-letter-highlight">I could be deeply afraid of losing the connection and avoid the very conversations that would have made it more real.</span>
+          </p>
+          <p className="ps2-p">
+            Once I saw that, I had something different to work with. I could begin to notice the moments when I wanted someone to come closer and was also holding something back. I could ask myself what I was waiting for them to understand, and what I hadn&apos;t actually told them.
+          </p>
+          <p className="ps2-p">
+            That discovery gave me somewhere to go. I could spend all evening trying to work out how someone felt about me. Or I could notice the one sentence I hadn&apos;t said, and get curious about what it would cost me to let them hear it.
+          </p>
+          <p className="ps2-p">
+            That&apos;s what I want a reading to open up for you. You might feel relief at finally seeing why something has been so hard. You might also spot a moment where you have a little more say in what happens next than you&apos;d realized.
           </p>
         </div>
       </section>
