@@ -193,6 +193,16 @@ const PS2_STYLES = `
         .ps2-hero-sparkle--1 { top: -6px; right: 34%; width: 24px; height: 24px; }
         .ps2-hero-sparkle--2 { bottom: -28px; left: -10px; width: 18px; height: 18px; color: #fff; opacity: 0.8; }
 
+        /* HERO THEME A: purple with warm glow */
+        .ps2-section.lavender.ps2-hero-a{background:radial-gradient(ellipse 60% 55% at 88% 92%,rgba(211,173,127,.62) 0,rgba(211,173,127,0) 70%),radial-gradient(ellipse 50% 45% at 8% 0%,rgba(212,228,224,.28) 0,transparent 70%),linear-gradient(160deg,#4f4990 0%,#6b65a8 38%,#8f8ac2 72%,#a8a3d3 100%)}
+        .ps2-hero-a .ps2-btn.on-mint{background:linear-gradient(135deg,#d9b48a,#c89878);color:#fff;box-shadow:0 10px 30px rgba(200,152,120,.5)}
+        .ps2-hero-a .ps2-btn.on-mint:hover{background:#b9835f}
+        .ps2-hero-a .ps2-hero-blob--mint{background:#f6dfba;opacity:.45}
+        .ps2-hero-a .ps2-cta-subtext{color:rgba(255,255,255,.85)}
+        .ps2-hero-a .ps2-stat-card{background:rgba(255,255,255,.14);box-shadow:none;border:1px solid rgba(255,255,255,.22)}
+        .ps2-hero-a .ps2-stat-num{color:#f6dfba}
+        .ps2-hero-a .ps2-stat-label{color:rgba(255,255,255,.85)}
+
         .ps2-problem-grid { display: flex; flex-direction: column; gap: 48px; }
         @media (min-width: 900px) { .ps2-problem-grid { flex-direction: row; gap: 64px; align-items: flex-start; } }
         .ps2-problem-left { flex: 1 1 55%; }
@@ -310,7 +320,7 @@ export default function PatternSpotterSalespageV2() {
       </div>
 
       {/* 1. HERO */}
-      <section className="ps2-section lavender" style={{ position: "relative" }}>
+      <section className="ps2-section lavender ps2-hero-a" style={{ position: "relative" }}>
         <div className="ps2-container" style={{ maxWidth: 1080 }}>
           <div className="ps2-hero-grid">
             <div className="ps2-hero-top">
