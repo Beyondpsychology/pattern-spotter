@@ -369,6 +369,39 @@ const PS2_STYLES = `
           .ps2-steps3-step h3 { font-size: 24px; }
           .ps2-steps3-close { font-size: 21px; margin-top: 40px; }
         }
+
+        /* YOU'RE INVITED block */
+        .ps2-inv { background: radial-gradient(ellipse 60% 55% at 88% 100%, rgba(211,173,127,.5) 0, rgba(211,173,127,0) 70%), radial-gradient(ellipse 50% 45% at 8% 0%, rgba(212,228,224,.22) 0, transparent 70%), linear-gradient(160deg, #4f4990 0%, #6b65a8 55%, #7f79bb 100%); padding: 88px 0 0; text-align: center; overflow: hidden; }
+        @media (min-width: 900px) { .ps2-inv { padding: 120px 0 0; } }
+        .ps2-inv-wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+        .ps2-inv-eyebrow { margin: 0 0 18px; text-transform: uppercase; letter-spacing: 0.18em; font-size: 13px; font-weight: 700; color: #e6c590; }
+        .ps2-inv-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 44px; line-height: 1.1; color: #fff; margin: 0 0 24px; text-shadow: 0 0 40px rgba(230,197,144,.25); }
+        @media (min-width: 900px) { .ps2-inv-h { font-size: 72px; } }
+        .ps2-inv-promise { font-size: 19px; line-height: 1.6; font-weight: 300; color: rgba(255,255,255,.92); margin: 0 auto 36px; max-width: 600px; }
+        @media (min-width: 900px) { .ps2-inv-promise { font-size: 22px; } }
+        .ps2-inv-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #d9b48a, #c89878); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 20px 40px; border-radius: 6px; text-decoration: none; box-shadow: 0 10px 30px rgba(200,152,120,.5); transition: all 200ms ease; max-width: 100%; box-sizing: border-box; }
+        .ps2-inv-btn:hover { background: #b9835f; }
+        .ps2-inv-sub { margin: 18px 0 0; font-size: 13px; letter-spacing: 0.04em; color: rgba(255,255,255,.85); }
+
+        /* fan of reading pages */
+        .ps2-inv-fan { --pw: 170px; --off: -0.22; --tx1: 33%; --tx2: 19%; --u: calc(var(--pw) / 100); position: relative; height: 200px; max-width: 760px; margin: 48px auto 0; }
+        @media (min-width: 900px) { .ps2-inv-fan { --pw: 280px; --off: -0.4; --tx1: 46%; --tx2: 24%; height: 300px; margin-top: 64px; } }
+        .ps2-inv-page { position: absolute; left: 50%; bottom: calc(var(--pw) * var(--off)); width: var(--pw); margin-left: calc(var(--pw) / -2); aspect-ratio: 1 / 1.414; background: #fff; border-radius: 4px; box-shadow: 0 18px 50px rgba(30,25,70,.45); padding: calc(var(--u) * 8) calc(var(--u) * 9); box-sizing: border-box; text-align: left; transform-origin: 50% 100%; overflow: hidden; }
+        .ps2-inv-page.p1 { transform: translateX(calc(var(--tx1) * -1)) rotate(-17deg); }
+        .ps2-inv-page.p2 { transform: translateX(calc(var(--tx2) * -1)) rotate(-9deg); }
+        .ps2-inv-page.p4 { transform: translateX(var(--tx2)) rotate(9deg); }
+        .ps2-inv-page.p5 { transform: translateX(var(--tx1)) rotate(17deg); }
+        .ps2-inv-page.p3 { transform: none; z-index: 3; }
+        .ps2-inv-page h4 { margin: 0 0 calc(var(--u) * 5); padding-left: calc(var(--u) * 3); border-left: calc(var(--u) * 1.2) solid #7a73b8; font-family: 'Open Sans', sans-serif; font-weight: 700; font-size: calc(var(--u) * 5.2); letter-spacing: 0.02em; text-transform: uppercase; color: #2C3535; line-height: 1.2; }
+        .ps2-inv-page p { margin: 0; font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: calc(var(--u) * 4.3); line-height: 1.6; color: #3c3f3f; }
+        .ps2-inv-page .ln { display: block; }
+        .ps2-inv-page .ln i { display: block; height: calc(var(--u) * 1.7); border-radius: calc(var(--u) * 1); background: #e6e3f0; margin-bottom: calc(var(--u) * 3.2); }
+        .ps2-inv-page .ln i.short { width: 55%; }
+        .ps2-inv-page.cover { background: #8079b8; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 4); padding-bottom: calc(var(--u) * 40); }
+        .ps2-inv-page.cover .brand { position: absolute; top: calc(var(--u) * 8); left: calc(var(--u) * 9); font-family: 'Abril Fatface', serif; font-weight: 400; font-size: calc(var(--u) * 5); color: #fff; }
+        .ps2-inv-page.cover em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: calc(var(--u) * 6); color: rgba(255,255,255,.85); }
+        .ps2-inv-page.cover strong { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: calc(var(--u) * 11); line-height: 1.1; color: #fff; }
+        .ps2-inv-page.cover .note { font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: calc(var(--u) * 3.6); line-height: 1.5; color: rgba(255,255,255,.8); max-width: 80%; }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -624,6 +657,47 @@ export default function PatternSpotterSalespageV2() {
                 That&apos;s what I built the Pattern Spotter to be. A close read, the kind I&apos;d give you in a session, of what your pattern is actually protecting, and where it&apos;s costing you more than it&apos;s saving you.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* YOU'RE INVITED */}
+      <section className="ps2-inv">
+        <div className="ps2-inv-wrap">
+          <p className="ps2-inv-eyebrow">You&apos;re invited to:</p>
+          <h2 className="ps2-inv-h">The Pattern Spotter</h2>
+          <p className="ps2-inv-promise">Five personalized readings that show you the pattern running your life, what it&apos;s protecting, and where you can finally start changing it.</p>
+          <a href="/tool" className="ps2-inv-btn">Yes, show me my pattern</a>
+          <p className="ps2-inv-sub">€27 one time · 5 readings · sent to you as a PDF</p>
+        </div>
+        <div className="ps2-inv-fan" aria-hidden="true">
+          <div className="ps2-inv-page cover p1">
+            <b className="brand">Beyond Psychology</b>
+            <em>read closely, said clearly</em>
+            <strong>The Pattern Spotter</strong>
+            <span className="note">Your reading, named precisely and in full.</span>
+          </div>
+          <div className="ps2-inv-page p2">
+            <h4>Where it came from</h4>
+            <div className="ln">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i className="short"></i>
+            </div>
+          </div>
+          <div className="ps2-inv-page p4">
+            <h4>Where it is still running</h4>
+            <div className="ln">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i className="short"></i>
+            </div>
+          </div>
+          <div className="ps2-inv-page p5">
+            <h4>A practice to try</h4>
+            <div className="ln">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i className="short"></i>
+            </div>
+          </div>
+          <div className="ps2-inv-page p3">
+            <h4>The pattern</h4>
+            <p>What you are running is a blend of people pleasing and quiet withdrawal. You become easy to be around. You read the room, soften what you need, and keep the peace. And when something finally matters too much to say out loud, you go silent instead, and let the distance say it for you. The cost is that the people closest to you never meet the part of you that wants something different, and you are left feeling unseen by people who were never given the chance to see you.</p>
           </div>
         </div>
       </section>
