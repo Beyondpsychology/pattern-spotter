@@ -645,6 +645,43 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
+      {/* WHAT IT FEELS LIKE TO BE SEEN */}
+      <section className="ps2-seen2">
+        <div className="ps2-seen2-inner">
+          <div className="ps2-seen2-head">
+            <span className="ps2-seen2-eyebrow">A real session</span>
+            <h2 className="ps2-seen2-h2 ps2-h">What it feels like to be seen</h2>
+          </div>
+          <div className="ps2-seen2-story">
+            <div className="ps2-seen2-stats">
+              <div className="ps2-seen2-stat">
+                <span className="ps2-seen2-num">20</span>
+                <span className="ps2-seen2-lbl">Years of therapy</span>
+              </div>
+              <div className="ps2-seen2-sep" />
+              <div className="ps2-seen2-stat">
+                <span className="ps2-seen2-num">25</span>
+                <span className="ps2-seen2-lbl">Minutes, one session</span>
+              </div>
+            </div>
+            <div className="ps2-seen2-quote">
+              <h3 className="ps2-seen2-quote-title">Twenty years of therapy. One twenty-five-minute session.</h3>
+              <p className="ps2-seen2-quote-intro">At the end of our first session, which lasted twenty-five minutes, she said:</p>
+              <blockquote className="ps2-seen2-blockquote">
+                &ldquo;I&apos;ve been in therapy for years and years. Twenty years. And this is my first time talking to you. It&apos;s been twenty-five minutes and you can see exactly what this is about, where things are going wrong, and what I keep running up against. <strong>I feel so seen!</strong>&rdquo;
+              </blockquote>
+            </div>
+          </div>
+          <div className="ps2-seen2-second">
+            <span className="ps2-seen2-mark" />
+            <h3 className="ps2-seen2-quote-title">When someone finally puts it into words</h3>
+            <p className="ps2-seen2-second-p">
+              A woman in a senior management role told me how much it meant to hear me describe what she was going through. I&apos;d found words for something she knew from the inside, but couldn&apos;t quite put a finger on.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* 3. SECRET SAUCE */}
       <section className="ps2-section" style={{ background: "var(--mint)" }}>
         <div className="ps2-container" style={{ maxWidth: 1040 }}>
@@ -698,43 +735,6 @@ export default function PatternSpotterSalespageV2() {
                 That&apos;s what I built the Pattern Spotter to be. A close read, the kind I&apos;d give you in a session, of what your pattern is actually protecting, and where it&apos;s costing you more than it&apos;s saving you.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT IT FEELS LIKE TO BE SEEN */}
-      <section className="ps2-seen2">
-        <div className="ps2-seen2-inner">
-          <div className="ps2-seen2-head">
-            <span className="ps2-seen2-eyebrow">A real session</span>
-            <h2 className="ps2-seen2-h2 ps2-h">What it feels like to be seen</h2>
-          </div>
-          <div className="ps2-seen2-story">
-            <div className="ps2-seen2-stats">
-              <div className="ps2-seen2-stat">
-                <span className="ps2-seen2-num">20</span>
-                <span className="ps2-seen2-lbl">Years of therapy</span>
-              </div>
-              <div className="ps2-seen2-sep" />
-              <div className="ps2-seen2-stat">
-                <span className="ps2-seen2-num">25</span>
-                <span className="ps2-seen2-lbl">Minutes, one session</span>
-              </div>
-            </div>
-            <div className="ps2-seen2-quote">
-              <h3 className="ps2-seen2-quote-title">Twenty years of therapy. One twenty-five-minute session.</h3>
-              <p className="ps2-seen2-quote-intro">At the end of our first session, which lasted twenty-five minutes, she said:</p>
-              <blockquote className="ps2-seen2-blockquote">
-                &ldquo;I&apos;ve been in therapy for years and years. Twenty years. And this is my first time talking to you. It&apos;s been twenty-five minutes and you can see exactly what this is about, where things are going wrong, and what I keep running up against. <strong>I feel so seen!</strong>&rdquo;
-              </blockquote>
-            </div>
-          </div>
-          <div className="ps2-seen2-second">
-            <span className="ps2-seen2-mark" />
-            <h3 className="ps2-seen2-quote-title">When someone finally puts it into words</h3>
-            <p className="ps2-seen2-second-p">
-              A woman in a senior management role told me how much it meant to hear me describe what she was going through. I&apos;d found words for something she knew from the inside, but couldn&apos;t quite put a finger on.
-            </p>
           </div>
         </div>
       </section>
