@@ -82,8 +82,6 @@ const PS2_STYLES = `
         .ps2-sub { font-size: 18px; line-height: 1.75; text-align: center; color: #4a453c; max-width: 560px; margin: 0 auto; }
         .ps2-hero-lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 22px; line-height: 1.45; text-align: center; max-width: 560px; margin: 0 auto; }
         @media (min-width: 768px) { .ps2-hero-lead { font-size: 25px; } }
-        .ps2-hero-punch { font-weight: 700; font-size: 19px; line-height: 1.55; text-align: center; color: #fff; max-width: 560px; margin: 16px auto 0; }
-        @media (min-width: 768px) { .ps2-hero-punch { font-size: 21px; } }
         .ps2-p { font-size: 17px; line-height: 1.8; color: #4a453c; margin: 0 0 24px; }
         @media (min-width: 768px) { .ps2-p { font-size: 18px; } }
         .ps2-quote {
@@ -147,13 +145,10 @@ const PS2_STYLES = `
         .ps2-feat-quote strong { font-style: normal; font-weight: 700; }
         .ps2-feat-name { margin: 24px 0 0; text-align: center; font-family: 'Open Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.04em; color: var(--dark); opacity: 0.6; text-transform: uppercase; }
 
-        .ps2-announce { background: var(--dark); padding: 20px 24px; text-align: center; }
-        .ps2-announce p { max-width: 980px; margin: 0 auto; font-size: 19px; font-weight: 600; line-height: 1.5; color: var(--cream); }
-        .ps2-announce strong { font-weight: 700; color: #d3ad7f; }
-        @media (max-width: 700px) {
-          .ps2-announce { padding: 16px 18px; }
-          .ps2-announce p { font-size: 15.5px; }
-        }
+        .ps2-topbar { background: var(--dark); padding: 24px; text-align: center; }
+        .ps2-topbar p { max-width: 940px; margin: 0 auto; font-size: 17px; line-height: 1.6; font-weight: 700; color: #fff; }
+        .ps2-topbar em { font-style: italic; }
+        @media (min-width: 768px) { .ps2-topbar p { font-size: 20px; } }
 
         .ps2-hero-grid {
           display: grid; grid-template-columns: 1fr; row-gap: 40px;
@@ -173,11 +168,10 @@ const PS2_STYLES = `
           .ps2-hero-top .ps2-h1 { text-align: left; }
           .ps2-hero-rest .ps2-sub { text-align: left; margin-left: 0; }
           .ps2-hero-rest .ps2-hero-lead { text-align: left; }
-          .ps2-hero-rest .ps2-hero-punch { text-align: left; margin-left: 0; }
           .ps2-hero-rest .ps2-cta-wrap { text-align: left; }
           .ps2-hero-rest .ps2-cta-subtext { margin-left: 0; margin-right: 0; }
-          .ps2-hero-rest .ps2-divider { margin-left: 0; }
         }
+        @media (min-width: 900px) { .ps2-hero-rest .ps2-hero-lead { margin-left: 0; } }
         .ps2-hero-visual { grid-area: visual; position: relative; width: 100%; max-width: 420px; margin: 0 auto; text-align: center; }
         @media (min-width: 900px) { .ps2-hero-visual { margin: 0; } }
         .ps2-hero-blob { position: absolute; border-radius: 50%; filter: blur(46px); z-index: 0; }
@@ -308,10 +302,10 @@ export default function PatternSpotterSalespageV2() {
     <div className="ps2-root">
       <style dangerouslySetInnerHTML={{ __html: PS2_STYLES }} />
 
-      {/* ANNOUNCEMENT BANNER */}
-      <div className="ps2-announce">
+      {/* TOP BAR */}
+      <div className="ps2-topbar">
         <p>
-          Want to finally see <strong>the pattern that&apos;s running your life</strong>, so you can stop repeating it and start choosing, without piecing it together yourself from years of therapy, books and journaling?
+          Want to finally understand what keeps you stuck in the same place in life, so you can stop fighting yourself and start working with what&apos;s underneath, <em>without</em> more years of therapy, books and journaling that never quite reached the core?
         </p>
       </div>
 
@@ -320,8 +314,8 @@ export default function PatternSpotterSalespageV2() {
         <div className="ps2-container" style={{ maxWidth: 1080 }}>
           <div className="ps2-hero-grid">
             <div className="ps2-hero-top">
-              <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>Introducing The Pattern Spotter</p>
-              <h1 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>Discover the pattern that&apos;s subconsciously running your life.</h1>
+              <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>Introducing</p>
+              <h1 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>The Pattern Spotter</h1>
             </div>
             <div className="ps2-hero-visual">
               <div className="ps2-hero-blob ps2-hero-blob--mint" />
@@ -344,18 +338,15 @@ export default function PatternSpotterSalespageV2() {
               </div>
             </div>
             <div className="ps2-hero-rest">
-              <p className="ps2-hero-lead" style={{ color: "#fff", marginTop: 20 }}>
-                Want someone to finally see the pattern that keeps you stuck, instead of piecing it together yourself from years of therapy, books, and journaling that only ever showed you part of it?
+              <p className="ps2-hero-lead" style={{ color: "#fff" }}>
+                Say goodbye to repeating the same thing in love, at work or with your family even though you know exactly what&apos;s happening, and say hello to understanding what it protects, with a tool that asks the right questions and reveals the pattern underneath, ensuring you know where to begin.
               </p>
-              <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 18 }}>
-                You know that moment when someone puts it into words and you think, Oh. That&apos;s exactly what&apos;s been happening?
-              </p>
-              <p className="ps2-hero-punch" style={{ marginTop: 14 }}>
-                That&apos;s exactly what the Pattern Spotter does.
+              <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 22 }}>
+                If you&apos;re someone who keeps ending up in the same place in love, at work or with your family OR someone who has done years of therapy, books and journaling and still can&apos;t reach what&apos;s underneath, and you find yourself saying &ldquo;I can see exactly what&apos;s happening, so why can&apos;t I change it?&rdquo; this is for you.
               </p>
               <div className="ps2-cta-wrap">
                 <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
-                <p className="ps2-cta-subtext">€27 for five personalized readings · One-time purchase · Instant access — sent to your inbox as a PDF</p>
+                <p className="ps2-cta-subtext">€27 for five personalized readings · One-time purchase · Instant access · sent to your inbox as a PDF</p>
               </div>
               <div className="ps2-stat-grid">
                 <div className="ps2-stat-card"><div className="ps2-stat-num">€27</div><div className="ps2-stat-label">5 readings</div></div>
