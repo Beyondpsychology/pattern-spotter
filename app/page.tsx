@@ -895,44 +895,6 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
-      {/* ABOUT ME / HELLO THERE */}
-      <section className="ps2-me">
-        <div className="ps2-me-wrap">
-          <h2 className="ps2-me-h">So why am I the right person to help you see your pattern?</h2>
-
-          <div className="ps2-me-grid">
-            <figure className="ps2-me-photo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={MYRTHE_PHOTO_URL} alt="Myrthe Glasbergen, MSc." />
-              <figcaption>
-                <strong>Myrthe Glasbergen, MSc.</strong>
-                <span>Psychologist &amp; founder of Beyond Psychology</span>
-              </figcaption>
-            </figure>
-
-            <div className="ps2-me-text">
-              <p className="ps2-me-hello">Hello there! I&apos;m Myrthe.</p>
-              <p>I&apos;m a psychologist and the founder of Beyond Psychology.</p>
-              <p className="ps2-me-big">I can usually tell within the first few minutes.</p>
-              <p>Someone sits across from me, and before they&apos;ve said much of anything, I already sense where the pattern lives.</p>
-              <p className="ps2-me-lines">
-                <em>The way a sentence stops halfway.</em><br />
-                <em>The small laugh right after something that clearly wasn&apos;t funny.</em><br />
-                <em>The apology that arrives before anyone asked for one.</em>
-              </p>
-              <p>If a behavior survives your own understanding of it, the behavior isn&apos;t the problem anymore.</p>
-              <p className="ps2-me-key">It&apos;s doing a job. Protecting something.</p>
-              <p>Usually something so old you built it before you had words for what you needed protecting from.</p>
-              <p className="ps2-me-q">What would you have had to feel if you hadn&apos;t done that?</p>
-              <p>Sometimes the answer changes the whole story.</p>
-              <p>That&apos;s what I built the Pattern Spotter to be. A close read, the kind I&apos;d give you in a session, of what your pattern is actually protecting, and where it&apos;s costing you more than it&apos;s saving you.</p>
-              <p>And I don&apos;t believe there is anything wrong with you. What you carry is not a personal failing. It&apos;s what happens when you have to abandon yourself to belong.</p>
-              <p className="ps2-me-close">So come as you are, and answer honestly. You don&apos;t need the words yet. That&apos;s what the questions are for.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* TESTIMONIALS */}
       <section className="ps2-tm">
         <div className="ps2-tm-wrap">
@@ -968,6 +930,44 @@ export default function PatternSpotterSalespageV2() {
               <blockquote>&ldquo;I really love the thorough explanation, and the way it lovingly acknowledges why the pattern developed in the first place.&rdquo;</blockquote>
               <figcaption>A Pattern Spotter reader</figcaption>
             </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT ME / HELLO THERE */}
+      <section className="ps2-me">
+        <div className="ps2-me-wrap">
+          <h2 className="ps2-me-h">So why am I the right person to help you see your pattern?</h2>
+
+          <div className="ps2-me-grid">
+            <figure className="ps2-me-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={MYRTHE_PHOTO_URL} alt="Myrthe Glasbergen, MSc." />
+              <figcaption>
+                <strong>Myrthe Glasbergen, MSc.</strong>
+                <span>Psychologist &amp; founder of Beyond Psychology</span>
+              </figcaption>
+            </figure>
+
+            <div className="ps2-me-text">
+              <p className="ps2-me-hello">Hello there! I&apos;m Myrthe.</p>
+              <p>I&apos;m a psychologist and the founder of Beyond Psychology.</p>
+              <p className="ps2-me-big">I can usually tell within the first few minutes.</p>
+              <p>Someone sits across from me, and before they&apos;ve said much of anything, I already sense where the pattern lives.</p>
+              <p className="ps2-me-lines">
+                <em>The way a sentence stops halfway.</em><br />
+                <em>The small laugh right after something that clearly wasn&apos;t funny.</em><br />
+                <em>The apology that arrives before anyone asked for one.</em>
+              </p>
+              <p>If a behavior survives your own understanding of it, the behavior isn&apos;t the problem anymore.</p>
+              <p className="ps2-me-key">It&apos;s doing a job. Protecting something.</p>
+              <p>Usually something so old you built it before you had words for what you needed protecting from.</p>
+              <p className="ps2-me-q">What would you have had to feel if you hadn&apos;t done that?</p>
+              <p>Sometimes the answer changes the whole story.</p>
+              <p>That&apos;s what I built the Pattern Spotter to be. A close read, the kind I&apos;d give you in a session, of what your pattern is actually protecting, and where it&apos;s costing you more than it&apos;s saving you.</p>
+              <p>And I don&apos;t believe there is anything wrong with you. What you carry is not a personal failing. It&apos;s what happens when you have to abandon yourself to belong.</p>
+              <p className="ps2-me-close">So come as you are, and answer honestly. You don&apos;t need the words yet. That&apos;s what the questions are for.</p>
+            </div>
           </div>
         </div>
       </section>
