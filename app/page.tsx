@@ -242,6 +242,14 @@ const PS2_STYLES = `
         @media (min-width: 768px) { .ps2-wi-card p.ps2-wi-ps { font-size: 17px; padding: 24px 32px; } }
         .ps2-wi-ps strong { color: var(--eyebrow); font-weight: 700; letter-spacing: 0.08em; }
 
+        /* WHAT IF photo + story */
+        .ps2-wi-story { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; margin: 0 0 22px; text-align: center; }
+        @media (min-width: 768px) { .ps2-wi-story { grid-template-columns: 132px minmax(0,1fr); gap: 36px; align-items: start; text-align: left; } }
+        .ps2-wi-photo { margin: 0 auto; width: 132px; }
+        .ps2-wi-photo img { display: block; width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 4px solid #fff; box-shadow: 0 8px 22px rgba(44,53,53,0.18); }
+        .ps2-wi-photo figcaption { font-size: 12px; font-weight: 600; color: var(--dark); margin-top: 10px; text-align: center; line-height: 1.35; }
+        .ps2-wi-story-text p:last-child { margin-bottom: 0; }
+
         .ps2-letter-highlight { font-style: italic; font-weight: 700; color: var(--dark); }
 
         .ps2-sauce-grid { display: flex; flex-direction: column; gap: 40px; }
@@ -453,8 +461,17 @@ export default function PatternSpotterSalespageV2() {
       <section className="ps2-wi">
         <div className="ps2-wi-card">
           <h2 className="ps2-wi-h">What if you could finally see what your pattern has been protecting you from, <span className="plus">PLUS</span> where you actually have a choice?</h2>
-          <p>I, Myrthe, spent years thinking I was anxious. I knew the language, I&apos;d read the books, I could explain myself to anyone. And I still kept doing the same thing, because I had misread my own pattern. I could be deeply afraid of losing someone and still avoid the very conversations that would have brought us closer.</p>
-          <p>I see this again and again with the people I sit with. Most of them don&apos;t lack insight into themselves. They lack the right questions, and they lack the MIRROR that sees their blind spots.</p>
+          <div className="ps2-wi-story">
+            <figure className="ps2-wi-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://beyondpsychology.eu/wp-content/uploads/2026/05/IMG_8885.jpeg" alt="Myrthe Glasbergen" />
+              <figcaption>Myrthe Glasbergen, MSc.</figcaption>
+            </figure>
+            <div className="ps2-wi-story-text">
+              <p>I, Myrthe, spent years thinking I was anxious. I knew the language, I&apos;d read the books, I could explain myself to anyone. And I still kept doing the same thing, because I had misread my own pattern. I could be deeply afraid of losing someone and still avoid the very conversations that would have brought us closer.</p>
+              <p>I see this again and again with the people I sit with. Most of them don&apos;t lack insight into themselves. They lack the right questions, and they lack the MIRROR that sees their blind spots.</p>
+            </div>
+          </div>
           <p>That is why I built the Pattern Spotter. It asks you the right questions, and it is the mirror that sees what you can&apos;t. You answer five, and it writes you a reading the way I&apos;d say it across the table: what your pattern does, what it&apos;s protecting, where it started, where it&apos;s still running, and where you have a choice.</p>
           <p className="ps2-wi-key">And it is the KEY to working with what&apos;s underneath, and finally seeing that nothing was ever wrong with you.</p>
           <p className="ps2-wi-ps"><strong>P.S.</strong> If your first reading doesn&apos;t feel true to you, tell me within 7 days and I&apos;ll refund you. You get five personalized readings for a one-time €27, so you can look at more than one pattern.</p>
