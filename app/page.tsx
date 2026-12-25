@@ -604,6 +604,47 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
+      {/* YOU'RE INVITED */}
+      <section className="ps2-inv">
+        <div className="ps2-inv-wrap">
+          <p className="ps2-inv-eyebrow">You&apos;re invited to:</p>
+          <h2 className="ps2-inv-h">The Pattern Spotter</h2>
+          <p className="ps2-inv-promise">Five personalized readings that show you the pattern running your life, what it&apos;s protecting, and where you can finally start changing it.</p>
+          <a href="/tool" className="ps2-inv-btn">Yes, show me my pattern</a>
+          <p className="ps2-inv-sub">€27 one time · 5 readings · sent to you as a PDF</p>
+        </div>
+        <div className="ps2-inv-fan" aria-hidden="true">
+          <div className="ps2-inv-page cover p1">
+            <b className="brand">Beyond Psychology</b>
+            <em>read closely, said clearly</em>
+            <strong>The Pattern Spotter</strong>
+            <span className="note">Your reading, named precisely and in full.</span>
+          </div>
+          <div className="ps2-inv-page p2">
+            <h4>Where it came from</h4>
+            <div className="ln">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i className="short"></i>
+            </div>
+          </div>
+          <div className="ps2-inv-page p4">
+            <h4>Where it is still running</h4>
+            <div className="ln">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i className="short"></i>
+            </div>
+          </div>
+          <div className="ps2-inv-page p5">
+            <h4>A practice to try</h4>
+            <div className="ln">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i className="short"></i>
+            </div>
+          </div>
+          <div className="ps2-inv-page p3">
+            <h4>The pattern</h4>
+            <p>What you are running is a blend of people pleasing and quiet withdrawal. You become easy to be around. You read the room, soften what you need, and keep the peace. And when something finally matters too much to say out loud, you go silent instead, and let the distance say it for you. The cost is that the people closest to you never meet the part of you that wants something different, and you are left feeling unseen by people who were never given the chance to see you.</p>
+          </div>
+        </div>
+      </section>
+
       {/* 3. SECRET SAUCE */}
       <section className="ps2-section" style={{ background: "var(--mint)" }}>
         <div className="ps2-container" style={{ maxWidth: 1040 }}>
@@ -657,47 +698,6 @@ export default function PatternSpotterSalespageV2() {
                 That&apos;s what I built the Pattern Spotter to be. A close read, the kind I&apos;d give you in a session, of what your pattern is actually protecting, and where it&apos;s costing you more than it&apos;s saving you.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* YOU'RE INVITED */}
-      <section className="ps2-inv">
-        <div className="ps2-inv-wrap">
-          <p className="ps2-inv-eyebrow">You&apos;re invited to:</p>
-          <h2 className="ps2-inv-h">The Pattern Spotter</h2>
-          <p className="ps2-inv-promise">Five personalized readings that show you the pattern running your life, what it&apos;s protecting, and where you can finally start changing it.</p>
-          <a href="/tool" className="ps2-inv-btn">Yes, show me my pattern</a>
-          <p className="ps2-inv-sub">€27 one time · 5 readings · sent to you as a PDF</p>
-        </div>
-        <div className="ps2-inv-fan" aria-hidden="true">
-          <div className="ps2-inv-page cover p1">
-            <b className="brand">Beyond Psychology</b>
-            <em>read closely, said clearly</em>
-            <strong>The Pattern Spotter</strong>
-            <span className="note">Your reading, named precisely and in full.</span>
-          </div>
-          <div className="ps2-inv-page p2">
-            <h4>Where it came from</h4>
-            <div className="ln">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i className="short"></i>
-            </div>
-          </div>
-          <div className="ps2-inv-page p4">
-            <h4>Where it is still running</h4>
-            <div className="ln">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i className="short"></i>
-            </div>
-          </div>
-          <div className="ps2-inv-page p5">
-            <h4>A practice to try</h4>
-            <div className="ln">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i className="short"></i>
-            </div>
-          </div>
-          <div className="ps2-inv-page p3">
-            <h4>The pattern</h4>
-            <p>What you are running is a blend of people pleasing and quiet withdrawal. You become easy to be around. You read the room, soften what you need, and keep the peace. And when something finally matters too much to say out loud, you go silent instead, and let the distance say it for you. The cost is that the people closest to you never meet the part of you that wants something different, and you are left feeling unseen by people who were never given the chance to see you.</p>
           </div>
         </div>
       </section>
