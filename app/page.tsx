@@ -151,9 +151,13 @@ const PS2_STYLES = `
         .ps2-feat-quote strong { font-style: normal; font-weight: 700; }
         .ps2-feat-name { margin: 24px 0 0; text-align: center; font-family: 'Open Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.04em; color: var(--dark); opacity: 0.6; text-transform: uppercase; }
 
-        .ps2-announce { background: var(--mint-btn); color: #fff; text-align: center; padding: 12px 20px; font-size: 13px; font-weight: 600; line-height: 1.4; }
-        .ps2-announce a { color: #fff; text-decoration: underline; font-weight: 700; }
-        @media (min-width: 768px) { .ps2-announce { font-size: 14px; } }
+        .ps2-announce { background: var(--dark); padding: 20px 24px; text-align: center; }
+        .ps2-announce p { max-width: 980px; margin: 0 auto; font-size: 19px; font-weight: 300; line-height: 1.5; color: var(--cream); }
+        .ps2-announce strong { font-weight: 600; color: #d3ad7f; }
+        @media (max-width: 700px) {
+          .ps2-announce { padding: 16px 18px; }
+          .ps2-announce p { font-size: 15.5px; }
+        }
 
         .ps2-hero-grid { display: flex; flex-direction: column; gap: 56px; align-items: center; }
         @media (min-width: 900px) { .ps2-hero-grid { flex-direction: row; align-items: center; gap: 48px; } }
@@ -301,11 +305,7 @@ export default function PatternSpotterSalespageV2() {
       {/* ANNOUNCEMENT BANNER */}
       <div className="ps2-announce">
         <p>
-          The Pattern Spotter is also available in the membership, from €9,99/month —{" "}
-          <a href={MEMBERSHIP_URL} target="_blank" rel="noopener noreferrer">
-            become a member here
-          </a>
-          .
+          Want to finally see <strong>the pattern that&apos;s running your life</strong>, so you can stop repeating it and start choosing, without piecing it together yourself from years of therapy, books and journaling?
         </p>
       </div>
 
