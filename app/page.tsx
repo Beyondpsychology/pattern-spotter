@@ -427,6 +427,22 @@ const PS2_STYLES = `
         .ps2-in-deliver { margin: 28px 0 0; padding: 16px 20px; background: var(--cream); border-radius: 10px; font-size: 16px; line-height: 1.6; font-weight: 300; color: #3c3f3f; }
         .ps2-in-deliver strong { font-weight: 700; color: var(--dark); }
         .ps2-in-note { margin: 0; font-size: 14px; line-height: 1.6; color: #6a6357; font-weight: 300; }
+
+        /* PRICE / CTA block */
+        .ps2-pr { background: #fff; padding: 72px 0; }
+        @media (min-width: 900px) { .ps2-pr { padding: 104px 0; } }
+        .ps2-pr-wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+        .ps2-pr-box { background: var(--cream); border: 2px solid var(--dark); border-radius: 12px; padding: 40px 24px; text-align: center; }
+        @media (min-width: 900px) { .ps2-pr-box { padding: 56px 64px; } }
+        .ps2-pr-eyebrow { margin: 0 0 18px; text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; line-height: 1.6; font-weight: 700; color: var(--eyebrow); }
+        @media (min-width: 900px) { .ps2-pr-eyebrow { font-size: 13px; } }
+        .ps2-pr-price { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 56px; line-height: 1.05; color: var(--dark); margin: 0; }
+        @media (min-width: 900px) { .ps2-pr-price { font-size: 80px; } }
+        .ps2-pr-once { margin: 6px 0 30px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 22px; color: var(--brown); }
+        .ps2-pr-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #d9b48a, #c89878); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 20px 40px; border-radius: 6px; text-decoration: none; box-shadow: 0 10px 30px rgba(200,152,120,.45); transition: all 200ms ease; max-width: 100%; box-sizing: border-box; }
+        .ps2-pr-btn:hover { background: #b9835f; }
+        .ps2-pr-urgency { margin: 24px 0 6px; font-size: 16px; line-height: 1.5; font-weight: 700; color: var(--dark); }
+        .ps2-pr-small { margin: 0; font-size: 13px; line-height: 1.6; letter-spacing: 0.03em; color: #6a6357; font-weight: 300; }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -732,6 +748,20 @@ export default function PatternSpotterSalespageV2() {
             <h3 className="ps2-in-h">Your next step, matched to your pattern</h3>
             <p className="ps2-in-p">A reading shows you what&apos;s running. Every one ends with a recommendation for the guided session that fits what you just discovered, so you&apos;re never left with insight and nowhere to go.</p>
             <p className="ps2-in-note">The sessions are optional. You can buy them separately, or they&apos;re included in the membership.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* PRICE / CTA */}
+      <section className="ps2-pr">
+        <div className="ps2-pr-wrap">
+          <div className="ps2-pr-box">
+            <p className="ps2-pr-eyebrow">One session with me costs €200. Your five readings?</p>
+            <p className="ps2-pr-price">Only €27</p>
+            <p className="ps2-pr-once">one time</p>
+            <a href="/tool" className="ps2-pr-btn">Yes, show me my pattern</a>
+            <p className="ps2-pr-urgency">Your first reading is ready minutes from now.</p>
+            <p className="ps2-pr-small">One time payment · 5 readings · PDF to keep · 7 day refund</p>
           </div>
         </div>
       </section>
