@@ -429,6 +429,7 @@ const PS2_STYLES = `
         .ps2-in-deliver { margin: 28px 0 0; padding: 16px 20px; background: var(--cream); border-radius: 10px; font-size: 17px; line-height: 1.6; font-weight: 300; color: #3c3f3f; }
         .ps2-in-deliver strong { font-weight: 700; color: var(--dark); }
         .ps2-in-note { margin: 0; font-size: 14px; line-height: 1.6; color: #6a6357; font-weight: 300; }
+        .ps2-in-note-link { color: var(--brown); font-weight: 700; text-decoration: underline; }
 
         /* PRICE / CTA block */
         .ps2-pr { background: #fff; padding: 72px 0; }
@@ -767,7 +768,7 @@ export default function PatternSpotterSalespageV2() {
           <div className="ps2-in-card soft">
             <h3 className="ps2-in-h">Your next step, matched to your pattern</h3>
             <p className="ps2-in-p">A reading shows you what&apos;s running. Every one ends with a recommendation for the guided session that fits what you just discovered, so you&apos;re never left with insight and nowhere to go.</p>
-            <p className="ps2-in-note">The sessions are optional. You can buy them separately, or they&apos;re included in the membership.</p>
+            <p className="ps2-in-note">The sessions are optional. You can buy them separately, or they&apos;re included in the <a href="https://beyondpsychology.eu/become-a-member/" target="_blank" rel="noopener noreferrer" className="ps2-in-note-link">membership</a>.</p>
           </div>
         </div>
       </section>
