@@ -402,6 +402,31 @@ const PS2_STYLES = `
         .ps2-inv-page.cover em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: calc(var(--u) * 6); color: rgba(255,255,255,.85); }
         .ps2-inv-page.cover strong { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: calc(var(--u) * 11); line-height: 1.1; color: #fff; }
         .ps2-inv-page.cover .note { font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: calc(var(--u) * 3.6); line-height: 1.5; color: rgba(255,255,255,.8); max-width: 80%; }
+
+        /* HERE'S WHAT'S INSIDE block */
+        .ps2-in { background: var(--mint); padding: 80px 0; }
+        @media (min-width: 900px) { .ps2-in { padding: 112px 0; } }
+        .ps2-in-wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+        .ps2-in-eyebrow { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 32px; line-height: 1.2; color: var(--dark); text-align: center; margin: 0 0 40px; }
+        @media (min-width: 900px) { .ps2-in-eyebrow { font-size: 44px; margin-bottom: 52px; } }
+        .ps2-in-card { background: #fff; border-radius: 16px; padding: 32px 24px; margin-bottom: 24px; box-shadow: 0 8px 30px rgba(44,53,53,.07); text-align: left; }
+        @media (min-width: 900px) { .ps2-in-card { padding: 48px 56px; } }
+        .ps2-in-card.soft { background: transparent; box-shadow: none; border: 1px solid rgba(44,53,53,.16); }
+        .ps2-in-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: var(--dark); margin: 0 0 14px; }
+        @media (min-width: 900px) { .ps2-in-h { font-size: 32px; } }
+        .ps2-in-value { margin: 0 0 24px; font-size: 14px; letter-spacing: 0.04em; color: #6a6357; font-weight: 600; }
+        .ps2-in-value span { display: inline-block; background: #f3e4cf; color: #8a5d36; text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; margin-right: 8px; }
+        .ps2-in-lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 24px; line-height: 1.3; color: var(--brown); margin: 0 0 20px; }
+        @media (min-width: 900px) { .ps2-in-lead { font-size: 28px; } }
+        .ps2-in-p { font-size: 17px; line-height: 1.7; font-weight: 300; color: #3c3f3f; margin: 0 0 20px; }
+        .ps2-in-list { list-style: none; margin: 0 0 24px; padding: 0; }
+        .ps2-in-list li { position: relative; padding: 16px 0 16px 34px; border-top: 1px solid rgba(44,53,53,.12); font-size: 17px; line-height: 1.6; font-weight: 300; color: #3c3f3f; }
+        .ps2-in-list li:last-child { border-bottom: 1px solid rgba(44,53,53,.12); }
+        .ps2-in-list li::before { content: "✦"; position: absolute; left: 4px; top: 16px; color: var(--eyebrow); font-size: 15px; }
+        .ps2-in-list strong { font-weight: 700; color: var(--dark); }
+        .ps2-in-deliver { margin: 28px 0 0; padding: 16px 20px; background: var(--cream); border-radius: 10px; font-size: 16px; line-height: 1.6; font-weight: 300; color: #3c3f3f; }
+        .ps2-in-deliver strong { font-weight: 700; color: var(--dark); }
+        .ps2-in-note { margin: 0; font-size: 14px; line-height: 1.6; color: #6a6357; font-weight: 300; }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -678,6 +703,35 @@ export default function PatternSpotterSalespageV2() {
             <p className="ps2-seen2-second-p">
               A woman in a senior management role told me how much it meant to hear me describe what she was going through. I&apos;d found words for something she knew from the inside, but couldn&apos;t quite put a finger on.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* HERE'S WHAT'S INSIDE */}
+      <section className="ps2-in">
+        <div className="ps2-in-wrap">
+          <h2 className="ps2-in-eyebrow">Here&apos;s what&apos;s inside...</h2>
+
+          <div className="ps2-in-card">
+            <h3 className="ps2-in-h">5 Personalized Pattern Readings</h3>
+            <p className="ps2-in-value"><span>Value</span> €200 · what one session with me costs</p>
+            <p className="ps2-in-lead">Say goodbye to wondering why you keep ending up in the same place!</p>
+            <p className="ps2-in-p">Each reading is written for you, from your own answers, the way I&apos;d say it across the table. You answer five questions, and you get five sections back:</p>
+            <ul className="ps2-in-list">
+              <li><strong>The pattern</strong>, named precisely, so you finally have words for what you do and what it&apos;s protecting.</li>
+              <li><strong>Where it came from</strong>, so you can see it made sense back then.</li>
+              <li><strong>Where it&apos;s still running</strong>, so you notice it in love, at work or with your family.</li>
+              <li><strong>Where you&apos;re less of a victim than you think</strong>, so you see where you have a choice, without blaming yourself.</li>
+              <li><strong>A practice to try</strong>, so you know where to begin.</li>
+            </ul>
+            <p className="ps2-in-p">And because you get five readings, you can look at more than one pattern.</p>
+            <p className="ps2-in-deliver"><strong>Delivered instantly.</strong> The moment you&apos;ve answered, your reading appears on screen and lands in your inbox as a PDF to keep.</p>
+          </div>
+
+          <div className="ps2-in-card soft">
+            <h3 className="ps2-in-h">Your next step, matched to your pattern</h3>
+            <p className="ps2-in-p">A reading shows you what&apos;s running. Every one ends with a recommendation for the guided session that fits what you just discovered, so you&apos;re never left with insight and nowhere to go.</p>
+            <p className="ps2-in-note">The sessions are optional. You can buy them separately, or they&apos;re included in the membership.</p>
           </div>
         </div>
       </section>
