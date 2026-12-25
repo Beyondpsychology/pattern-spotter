@@ -209,7 +209,7 @@ const PS2_STYLES = `
         .ps2-rt.alt { background: var(--cream); }
         @media (min-width: 900px) { .ps2-rt { padding: 112px 0; } }
         .ps2-rt-wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0,1fr); grid-template-areas: "main" "side" "quote"; row-gap: 48px; }
-        @media (min-width: 900px) { .ps2-rt-wrap { grid-template-columns: minmax(0,6fr) minmax(0,5fr); grid-template-areas: "main side" "quote side"; column-gap: 80px; row-gap: 0; grid-template-rows: auto 1fr; align-items: start; } }
+        @media (min-width: 900px) { .ps2-rt-wrap { grid-template-columns: minmax(0,6fr) minmax(0,5fr); grid-template-areas: "main side" "main quote"; column-gap: 80px; row-gap: 0; grid-template-rows: auto 1fr; align-items: start; } }
         .ps2-rt-main { grid-area: main; }
         .ps2-rt-side { grid-area: side; padding-top: 6px; }
         .ps2-rt-quote { grid-area: quote; }
@@ -219,7 +219,7 @@ const PS2_STYLES = `
         .ps2-rt-body { font-size: 18px; line-height: 1.8; font-weight: 300; color: #3f3a33; margin: 0 0 22px; }
         @media (min-width: 900px) { .ps2-rt-body { font-size: 19px; } }
         .ps2-rt-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 28px; line-height: 1.3; color: var(--dark); margin: 0; }
-        @media (min-width: 900px) { .ps2-rt-quote { font-size: 38px; margin-top: 26px; } }
+        @media (min-width: 900px) { .ps2-rt-quote { font-size: 36px; margin-top: 40px; } }
         .ps2-rt-lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 23px; line-height: 1.4; color: var(--dark); margin: 0 0 18px; }
         .ps2-rt-row { border-top: 1px solid rgba(44,53,53,0.16); padding: 26px 0; font-size: 19px; line-height: 1.6; font-weight: 300; color: #3f3a33; }
         .ps2-rt-row:last-child { border-bottom: 1px solid rgba(44,53,53,0.16); }
