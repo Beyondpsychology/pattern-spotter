@@ -265,10 +265,43 @@ const PS2_STYLES = `
         .ps2-sample-image img { width: 100%; border-radius: 10px; box-shadow: 0 20px 44px rgba(26,18,8,0.18); display: block; }
         .ps2-sample-line { font-weight: 700; color: var(--dark); margin: 0 0 8px; }
 
-        .ps2-howit-grid { display: flex; flex-direction: column; gap: 40px; margin-top: 44px; }
-        @media (min-width: 860px) { .ps2-howit-grid { flex-direction: row; align-items: flex-start; gap: 28px; } }
-        .ps2-howit-col { flex: 1; }
-        .ps2-howit-img { width: 100%; border-radius: 12px; box-shadow: 0 16px 36px rgba(26,18,8,0.15); display: block; margin-bottom: 20px; }
+        .ps2-steps3 { background: var(--mint); padding: 92px 32px 88px; }
+        .ps2-steps3-inner { max-width: 1100px; margin: 0 auto; }
+        .ps2-steps3-head { text-align: center; max-width: 760px; margin: 0 auto 56px; }
+        .ps2-steps3-eyebrow { display: block; font-weight: 600; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #8a6a4a; margin-bottom: 16px; }
+        .ps2-steps3-h2 { font-size: 44px; line-height: 1.15; color: var(--dark); font-weight: 400; }
+        .ps2-steps3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .ps2-steps3-step { background: #fff; box-shadow: 0 14px 40px rgba(44,53,53,0.08); color: #1a1208; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+        .ps2-steps3-well { height: 250px; display: flex; align-items: center; justify-content: center; padding: 24px; }
+        .ps2-steps3-w1 { background: #e4e2f1; }
+        .ps2-steps3-w2 { background: var(--cream); }
+        .ps2-steps3-w3 { background: #eadfcf; }
+        .ps2-steps3-ui { width: 100%; background: #fffefb; border-radius: 12px; padding: 18px; box-shadow: 0 8px 24px rgba(44,53,53,0.1); text-align: left; }
+        .ps2-steps3-pill { display: inline-block; font-weight: 600; font-size: 11px; background: #e4e9e6; color: var(--dark); padding: 4px 10px; border-radius: 12px; margin-bottom: 10px; }
+        .ps2-steps3-q { font-family: 'Abril Fatface', serif; font-size: 18px; line-height: 1.25; color: var(--dark); margin-bottom: 12px; }
+        .ps2-steps3-field { font-size: 13px; line-height: 1.45; color: #4a4560; background: #f6f4fc; border: 1px solid #d9d5ec; border-radius: 6px; padding: 10px 12px; }
+        .ps2-steps3-opt { font-size: 12.5px; line-height: 1.4; color: var(--dark); border: 1px solid rgba(26,18,8,0.12); border-radius: 6px; padding: 9px 11px; margin-top: 7px; background: #fff; }
+        .ps2-steps3-opt-on { background: #ece9f6; border-color: var(--lavender); color: #4a4560; }
+        .ps2-steps3-pat { border-left: 4px solid var(--lavender); }
+        .ps2-steps3-pat .ps2-steps3-q { margin-bottom: 8px; }
+        .ps2-steps3-it { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; line-height: 1.4; color: var(--dark); margin-bottom: 12px; }
+        .ps2-steps3-row { font-weight: 600; font-size: 12.5px; color: var(--dark); padding: 9px 0; border-top: 1px solid rgba(26,18,8,0.1); }
+        .ps2-steps3-body { padding: 28px 28px 32px; text-align: left; }
+        .ps2-steps3-num { display: inline-block; width: 32px; height: 32px; border-radius: 50%; background: var(--lavender); color: var(--cream); font-family: 'Abril Fatface', serif; font-size: 16px; line-height: 32px; text-align: center; margin-bottom: 14px; }
+        .ps2-steps3-body h3 { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: var(--dark); margin-bottom: 12px; }
+        .ps2-steps3-body p { font-size: 15.5px; line-height: 1.65; opacity: 0.85; }
+        .ps2-steps3-close { max-width: 760px; margin: 60px auto 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 30px; line-height: 1.4; color: var(--dark); }
+        .ps2-steps3-close-mark { display: block; width: 44px; height: 3px; background: var(--lavender); border-radius: 2px; margin: 0 auto 26px; }
+        @media (max-width: 900px) {
+          .ps2-steps3 { padding: 58px 20px 56px; }
+          .ps2-steps3-h2 { font-size: 31px; }
+          .ps2-steps3-head { margin-bottom: 34px; }
+          .ps2-steps3-grid { grid-template-columns: 1fr; gap: 20px; }
+          .ps2-steps3-well { height: auto; padding: 22px 18px; }
+          .ps2-steps3-body { padding: 24px 22px 28px; }
+          .ps2-steps3-body h3 { font-size: 23px; }
+          .ps2-steps3-close { font-size: 23px; margin-top: 40px; }
+        }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -513,33 +546,62 @@ export default function PatternSpotterSalespageV2() {
       </section>
 
       {/* 5. HOW IT WORKS */}
-      <section className="ps2-section white">
-        <div className="ps2-container" style={{ maxWidth: 1040 }}>
-          <p className="ps2-eyebrow">How it works</p>
-          <h2 className="ps2-h2 ps2-h center">Bring one situation. See what&apos;s been happening underneath it.</h2>
-          <div className="ps2-howit-grid">
-            <div className="ps2-howit-col">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="ps2-howit-img" src="/salespage/step-question.png" alt="Answering one of the five questions in the Pattern Spotter" />
-              <p className="ps2-step-title">1. Tell me what keeps happening.</p>
-              <p className="ps2-step-body">Answer five questions about a situation you&apos;d like to understand. It could be something you do in relationships, a decision you keep putting off, or a reaction that surprises you every time it happens.</p>
+      <section className="ps2-steps3">
+        <div className="ps2-steps3-inner">
+          <div className="ps2-steps3-head">
+            <span className="ps2-steps3-eyebrow">How it works</span>
+            <h2 className="ps2-steps3-h2 ps2-h">Three steps that make a Pattern Spotter reading feel like it&apos;s about you.</h2>
+          </div>
+          <div className="ps2-steps3-grid">
+            <div className="ps2-steps3-step">
+              <div className="ps2-steps3-well ps2-steps3-w1">
+                <div className="ps2-steps3-ui">
+                  <span className="ps2-steps3-pill">0 / 5 answered</span>
+                  <div className="ps2-steps3-q">The situation you keep finding yourself in</div>
+                  <div className="ps2-steps3-field">I get close to someone and slowly stop saying what I actually want.</div>
+                </div>
+              </div>
+              <div className="ps2-steps3-body">
+                <span className="ps2-steps3-num">1</span>
+                <h3>Start with your situation</h3>
+                <p>Start with a moment you keep coming back to. Five questions help you describe what happens and how you&apos;ve been making sense of it.</p>
+              </div>
             </div>
-            <div className="ps2-howit-col">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="ps2-howit-img" src="/salespage/step-hypothesis.png" alt="Choosing the explanation that feels most true" />
-              <p className="ps2-step-title">2. See which explanation feels closest.</p>
-              <p className="ps2-step-body">You&apos;ll see different ways of understanding what might be happening. Choose the one that fits your experience best. Sometimes the difference between two explanations is the thing worth paying attention to.</p>
+            <div className="ps2-steps3-step">
+              <div className="ps2-steps3-well ps2-steps3-w2">
+                <div className="ps2-steps3-ui">
+                  <div className="ps2-steps3-q">Which of these feels most true?</div>
+                  <div className="ps2-steps3-opt">Being easy to love meant taking up less space.</div>
+                  <div className="ps2-steps3-opt ps2-steps3-opt-on">Voicing a need felt like putting the relationship at risk.</div>
+                  <div className="ps2-steps3-opt">Love had to be earned by being useful.</div>
+                </div>
+              </div>
+              <div className="ps2-steps3-body">
+                <span className="ps2-steps3-num">2</span>
+                <h3>Choose what rings true</h3>
+                <p>You&apos;ll see different explanations for what might be driving the pattern. Choose the one that best fits your experience.</p>
+              </div>
             </div>
-            <div className="ps2-howit-col">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="ps2-howit-img" src="/salespage/step-reading.png" alt="Part of a finished Pattern Spotter reading" />
-              <p className="ps2-step-title">3. Read what comes back to you.</p>
-              <p className="ps2-step-body">You&apos;ll get a personal reading that brings together the pattern, how it might have formed, where it&apos;s still showing up, and what you can try when you notice it again. A copy comes to your inbox as a PDF.</p>
+            <div className="ps2-steps3-step">
+              <div className="ps2-steps3-well ps2-steps3-w3">
+                <div className="ps2-steps3-ui ps2-steps3-pat">
+                  <div className="ps2-steps3-q">The pattern</div>
+                  <div className="ps2-steps3-it">&ldquo;You lose yourself in relationships. Not all at once, but one adjustment at a time.&rdquo;</div>
+                  <div className="ps2-steps3-row">Where it came from</div>
+                  <div className="ps2-steps3-row">Where it&apos;s still running</div>
+                </div>
+              </div>
+              <div className="ps2-steps3-body">
+                <span className="ps2-steps3-num">3</span>
+                <h3>See what you&apos;ve been missing</h3>
+                <p>See what the pattern may be protecting, where it still shows up, and what you can try next. Your reading is sent to your inbox as a PDF.</p>
+              </div>
             </div>
           </div>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
-          </div>
+          <p className="ps2-steps3-close">
+            <span className="ps2-steps3-close-mark" />
+            I built these three steps into Pattern Spotter so you could bring in a situation you know by heart and leave with words for what you&apos;d been missing, and a place to begin when it happens again.
+          </p>
         </div>
       </section>
 
