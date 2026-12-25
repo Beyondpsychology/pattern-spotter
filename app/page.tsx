@@ -511,7 +511,7 @@ export default function PatternSpotterSalespageV2() {
       <section className="ps2-steps3">
         <div className="ps2-steps3-inner">
           <div className="ps2-steps3-head">
-            <h2 className="ps2-steps3-h2 ps2-h">Here are the three things that make the Pattern Spotter feel like sitting with a psychologist.</h2>
+            <h2 className="ps2-steps3-h2 ps2-h">Here are the three things that make a Pattern Spotter reading go deeper than anything you&apos;ve tried.</h2>
           </div>
           <div className="ps2-steps3-grid">
             <div className="ps2-steps3-step">
@@ -527,7 +527,7 @@ export default function PatternSpotterSalespageV2() {
             <div className="ps2-steps3-step">
               <span className="ps2-steps3-num">3</span>
               <h3>Trauma-informed and emotionally literate</h3>
-              <p>Your pattern is put into words the way it&apos;s felt: in emotion, attachment and the body. Nothing pathologising, nothing pushed, just language you can recognise as true.</p>
+              <p>Your pattern is put into words the way it&apos;s felt: in emotion, attachment and the body. Nothing pathologizing, nothing pushed, just language you can recognize as true.</p>
             </div>
           </div>
           <p className="ps2-steps3-close">
