@@ -149,6 +149,7 @@ const PS2_STYLES = `
         .ps2-topbar p { max-width: 940px; margin: 0 auto; font-size: 17px; line-height: 1.6; font-weight: 700; color: #fff; }
         .ps2-topbar em { font-style: italic; }
         @media (min-width: 768px) { .ps2-topbar p { font-size: 20px; } }
+        .ps2-topbar .ps2-gold { color: #e6c590; text-shadow: 0 0 18px rgba(211,173,127,.55); }
 
         .ps2-hero-grid {
           display: grid; grid-template-columns: 1fr; row-gap: 40px;
@@ -315,7 +316,7 @@ export default function PatternSpotterSalespageV2() {
       {/* TOP BAR */}
       <div className="ps2-topbar">
         <p>
-          Want to finally understand what keeps you stuck in the same place in life, so you can stop fighting yourself and start working with what&apos;s underneath, <em>without</em> more years of therapy, books and journaling that never quite reached the core?
+          Want to finally understand <span className="ps2-gold">what keeps you stuck in the same place in life</span>, so you can stop fighting yourself and start working with what&apos;s underneath, <em>without</em> more years of therapy, books and journaling that never quite reached the core?
         </p>
       </div>
 
