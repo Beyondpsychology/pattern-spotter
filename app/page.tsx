@@ -64,10 +64,6 @@ const PS2_STYLES = `
 
         .ps2-section { padding: 76px 0; }
         @media (min-width: 768px) { .ps2-section { padding: 112px 0; } }
-        .ps2-section.hero-pad { padding-top: 140px; }
-        @media (min-width: 768px) { .ps2-section.hero-pad { padding-top: 132px; } }
-        .ps2-hero-logo { position: absolute; top: 32px; left: 28px; height: 24px; width: auto; }
-        @media (min-width: 768px) { .ps2-hero-logo { top: 40px; left: 40px; height: 36px; } }
         .ps2-section.white { background: #fff; }
         .ps2-section.cream { background: var(--cream); }
         .ps2-section.lavender { background: var(--lavender); color: #fff; }
@@ -152,28 +148,38 @@ const PS2_STYLES = `
         .ps2-feat-name { margin: 24px 0 0; text-align: center; font-family: 'Open Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.04em; color: var(--dark); opacity: 0.6; text-transform: uppercase; }
 
         .ps2-announce { background: var(--dark); padding: 20px 24px; text-align: center; }
-        .ps2-announce p { max-width: 980px; margin: 0 auto; font-size: 19px; font-weight: 300; line-height: 1.5; color: var(--cream); }
-        .ps2-announce strong { font-weight: 600; color: #d3ad7f; }
+        .ps2-announce p { max-width: 980px; margin: 0 auto; font-size: 19px; font-weight: 600; line-height: 1.5; color: var(--cream); }
+        .ps2-announce strong { font-weight: 700; color: #d3ad7f; }
         @media (max-width: 700px) {
           .ps2-announce { padding: 16px 18px; }
           .ps2-announce p { font-size: 15.5px; }
         }
 
-        .ps2-hero-grid { display: flex; flex-direction: column; gap: 56px; align-items: center; }
-        @media (min-width: 900px) { .ps2-hero-grid { flex-direction: row; align-items: center; gap: 48px; } }
-        .ps2-hero-text { width: 100%; }
-        @media (min-width: 900px) {
-          .ps2-hero-text { flex: 1 1 54%; }
-          .ps2-hero-text .ps2-eyebrow { text-align: left; }
-          .ps2-hero-text .ps2-h1 { text-align: left; }
-          .ps2-hero-text .ps2-sub { text-align: left; margin-left: 0; }
-          .ps2-hero-text .ps2-hero-lead { text-align: left; }
-          .ps2-hero-text .ps2-hero-punch { text-align: left; margin-left: 0; }
-          .ps2-hero-text .ps2-cta-wrap { text-align: left; }
-          .ps2-hero-text .ps2-cta-subtext { margin-left: 0; margin-right: 0; }
-          .ps2-hero-text .ps2-divider { margin-left: 0; }
+        .ps2-hero-grid {
+          display: grid; grid-template-columns: 1fr; row-gap: 40px;
+          grid-template-areas: "top" "visual" "rest";
         }
-        .ps2-hero-visual { position: relative; width: 100%; max-width: 420px; flex: 1 1 42%; text-align: center; }
+        @media (min-width: 900px) {
+          .ps2-hero-grid {
+            grid-template-columns: 54fr 42fr; column-gap: 48px; row-gap: 0; align-items: center;
+            grid-template-areas: "top visual" "rest visual";
+          }
+        }
+        .ps2-hero-top { grid-area: top; width: 100%; }
+        .ps2-hero-rest { grid-area: rest; width: 100%; }
+        @media (min-width: 900px) {
+          .ps2-hero-top, .ps2-hero-rest { text-align: left; }
+          .ps2-hero-top .ps2-eyebrow { text-align: left; }
+          .ps2-hero-top .ps2-h1 { text-align: left; }
+          .ps2-hero-rest .ps2-sub { text-align: left; margin-left: 0; }
+          .ps2-hero-rest .ps2-hero-lead { text-align: left; }
+          .ps2-hero-rest .ps2-hero-punch { text-align: left; margin-left: 0; }
+          .ps2-hero-rest .ps2-cta-wrap { text-align: left; }
+          .ps2-hero-rest .ps2-cta-subtext { margin-left: 0; margin-right: 0; }
+          .ps2-hero-rest .ps2-divider { margin-left: 0; }
+        }
+        .ps2-hero-visual { grid-area: visual; position: relative; width: 100%; max-width: 420px; margin: 0 auto; text-align: center; }
+        @media (min-width: 900px) { .ps2-hero-visual { margin: 0; } }
         .ps2-hero-blob { position: absolute; border-radius: 50%; filter: blur(46px); z-index: 0; }
         .ps2-hero-blob--mint { width: 210px; height: 210px; background: var(--mint); opacity: 0.55; top: -36px; left: -30px; }
         .ps2-hero-blob--sand { width: 190px; height: 190px; background: var(--mint-btn); opacity: 0.4; bottom: -24px; right: -24px; }
@@ -310,37 +316,12 @@ export default function PatternSpotterSalespageV2() {
       </div>
 
       {/* 1. HERO */}
-      <section className="ps2-section lavender hero-pad" style={{ position: "relative" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="https://beyondpsychology.eu/wp-content/uploads/2026/08/New-black-white-logo-BP-1-scaled.png"
-          alt="Beyond Psychology"
-          className="ps2-hero-logo"
-        />
+      <section className="ps2-section lavender" style={{ position: "relative" }}>
         <div className="ps2-container" style={{ maxWidth: 1080 }}>
           <div className="ps2-hero-grid">
-            <div className="ps2-hero-text">
+            <div className="ps2-hero-top">
               <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)" }}>Introducing The Pattern Spotter</p>
               <h1 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>Discover the pattern that&apos;s subconsciously running your life.</h1>
-              <p className="ps2-hero-lead" style={{ color: "#fff", marginTop: 20 }}>
-                Want someone to finally see the pattern that keeps you stuck, instead of piecing it together yourself from years of therapy, books, and journaling that only ever showed you part of it?
-              </p>
-              <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 18 }}>
-                You know that moment when someone puts it into words and you think, Oh. That&apos;s exactly what&apos;s been happening?
-              </p>
-              <p className="ps2-hero-punch" style={{ marginTop: 14 }}>
-                That&apos;s exactly what the Pattern Spotter does.
-              </p>
-              <div className="ps2-cta-wrap">
-                <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
-                <p className="ps2-cta-subtext">€27 for five personalized readings · One-time purchase · Instant access — sent to your inbox as a PDF</p>
-              </div>
-              <div className="ps2-stat-grid">
-                <div className="ps2-stat-card"><div className="ps2-stat-num">€27</div><div className="ps2-stat-label">5 readings</div></div>
-                <div className="ps2-stat-card"><div className="ps2-stat-num">5</div><div className="ps2-stat-label">Questions</div></div>
-                <div className="ps2-stat-card"><div className="ps2-stat-num">5</div><div className="ps2-stat-label">Sections</div></div>
-                <div className="ps2-stat-card"><div className="ps2-stat-num">Instant</div><div className="ps2-stat-label">Access</div></div>
-              </div>
             </div>
             <div className="ps2-hero-visual">
               <div className="ps2-hero-blob ps2-hero-blob--mint" />
@@ -360,6 +341,27 @@ export default function PatternSpotterSalespageV2() {
                   <Sparkles size={14} />
                   Built by a psychologist
                 </div>
+              </div>
+            </div>
+            <div className="ps2-hero-rest">
+              <p className="ps2-hero-lead" style={{ color: "#fff", marginTop: 20 }}>
+                Want someone to finally see the pattern that keeps you stuck, instead of piecing it together yourself from years of therapy, books, and journaling that only ever showed you part of it?
+              </p>
+              <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 18 }}>
+                You know that moment when someone puts it into words and you think, Oh. That&apos;s exactly what&apos;s been happening?
+              </p>
+              <p className="ps2-hero-punch" style={{ marginTop: 14 }}>
+                That&apos;s exactly what the Pattern Spotter does.
+              </p>
+              <div className="ps2-cta-wrap">
+                <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
+                <p className="ps2-cta-subtext">€27 for five personalized readings · One-time purchase · Instant access — sent to your inbox as a PDF</p>
+              </div>
+              <div className="ps2-stat-grid">
+                <div className="ps2-stat-card"><div className="ps2-stat-num">€27</div><div className="ps2-stat-label">5 readings</div></div>
+                <div className="ps2-stat-card"><div className="ps2-stat-num">5</div><div className="ps2-stat-label">Questions</div></div>
+                <div className="ps2-stat-card"><div className="ps2-stat-num">5</div><div className="ps2-stat-label">Sections</div></div>
+                <div className="ps2-stat-card"><div className="ps2-stat-num">Instant</div><div className="ps2-stat-label">Access</div></div>
               </div>
             </div>
           </div>
