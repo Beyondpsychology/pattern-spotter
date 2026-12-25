@@ -330,6 +330,9 @@ const PS2_STYLES = `
         .ps2-steps3-close strong { font-weight: 500; }
         .ps2-steps3-close em { font-style: normal; font-weight: 500; }
         .ps2-steps3-close-mark { display: block; width: 44px; height: 3px; background: var(--lavender); border-radius: 2px; margin: 0 auto 26px; }
+        .ps2-steps3-dark { background: var(--dark); }
+        .ps2-steps3-dark .ps2-steps3-h2 { color: var(--cream); }
+        .ps2-steps3-dark .ps2-steps3-close { color: var(--cream); }
         @media (max-width: 900px) {
           .ps2-steps3 { padding: 58px 20px 56px; }
           .ps2-steps3-h2 { font-size: 31px; }
@@ -478,65 +481,8 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
-      {/* 3. SECRET SAUCE */}
-      <section className="ps2-section dark">
-        <div className="ps2-container" style={{ maxWidth: 1040 }}>
-          <div className="ps2-sauce-grid">
-            <div className="ps2-sauce-photo-col">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="ps2-sauce-photo"
-                src="https://beyondpsychology.eu/wp-content/uploads/2026/05/IMG_8887-2-scaled.jpg"
-                alt="Myrthe Glasbergen"
-              />
-              <p className="ps2-signature" style={{ fontFamily: "'Open Sans', sans-serif", fontStyle: "normal", fontWeight: 700, fontSize: 15, marginTop: 16, marginBottom: 2 }}>Myrthe Glasbergen, MSc.</p>
-              <p style={{ fontSize: 13, color: "rgba(255,255,255,0.65)", margin: 0 }}>Psychologist &amp; founder of Beyond Psychology</p>
-            </div>
-            <div className="ps2-sauce-text-col">
-              <h2 className="ps2-h2 ps2-h" style={{ color: "var(--cream)" }}>I can usually tell within the first few minutes.</h2>
-
-              <p className="ps2-p" style={{ color: "rgba(255,255,255,0.85)" }}>
-                Someone sits across from me, and before they&apos;ve said much of anything, I already sense where the pattern lives.
-              </p>
-
-              <p className="ps2-sauce-lines-left">
-                The way a sentence stops halfway.
-                <br />
-                The small laugh right after something that clearly wasn&apos;t funny.
-                <br />
-                The apology that arrives before anyone asked for one.
-              </p>
-
-              <p className="ps2-p" style={{ color: "rgba(255,255,255,0.85)" }}>
-                If a behavior survives your own understanding of it, the behavior isn&apos;t the problem anymore.
-              </p>
-
-              <p className="ps2-p" style={{ color: "#fff", fontWeight: 700 }}>
-                It&apos;s doing a job. Protecting something.
-              </p>
-
-              <p className="ps2-p" style={{ color: "rgba(255,255,255,0.85)" }}>
-                Usually something so old you built it before you had words for what you needed protecting from.
-              </p>
-
-              <p className="ps2-quote ps2-quote-left" style={{ color: "var(--peach)" }}>
-                What would you have had to feel if you hadn&apos;t done that?
-              </p>
-
-              <p className="ps2-p" style={{ color: "rgba(255,255,255,0.85)" }}>
-                Sometimes the answer changes the whole story.
-              </p>
-
-              <p className="ps2-p" style={{ color: "rgba(255,255,255,0.85)", marginBottom: 0 }}>
-                That&apos;s what I built the Pattern Spotter to be. A close read, the kind I&apos;d give you in a session, of what your pattern is actually protecting, and where it&apos;s costing you more than it&apos;s saving you.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 5. HOW IT WORKS */}
-      <section className="ps2-steps3">
+      <section className="ps2-steps3 ps2-steps3-dark">
         <div className="ps2-steps3-inner">
           <div className="ps2-steps3-head">
             <h2 className="ps2-steps3-h2 ps2-h">Here are the 3 elements that make the Pattern Spotter go deeper than any other self-inquiry tool you have tried.</h2>
@@ -562,6 +508,63 @@ export default function PatternSpotterSalespageV2() {
             <span className="ps2-steps3-close-mark" />
             And I have taken <strong>ALL</strong> this experience, my systemic lens and the framework from my book <em>Unshame Yourself</em>, and poured this into the Pattern Spotter so you can see the pattern that&apos;s been running your life, all without piecing it together yourself from years of therapy, books and journaling that only ever showed you part of it.
           </p>
+        </div>
+      </section>
+
+      {/* 3. SECRET SAUCE */}
+      <section className="ps2-section" style={{ background: "var(--mint)" }}>
+        <div className="ps2-container" style={{ maxWidth: 1040 }}>
+          <div className="ps2-sauce-grid">
+            <div className="ps2-sauce-photo-col">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="ps2-sauce-photo"
+                src="https://beyondpsychology.eu/wp-content/uploads/2026/05/IMG_8887-2-scaled.jpg"
+                alt="Myrthe Glasbergen"
+              />
+              <p className="ps2-signature" style={{ fontFamily: "'Open Sans', sans-serif", fontStyle: "normal", fontWeight: 700, fontSize: 15, marginTop: 16, marginBottom: 2, color: "var(--dark)" }}>Myrthe Glasbergen, MSc.</p>
+              <p style={{ fontSize: 13, color: "rgba(44,53,53,0.65)", margin: 0 }}>Psychologist &amp; founder of Beyond Psychology</p>
+            </div>
+            <div className="ps2-sauce-text-col">
+              <h2 className="ps2-h2 ps2-h" style={{ color: "var(--dark)" }}>I can usually tell within the first few minutes.</h2>
+
+              <p className="ps2-p" style={{ color: "rgba(44,53,53,0.85)" }}>
+                Someone sits across from me, and before they&apos;ve said much of anything, I already sense where the pattern lives.
+              </p>
+
+              <p className="ps2-sauce-lines-left" style={{ color: "var(--dark)" }}>
+                The way a sentence stops halfway.
+                <br />
+                The small laugh right after something that clearly wasn&apos;t funny.
+                <br />
+                The apology that arrives before anyone asked for one.
+              </p>
+
+              <p className="ps2-p" style={{ color: "rgba(44,53,53,0.85)" }}>
+                If a behavior survives your own understanding of it, the behavior isn&apos;t the problem anymore.
+              </p>
+
+              <p className="ps2-p" style={{ color: "var(--dark)", fontWeight: 700 }}>
+                It&apos;s doing a job. Protecting something.
+              </p>
+
+              <p className="ps2-p" style={{ color: "rgba(44,53,53,0.85)" }}>
+                Usually something so old you built it before you had words for what you needed protecting from.
+              </p>
+
+              <p className="ps2-quote ps2-quote-left" style={{ color: "var(--lavender)" }}>
+                What would you have had to feel if you hadn&apos;t done that?
+              </p>
+
+              <p className="ps2-p" style={{ color: "rgba(44,53,53,0.85)" }}>
+                Sometimes the answer changes the whole story.
+              </p>
+
+              <p className="ps2-p" style={{ color: "rgba(44,53,53,0.85)", marginBottom: 0 }}>
+                That&apos;s what I built the Pattern Spotter to be. A close read, the kind I&apos;d give you in a session, of what your pattern is actually protecting, and where it&apos;s costing you more than it&apos;s saving you.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
