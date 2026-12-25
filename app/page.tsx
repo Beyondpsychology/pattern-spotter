@@ -469,8 +469,9 @@ const PS2_STYLES = `
         .ps2-pk { background: #e8e5f2; padding: 80px 0; }
         @media (min-width: 900px) { .ps2-pk { padding: 112px 0; } }
         .ps2-pk-head { max-width: 760px; margin: 0 auto 44px; padding: 0 24px; text-align: center; }
+        @media (min-width: 900px) { .ps2-pk-head { max-width: 1040px; } }
         .ps2-pk-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 32px; line-height: 1.2; color: var(--dark); margin: 0 0 14px; }
-        @media (min-width: 900px) { .ps2-pk-h { font-size: 44px; } }
+        @media (min-width: 900px) { .ps2-pk-h { font-size: 38px; white-space: nowrap; } }
         .ps2-pk-sub { font-size: 18px; line-height: 1.6; font-weight: 300; color: #3c3f3f; margin: 0; }
         .ps2-pk-grid { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
         @media (min-width: 900px) { .ps2-pk-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; } }
