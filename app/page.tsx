@@ -384,7 +384,7 @@ export default function PatternSpotterSalespageV2() {
       </section>
 
       {/* FEATURED REVIEW */}
-      <section className="ps2-section" style={{ background: "var(--mint)" }}>
+      <section className="ps2-section" style={{ background: "var(--mint)", padding: "48px 0" }}>
         <div className="ps2-container" style={{ maxWidth: 740 }}>
           <div className="ps2-feat-stars">
             {Array.from({ length: 5 }).map((_, i) => (
