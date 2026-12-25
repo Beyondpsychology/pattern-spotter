@@ -445,6 +445,24 @@ const PS2_STYLES = `
         .ps2-pr-btn:hover { background: #b9835f; }
         .ps2-pr-urgency { margin: 24px 0 6px; font-size: 16px; line-height: 1.5; font-weight: 700; color: var(--dark); }
         .ps2-pr-small { margin: 0; font-size: 13px; line-height: 1.6; letter-spacing: 0.03em; color: #6a6357; font-weight: 300; }
+
+        /* TESTIMONIALS block */
+        .ps2-tm { background: var(--dark); padding: 80px 0; }
+        @media (min-width: 900px) { .ps2-tm { padding: 112px 0; } }
+        .ps2-tm-wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+        .ps2-tm-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--cream); text-align: center; margin: 0 auto 48px; max-width: 760px; }
+        @media (min-width: 900px) { .ps2-tm-h { font-size: 44px; margin-bottom: 64px; } }
+        :where(.ps2-tm) figure { margin: 0; }
+        :where(.ps2-tm) blockquote { margin: 0; }
+        .ps2-tm figcaption { text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; font-weight: 700; color: #e6c590; }
+        .ps2-tm figcaption::before { content: "✦ "; }
+        .ps2-tm-feature { max-width: 860px; margin: 0 auto 56px; text-align: center; }
+        .ps2-tm-feature blockquote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.45; color: #fff; margin-bottom: 24px; }
+        @media (min-width: 900px) { .ps2-tm-feature blockquote { font-size: 30px; } }
+        .ps2-tm-grid { columns: 1; column-gap: 24px; }
+        @media (min-width: 900px) { .ps2-tm-grid { columns: 2; } }
+        .ps2-tm-card { break-inside: avoid; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 28px 26px; margin: 0 0 24px; }
+        .ps2-tm-card blockquote { font-size: 17px; line-height: 1.7; font-weight: 300; color: rgba(245,240,232,.95); margin-bottom: 18px; }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -764,6 +782,45 @@ export default function PatternSpotterSalespageV2() {
             <a href="/tool" className="ps2-pr-btn">Yes, show me my pattern</a>
             <p className="ps2-pr-urgency">Your first reading is ready minutes from now.</p>
             <p className="ps2-pr-small">One time payment · 5 readings · PDF to keep · 7 day refund</p>
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section className="ps2-tm">
+        <div className="ps2-tm-wrap">
+          <h2 className="ps2-tm-h">Here&apos;s what other people have to say about the Pattern Spotter:</h2>
+
+          <figure className="ps2-tm-feature">
+            <blockquote>&ldquo;This isn&apos;t something you rush through. I really had to slow down and tune in to feel where it actually came from, especially since the options were so close to each other. There&apos;s so much nuance in how it spots the pattern and what&apos;s underneath it, it&apos;s brilliant. Your voice is woven through the whole thing. And the way it lands softly at the end, with something real to do next, felt really good.&rdquo;</blockquote>
+            <figcaption>A Pattern Spotter reader</figcaption>
+          </figure>
+
+          <div className="ps2-tm-grid">
+            <figure className="ps2-tm-card">
+              <blockquote>&ldquo;I was hesitant to trust an AI tool. What I liked is that you get multiple possible answers, two didn&apos;t land, the third did. It&apos;s clearly reasoned, so you can choose the one that actually fits you. I came out of it more self-aware.&rdquo;</blockquote>
+              <figcaption>A Pattern Spotter reader</figcaption>
+            </figure>
+            <figure className="ps2-tm-card">
+              <blockquote>&ldquo;You don&apos;t get the feeling you did something wrong, but you do get complete honesty.&rdquo;</blockquote>
+              <figcaption>A Pattern Spotter reader</figcaption>
+            </figure>
+            <figure className="ps2-tm-card">
+              <blockquote>&ldquo;The pattern spotter helped me get to the core of a wound I could not lay my finger on myself. Really helpful! I love how easy this is. Thank you!&rdquo;</blockquote>
+              <figcaption>A Pattern Spotter reader</figcaption>
+            </figure>
+            <figure className="ps2-tm-card">
+              <blockquote>&ldquo;The story I might be telling myself really resonated. A beautiful insight came out of it.&rdquo;</blockquote>
+              <figcaption>A Pattern Spotter reader</figcaption>
+            </figure>
+            <figure className="ps2-tm-card">
+              <blockquote>&ldquo;Thank you for this! The results put tears in my eyes. It felt very personal and safe. Easy to use, and I liked the feature where you choose what fits best.&rdquo;</blockquote>
+              <figcaption>A Pattern Spotter reader</figcaption>
+            </figure>
+            <figure className="ps2-tm-card">
+              <blockquote>&ldquo;I really love the thorough explanation, and the way it lovingly acknowledges why the pattern developed in the first place.&rdquo;</blockquote>
+              <figcaption>A Pattern Spotter reader</figcaption>
+            </figure>
           </div>
         </div>
       </section>
