@@ -536,6 +536,38 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
+      {/* FROM THIS TO THIS */}
+      <section className="ps2-ft">
+        <div className="ps2-ft-wrap">
+          <h2 className="ps2-ft-h">Imagine how it will feel...</h2>
+          <div className="ps2-ft-labels" aria-hidden="true">
+            <p>To go from this:</p>
+            <span></span>
+            <p>To this:</p>
+          </div>
+          <div className="ps2-ft-row">
+            <p className="ps2-ft-from">Doing the same thing again and not knowing what&apos;s behind it...</p>
+            <span className="ps2-ft-arrow" aria-hidden="true">→</span>
+            <p className="ps2-ft-to">Seeing exactly what your pattern does, and what it&apos;s protecting</p>
+          </div>
+          <div className="ps2-ft-row">
+            <p className="ps2-ft-from">Explaining yourself perfectly and still repeating it...</p>
+            <span className="ps2-ft-arrow" aria-hidden="true">→</span>
+            <p className="ps2-ft-to">Having the words, and a mirror that shows what you couldn&apos;t see</p>
+          </div>
+          <div className="ps2-ft-row">
+            <p className="ps2-ft-from">Quietly wondering what&apos;s wrong with you...</p>
+            <span className="ps2-ft-arrow" aria-hidden="true">→</span>
+            <p className="ps2-ft-to">Knowing it made sense, and that nothing was ever wrong with you</p>
+          </div>
+          <div className="ps2-ft-row">
+            <p className="ps2-ft-from">Not knowing where to begin...</p>
+            <span className="ps2-ft-arrow" aria-hidden="true">→</span>
+            <p className="ps2-ft-to">Knowing where you can start changing your pattern, and your life</p>
+          </div>
+        </div>
+      </section>
+
       {/* 3. SECRET SAUCE */}
       <section className="ps2-section" style={{ background: "var(--mint)" }}>
         <div className="ps2-container" style={{ maxWidth: 1040 }}>
@@ -589,38 +621,6 @@ export default function PatternSpotterSalespageV2() {
                 That&apos;s what I built the Pattern Spotter to be. A close read, the kind I&apos;d give you in a session, of what your pattern is actually protecting, and where it&apos;s costing you more than it&apos;s saving you.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FROM THIS TO THIS */}
-      <section className="ps2-ft">
-        <div className="ps2-ft-wrap">
-          <h2 className="ps2-ft-h">Imagine how it will feel...</h2>
-          <div className="ps2-ft-labels" aria-hidden="true">
-            <p>To go from this:</p>
-            <span></span>
-            <p>To this:</p>
-          </div>
-          <div className="ps2-ft-row">
-            <p className="ps2-ft-from">Doing the same thing again and not knowing what&apos;s behind it...</p>
-            <span className="ps2-ft-arrow" aria-hidden="true">→</span>
-            <p className="ps2-ft-to">Seeing exactly what your pattern does, and what it&apos;s protecting</p>
-          </div>
-          <div className="ps2-ft-row">
-            <p className="ps2-ft-from">Explaining yourself perfectly and still repeating it...</p>
-            <span className="ps2-ft-arrow" aria-hidden="true">→</span>
-            <p className="ps2-ft-to">Having the words, and a mirror that shows what you couldn&apos;t see</p>
-          </div>
-          <div className="ps2-ft-row">
-            <p className="ps2-ft-from">Quietly wondering what&apos;s wrong with you...</p>
-            <span className="ps2-ft-arrow" aria-hidden="true">→</span>
-            <p className="ps2-ft-to">Knowing it made sense, and that nothing was ever wrong with you</p>
-          </div>
-          <div className="ps2-ft-row">
-            <p className="ps2-ft-from">Not knowing where to begin...</p>
-            <span className="ps2-ft-arrow" aria-hidden="true">→</span>
-            <p className="ps2-ft-to">Knowing where you can start changing your pattern, and your life</p>
           </div>
         </div>
       </section>
