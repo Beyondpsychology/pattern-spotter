@@ -205,8 +205,8 @@ const PS2_STYLES = `
         .ps2-hero-a .ps2-stat-label{color:rgba(255,255,255,.85)}
 
         /* REAL TALK + BUT blocks, two column layout */
-        .ps2-rt { background: var(--cream); padding: 80px 0; }
-        .ps2-rt.alt { background: #fff; }
+        .ps2-rt { background: #fff; padding: 80px 0; }
+        .ps2-rt.alt { background: var(--cream); }
         @media (min-width: 900px) { .ps2-rt { padding: 112px 0; } }
         .ps2-rt-wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0,1fr); grid-template-areas: "main" "side" "quote"; row-gap: 48px; }
         @media (min-width: 900px) { .ps2-rt-wrap { grid-template-columns: minmax(0,6fr) minmax(0,5fr); grid-template-areas: "main side" "quote side"; column-gap: 80px; row-gap: 0; grid-template-rows: auto 1fr; align-items: start; } }
