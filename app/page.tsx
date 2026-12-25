@@ -226,6 +226,22 @@ const PS2_STYLES = `
         .ps2-rt-arrow { position: relative; padding-left: 34px; }
         .ps2-rt-arrow::before { content: "→"; position: absolute; left: 0; top: 26px; color: var(--eyebrow); font-weight: 700; }
 
+        /* WHAT IF block */
+        .ps2-wi { background: #e8e5f2; padding: 72px 20px; }
+        @media (min-width: 768px) { .ps2-wi { padding: 112px 24px; } }
+        .ps2-wi-card { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 22px; padding: 44px 26px; text-align: center; box-shadow: 0 20px 50px rgba(44,53,53,0.10); }
+        @media (min-width: 768px) { .ps2-wi-card { padding: 68px 72px; } }
+        .ps2-wi-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: var(--dark); margin: 0 0 30px; }
+        @media (min-width: 768px) { .ps2-wi-h { font-size: 36px; } }
+        .ps2-wi-h .plus { color: var(--lavender); }
+        .ps2-wi-card p { font-size: 17px; line-height: 1.8; font-weight: 300; color: #3f3a33; margin: 0 0 22px; }
+        @media (min-width: 768px) { .ps2-wi-card p { font-size: 19px; } }
+        .ps2-wi-card p.ps2-wi-key { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 24px; line-height: 1.35; color: var(--dark); margin: 34px 0 30px; }
+        @media (min-width: 768px) { .ps2-wi-card p.ps2-wi-key { font-size: 30px; } }
+        .ps2-wi-card p.ps2-wi-ps { background: var(--cream); border-radius: 12px; padding: 20px 22px; font-size: 16px; margin: 0; }
+        @media (min-width: 768px) { .ps2-wi-card p.ps2-wi-ps { font-size: 17px; padding: 24px 32px; } }
+        .ps2-wi-ps strong { color: var(--eyebrow); font-weight: 700; letter-spacing: 0.08em; }
+
         .ps2-letter-highlight { font-style: italic; font-weight: 700; color: var(--dark); }
 
         .ps2-sauce-grid { display: flex; flex-direction: column; gap: 40px; }
@@ -430,6 +446,18 @@ export default function PatternSpotterSalespageV2() {
             <div className="ps2-rt-row ps2-rt-arrow">Or even worse? Quietly deciding this is just who you are, and that something is wrong with you.</div>
           </div>
           <p className="ps2-rt-quote">But it does not need to be this way!</p>
+        </div>
+      </section>
+
+      {/* WHAT IF */}
+      <section className="ps2-wi">
+        <div className="ps2-wi-card">
+          <h2 className="ps2-wi-h">What if you could finally see what your pattern has been protecting you from, <span className="plus">PLUS</span> where you actually have a choice?</h2>
+          <p>I, Myrthe, spent years thinking I was anxious. I knew the language, I&apos;d read the books, I could explain myself to anyone. And I still kept doing the same thing, because I had misread my own pattern. I could be deeply afraid of losing someone and still avoid the very conversations that would have brought us closer.</p>
+          <p>I see this again and again with the people I sit with. Most of them don&apos;t lack insight into themselves. They lack the right questions, and they lack the MIRROR that sees their blind spots.</p>
+          <p>That is why I built the Pattern Spotter. It asks you the right questions, and it is the mirror that sees what you can&apos;t. You answer five, and it writes you a reading the way I&apos;d say it across the table: what your pattern does, what it&apos;s protecting, where it started, where it&apos;s still running, and where you have a choice.</p>
+          <p className="ps2-wi-key">And it is the KEY to working with what&apos;s underneath, and finally seeing that nothing was ever wrong with you.</p>
+          <p className="ps2-wi-ps"><strong>P.S.</strong> If your first reading doesn&apos;t feel true to you, tell me within 7 days and I&apos;ll refund you. You get five personalized readings for a one-time €27, so you can look at more than one pattern.</p>
         </div>
       </section>
 
