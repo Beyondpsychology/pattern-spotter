@@ -339,10 +339,10 @@ export default function PatternSpotterSalespageV2() {
             </div>
             <div className="ps2-hero-rest">
               <p className="ps2-hero-lead" style={{ color: "#fff" }}>
-                Say goodbye to repeating the same thing in love, at work or with your family even though you can&apos;t see what&apos;s really driving it, and say hello to understanding what it protects, with a tool that asks the right questions and reveals the pattern that&apos;s subconsciously running your life.
+                Say goodbye to repeating the same thing in love, at work or with your family, and say hello to understanding what it protects, with a tool that asks the right questions and reveals the pattern subconsciously running your life.
               </p>
               <p className="ps2-sub" style={{ color: "rgba(255,255,255,0.9)", marginTop: 22 }}>
-                If you&apos;re someone who keeps ending up in the same place in love, at work or with your family OR someone who has done years of therapy, books and journaling and still can&apos;t reach what&apos;s underneath, and you find yourself saying &ldquo;I keep doing this, but I don&apos;t understand why.&rdquo; this is for you.
+                If you&apos;re someone who keeps ending up in the same place OR someone who has done years of therapy, books and journaling and still can&apos;t reach what&apos;s underneath, and you find yourself saying &ldquo;I keep doing this, but I don&apos;t understand why,&rdquo; this is for you.
               </p>
               <div className="ps2-cta-wrap">
                 <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
