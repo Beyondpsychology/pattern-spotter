@@ -464,6 +464,44 @@ const PS2_STYLES = `
         @media (min-width: 900px) { .ps2-tm-grid { columns: 2; } }
         .ps2-tm-card { break-inside: avoid; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 28px 26px; margin: 0 0 24px; }
         .ps2-tm-card blockquote { font-size: 17px; line-height: 1.7; font-weight: 300; color: rgba(245,240,232,.95); margin-bottom: 18px; }
+
+        /* PEEK INSIDE block */
+        .ps2-pk { background: #e8e5f2; padding: 80px 0; }
+        @media (min-width: 900px) { .ps2-pk { padding: 112px 0; } }
+        .ps2-pk-head { max-width: 760px; margin: 0 auto 44px; padding: 0 24px; text-align: center; }
+        .ps2-pk-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 32px; line-height: 1.2; color: var(--dark); margin: 0 0 14px; }
+        @media (min-width: 900px) { .ps2-pk-h { font-size: 44px; } }
+        .ps2-pk-sub { font-size: 18px; line-height: 1.6; font-weight: 300; color: #3c3f3f; margin: 0; }
+        .ps2-pk-grid { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+        @media (min-width: 900px) { .ps2-pk-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; } }
+        .ps2-pk-steps { list-style: none; margin: 0; padding: 0; order: 2; }
+        @media (min-width: 900px) { .ps2-pk-steps { order: 1; } }
+        .ps2-pk-steps li { display: flex; gap: 18px; align-items: flex-start; padding: 22px 0; border-top: 1px solid rgba(44,53,53,.16); font-size: 17px; line-height: 1.6; font-weight: 300; color: #3c3f3f; }
+        .ps2-pk-steps li:last-child { border-bottom: 1px solid rgba(44,53,53,.16); }
+        .ps2-pk-steps strong { font-weight: 700; color: var(--dark); }
+        .ps2-pk-num { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; background: #7a73b8; color: #fff; font-family: 'Abril Fatface', serif; font-size: 18px; line-height: 38px; text-align: center; }
+        .ps2-pk-qs { list-style: none; margin: 12px 0 0; padding: 0; }
+        .ps2-pk-steps .ps2-pk-qs li { display: block; padding: 7px 0 7px 22px; border: 0; position: relative; font-size: 15px; line-height: 1.5; color: #6a6357; }
+        .ps2-pk-steps .ps2-pk-qs li:last-child { border: 0; }
+        .ps2-pk-qs li::before { content: "✦"; position: absolute; left: 0; top: 8px; color: var(--eyebrow); font-size: 12px; }
+        .ps2-pk-visual { order: 1; }
+        @media (min-width: 900px) { .ps2-pk-visual { order: 2; } }
+        .ps2-pk-card { background: #fff; border-radius: 16px; padding: 32px 22px; box-shadow: 0 14px 40px rgba(44,53,53,.14); text-align: center; pointer-events: none; }
+        @media (min-width: 900px) { .ps2-pk-card { padding: 44px 40px; } }
+        .ps2-pk-choose { margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 17px; color: var(--brown); }
+        .ps2-pk-q { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: var(--dark); margin: 0; }
+        @media (min-width: 900px) { .ps2-pk-q { font-size: 30px; } }
+        .ps2-pk-rule { display: block; width: 56px; height: 1px; background: #d9d4ca; margin: 20px auto; }
+        .ps2-pk-hint { margin: 0 0 24px; font-size: 15px; line-height: 1.6; font-weight: 300; color: #6a6357; }
+        .ps2-pk-opt { text-align: left; border: 1px solid #eceae4; border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; font-size: 14.5px; line-height: 1.6; font-weight: 400; color: #2f3333; box-shadow: 0 4px 14px rgba(44,53,53,.05); }
+        @media (min-width: 900px) { .ps2-pk-opt { font-size: 15.5px; padding: 18px 22px; } }
+        .ps2-pk-opt.sel { border: 2px solid #7a73b8; background: #f5f3fb; padding: 15px 17px; }
+        @media (min-width: 900px) { .ps2-pk-opt.sel { padding: 17px 21px; } }
+        .ps2-pk-own { margin: 20px 0 0; font-size: 14px; color: #7a6248; text-decoration: underline; }
+        .ps2-pk-cap { margin: 16px 0 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 18px; color: var(--brown); }
+        .ps2-pk-foot { text-align: center; margin-top: 44px; padding: 0 24px; }
+        .ps2-pk-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #d9b48a, #c89878); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 20px 40px; border-radius: 6px; text-decoration: none; box-shadow: 0 10px 30px rgba(200,152,120,.45); transition: all 200ms ease; max-width: 100%; box-sizing: border-box; }
+        .ps2-pk-btn:hover { background: #b9835f; }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -784,6 +822,52 @@ export default function PatternSpotterSalespageV2() {
             <p className="ps2-pr-urgency">Your first reading is ready minutes from now.</p>
             <p className="ps2-pr-small">One time payment · 5 readings · PDF to keep · 7 day refund</p>
           </div>
+        </div>
+      </section>
+
+      {/* PEEK INSIDE */}
+      <section className="ps2-pk">
+        <div className="ps2-pk-head">
+          <h2 className="ps2-pk-h">Discover what awaits you: Peek inside</h2>
+          <p className="ps2-pk-sub">Here&apos;s what it looks like from the inside. You don&apos;t get a quiz, you get a mirror.</p>
+        </div>
+
+        <div className="ps2-pk-grid">
+          <ol className="ps2-pk-steps">
+            <li>
+              <span className="ps2-pk-num">1</span>
+              <div>
+                <strong>Answer five questions.</strong> In whatever language feels natural, typed or spoken. Your reading comes back in English.
+                <ul className="ps2-pk-qs">
+                  <li>The situation you keep finding yourself in</li>
+                  <li>What you tell yourself about why you do it</li>
+                  <li>Where you first learned this was the safest way to be</li>
+                  <li>What you actually want in that moment</li>
+                  <li>What you&apos;ve already tried, and why it did or didn&apos;t work</li>
+                </ul>
+              </div>
+            </li>
+            <li><span className="ps2-pk-num">2</span><div><strong>Choose what feels most true.</strong> You get three possibilities, not facts, and you pick the one that lands. None of them right? You write your own.</div></li>
+            <li><span className="ps2-pk-num">3</span><div><strong>Get your reading.</strong> On screen, and in your inbox as a PDF to keep.</div></li>
+          </ol>
+
+          <div className="ps2-pk-visual">
+            <div className="ps2-pk-card" aria-hidden="true">
+              <p className="ps2-pk-choose">Choose one</p>
+              <h3 className="ps2-pk-q">Which of these feels most true?</h3>
+              <span className="ps2-pk-rule"></span>
+              <p className="ps2-pk-hint">These are not facts, they are possibilities. Pick the one that lands, even if it stings a little.</p>
+              <div className="ps2-pk-opt">You already know what you need here, but you wait for the other person to bring it up first, because if you name it and it gets brushed aside, there is nothing left to soften the no.</div>
+              <div className="ps2-pk-opt sel">Part of you needs to be the easy one, so you keep your needs small and flexible, because asking directly would risk being seen as too much, and you can&apos;t afford that label.</div>
+              <div className="ps2-pk-opt">You are earning the right to ask by being helpful first, because asking straight out would show how much it matters to you, and caring that much feels too visible.</div>
+              <p className="ps2-pk-own">None of these feel right, let me write my own</p>
+            </div>
+            <p className="ps2-pk-cap">An example, for a made up person. Yours will be about you.</p>
+          </div>
+        </div>
+
+        <div className="ps2-pk-foot">
+          <a href="/tool" className="ps2-pk-btn">Yes, show me my pattern</a>
         </div>
       </section>
 
