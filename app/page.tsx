@@ -470,6 +470,36 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
+      {/* 5. HOW IT WORKS */}
+      <section className="ps2-steps3">
+        <div className="ps2-steps3-inner">
+          <div className="ps2-steps3-head">
+            <h2 className="ps2-steps3-h2 ps2-h">Here are the three things that make a Pattern Spotter reading go deeper than anything you&apos;ve tried.</h2>
+          </div>
+          <div className="ps2-steps3-grid">
+            <div className="ps2-steps3-step">
+              <span className="ps2-steps3-num">1</span>
+              <h3>10+ years of sitting with people</h3>
+              <p>Behind every reading are 10+ years and 750+ clients. I know how a pattern really shows up in a life, and I&apos;ve built that into the tool, so your reading gives you back what I would say if you were sitting across from me.</p>
+            </div>
+            <div className="ps2-steps3-step">
+              <span className="ps2-steps3-num">2</span>
+              <h3>A systemic lens, not self-blame</h3>
+              <p>The Pattern Spotter doesn&apos;t treat your pattern as a flaw in you. It looks at what it was protecting, and at the family, culture and systems that made it necessary, so you can stop blaming yourself for adapting.</p>
+            </div>
+            <div className="ps2-steps3-step">
+              <span className="ps2-steps3-num">3</span>
+              <h3>Trauma-informed and emotionally literate</h3>
+              <p>Your pattern is put into words the way it&apos;s felt: in emotion, attachment and the body. Nothing pathologizing, nothing pushed, just language you can recognize as true.</p>
+            </div>
+          </div>
+          <p className="ps2-steps3-close">
+            <span className="ps2-steps3-close-mark" />
+            And I have taken <strong>ALL</strong> this experience, my systemic lens and the framework from my book <em>Unshame Yourself</em>, and poured this into the Pattern Spotter so you can see the pattern that&apos;s been running your life, all without piecing it together yourself from years of therapy, books and journaling that only ever showed you part of it.
+          </p>
+        </div>
+      </section>
+
       {/* WHAT IT FEELS LIKE TO BE SEEN */}
       <section className="ps2-seen2">
         <div className="ps2-seen2-inner">
@@ -504,36 +534,6 @@ export default function PatternSpotterSalespageV2() {
               A woman in a senior management role told me how much it meant to hear me describe what she was going through. I&apos;d found words for something she knew from the inside, but couldn&apos;t quite put a finger on.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* 5. HOW IT WORKS */}
-      <section className="ps2-steps3">
-        <div className="ps2-steps3-inner">
-          <div className="ps2-steps3-head">
-            <h2 className="ps2-steps3-h2 ps2-h">Here are the three things that make a Pattern Spotter reading go deeper than anything you&apos;ve tried.</h2>
-          </div>
-          <div className="ps2-steps3-grid">
-            <div className="ps2-steps3-step">
-              <span className="ps2-steps3-num">1</span>
-              <h3>10+ years of sitting with people</h3>
-              <p>Behind every reading are 10+ years and 750+ clients. I know how a pattern really shows up in a life, and I&apos;ve built that into the tool, so your reading gives you back what I would say if you were sitting across from me.</p>
-            </div>
-            <div className="ps2-steps3-step">
-              <span className="ps2-steps3-num">2</span>
-              <h3>A systemic lens, not self-blame</h3>
-              <p>The Pattern Spotter doesn&apos;t treat your pattern as a flaw in you. It looks at what it was protecting, and at the family, culture and systems that made it necessary, so you can stop blaming yourself for adapting.</p>
-            </div>
-            <div className="ps2-steps3-step">
-              <span className="ps2-steps3-num">3</span>
-              <h3>Trauma-informed and emotionally literate</h3>
-              <p>Your pattern is put into words the way it&apos;s felt: in emotion, attachment and the body. Nothing pathologizing, nothing pushed, just language you can recognize as true.</p>
-            </div>
-          </div>
-          <p className="ps2-steps3-close">
-            <span className="ps2-steps3-close-mark" />
-            And I have taken <strong>ALL</strong> this experience, my systemic lens and the framework from my book <em>Unshame Yourself</em>, and poured this into the Pattern Spotter so you can see the pattern that&apos;s been running your life, all without piecing it together yourself from years of therapy, books and journaling that only ever showed you part of it.
-          </p>
         </div>
       </section>
 
