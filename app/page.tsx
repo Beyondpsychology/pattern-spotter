@@ -503,6 +503,29 @@ const PS2_STYLES = `
         .ps2-pk-foot { text-align: center; margin-top: 44px; padding: 0 24px; }
         .ps2-pk-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #d9b48a, #c89878); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 20px 40px; border-radius: 6px; text-decoration: none; box-shadow: 0 10px 30px rgba(200,152,120,.45); transition: all 200ms ease; max-width: 100%; box-sizing: border-box; }
         .ps2-pk-btn:hover { background: #b9835f; }
+
+        /* ABOUT ME / HELLO THERE block */
+        .ps2-me { background: #fff; padding: 80px 0; }
+        @media (min-width: 900px) { .ps2-me { padding: 112px 0; } }
+        .ps2-me-wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+        .ps2-me-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--dark); text-align: center; margin: 0 auto 44px; max-width: 760px; }
+        @media (min-width: 900px) { .ps2-me-h { font-size: 44px; margin-bottom: 64px; } }
+        .ps2-me-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+        @media (min-width: 900px) { .ps2-me-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 64px; align-items: start; } }
+        .ps2-me-photo { margin: 0; max-width: 320px; margin-left: auto; margin-right: auto; }
+        @media (min-width: 900px) { .ps2-me-photo { max-width: none; position: sticky; top: 32px; } }
+        .ps2-me-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: 12px; }
+        .ps2-me-photo figcaption { margin-top: 16px; }
+        .ps2-me-photo strong { display: block; font-size: 16px; font-weight: 700; color: var(--dark); }
+        .ps2-me-photo span { display: block; margin-top: 2px; font-size: 14px; font-weight: 300; color: #6a6357; }
+        .ps2-me-text p { margin: 0 0 22px; font-size: 18px; line-height: 1.75; font-weight: 300; color: #3c3f3f; }
+        .ps2-me-hello { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 30px !important; line-height: 1.2 !important; color: #7a73b8 !important; margin-bottom: 8px !important; }
+        .ps2-me-big { font-family: 'Abril Fatface', serif; font-weight: 400 !important; font-size: 26px !important; line-height: 1.25 !important; color: var(--dark) !important; margin-top: 30px !important; }
+        @media (min-width: 900px) { .ps2-me-big { font-size: 32px !important; } }
+        .ps2-me-lines { font-family: 'Cormorant Garamond', serif; font-size: 23px !important; line-height: 1.55 !important; font-weight: 500 !important; color: var(--dark) !important; }
+        .ps2-me-key { font-weight: 700 !important; color: var(--dark) !important; }
+        .ps2-me-q { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500 !important; font-size: 27px !important; line-height: 1.3 !important; color: #7a73b8 !important; margin-top: 30px !important; }
+        .ps2-me-close { margin-top: 30px !important; padding-top: 24px; border-top: 1px solid rgba(44,53,53,.16); color: var(--dark) !important; font-weight: 400 !important; }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -869,6 +892,44 @@ export default function PatternSpotterSalespageV2() {
 
         <div className="ps2-pk-foot">
           <a href="/tool" className="ps2-pk-btn">Yes, show me my pattern</a>
+        </div>
+      </section>
+
+      {/* ABOUT ME / HELLO THERE */}
+      <section className="ps2-me">
+        <div className="ps2-me-wrap">
+          <h2 className="ps2-me-h">So why am I the right person to help you see your pattern?</h2>
+
+          <div className="ps2-me-grid">
+            <figure className="ps2-me-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={MYRTHE_PHOTO_URL} alt="Myrthe Glasbergen, MSc." />
+              <figcaption>
+                <strong>Myrthe Glasbergen, MSc.</strong>
+                <span>Psychologist &amp; founder of Beyond Psychology</span>
+              </figcaption>
+            </figure>
+
+            <div className="ps2-me-text">
+              <p className="ps2-me-hello">Hello there! I&apos;m Myrthe.</p>
+              <p>I&apos;m a psychologist and the founder of Beyond Psychology.</p>
+              <p className="ps2-me-big">I can usually tell within the first few minutes.</p>
+              <p>Someone sits across from me, and before they&apos;ve said much of anything, I already sense where the pattern lives.</p>
+              <p className="ps2-me-lines">
+                <em>The way a sentence stops halfway.</em><br />
+                <em>The small laugh right after something that clearly wasn&apos;t funny.</em><br />
+                <em>The apology that arrives before anyone asked for one.</em>
+              </p>
+              <p>If a behavior survives your own understanding of it, the behavior isn&apos;t the problem anymore.</p>
+              <p className="ps2-me-key">It&apos;s doing a job. Protecting something.</p>
+              <p>Usually something so old you built it before you had words for what you needed protecting from.</p>
+              <p className="ps2-me-q">What would you have had to feel if you hadn&apos;t done that?</p>
+              <p>Sometimes the answer changes the whole story.</p>
+              <p>That&apos;s what I built the Pattern Spotter to be. A close read, the kind I&apos;d give you in a session, of what your pattern is actually protecting, and where it&apos;s costing you more than it&apos;s saving you.</p>
+              <p>And I don&apos;t believe there is anything wrong with you. What you carry is not a personal failing. It&apos;s what happens when you have to abandon yourself to belong.</p>
+              <p className="ps2-me-close">So come as you are, and answer honestly. You don&apos;t need the words yet. That&apos;s what the questions are for.</p>
+            </div>
+          </div>
         </div>
       </section>
 
