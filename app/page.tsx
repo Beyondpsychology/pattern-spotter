@@ -204,14 +204,27 @@ const PS2_STYLES = `
         .ps2-hero-a .ps2-stat-num{color:#f6dfba}
         .ps2-hero-a .ps2-stat-label{color:rgba(255,255,255,.85)}
 
-        .ps2-problem-grid { display: flex; flex-direction: column; gap: 48px; }
-        @media (min-width: 900px) { .ps2-problem-grid { flex-direction: row; gap: 64px; align-items: flex-start; } }
-        .ps2-problem-left { flex: 1 1 55%; }
-        .ps2-problem-right { flex: 1 1 45%; display: flex; flex-direction: column; }
-        .ps2-problem-scene { padding: 26px 0; border-top: 1px solid rgba(44,53,53,0.15); }
-        .ps2-problem-scene:last-child { border-bottom: 1px solid rgba(44,53,53,0.15); }
-        .ps2-problem-scene-title { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 22px; color: var(--dark); margin: 0 0 10px; }
-        .ps2-problem-scene-body { font-size: 16px; line-height: 1.7; color: #4a453c; margin: 0; }
+        /* REAL TALK + BUT blocks, two column layout */
+        .ps2-rt { background: var(--cream); padding: 80px 0; }
+        .ps2-rt.alt { background: #fff; }
+        @media (min-width: 900px) { .ps2-rt { padding: 112px 0; } }
+        .ps2-rt-wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0,1fr); grid-template-areas: "main" "side" "quote"; row-gap: 48px; }
+        @media (min-width: 900px) { .ps2-rt-wrap { grid-template-columns: minmax(0,6fr) minmax(0,5fr); grid-template-areas: "main side" "quote side"; column-gap: 80px; row-gap: 0; grid-template-rows: auto 1fr; align-items: start; } }
+        .ps2-rt-main { grid-area: main; }
+        .ps2-rt-side { grid-area: side; padding-top: 6px; }
+        .ps2-rt-quote { grid-area: quote; }
+        .ps2-rt-eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 13px; font-weight: 700; color: var(--eyebrow); margin: 0 0 18px; }
+        .ps2-rt-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--dark); margin: 0 0 28px; }
+        @media (min-width: 900px) { .ps2-rt-h { font-size: 40px; } }
+        .ps2-rt-body { font-size: 18px; line-height: 1.8; font-weight: 300; color: #3f3a33; margin: 0 0 22px; }
+        @media (min-width: 900px) { .ps2-rt-body { font-size: 19px; } }
+        .ps2-rt-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 28px; line-height: 1.3; color: var(--dark); margin: 0; }
+        @media (min-width: 900px) { .ps2-rt-quote { font-size: 38px; margin-top: 26px; } }
+        .ps2-rt-lead { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 23px; line-height: 1.4; color: var(--dark); margin: 0 0 18px; }
+        .ps2-rt-row { border-top: 1px solid rgba(44,53,53,0.16); padding: 26px 0; font-size: 19px; line-height: 1.6; font-weight: 300; color: #3f3a33; }
+        .ps2-rt-row:last-child { border-bottom: 1px solid rgba(44,53,53,0.16); }
+        .ps2-rt-arrow { position: relative; padding-left: 34px; }
+        .ps2-rt-arrow::before { content: "→"; position: absolute; left: 0; top: 26px; color: var(--eyebrow); font-weight: 700; }
 
         .ps2-letter-highlight { font-style: italic; font-weight: 700; color: var(--dark); }
 
@@ -386,34 +399,37 @@ export default function PatternSpotterSalespageV2() {
       </section>
 
       {/* 2. THE PROBLEM */}
-      <section className="ps2-section white">
-        <div className="ps2-container" style={{ maxWidth: 1040 }}>
-          <div className="ps2-problem-grid">
-            <div className="ps2-problem-left">
-              <p className="ps2-eyebrow" style={{ textAlign: "left" }}>Real talk</p>
-              <h2 className="ps2-h2 ps2-h">The same pattern can run through your whole life.</h2>
-              <p className="ps2-p">
-                You might already have a name for what you do. A lot of the people who sit down with me do. They&apos;ve read about it, talked about it, and can describe what happens in remarkable detail. Then it happens again, with someone else, and they wonder how something they understand so well can still have such a hold on them.
-              </p>
-              <p className="ps2-quote" style={{ color: "var(--dark)", textAlign: "left", maxWidth: "none", margin: "40px 0 0" }}>
-                Different people. Different situations. And still, there&apos;s a moment when you recognize yourself doing it again.
-              </p>
-            </div>
-            <div className="ps2-problem-right">
-              <div className="ps2-problem-scene">
-                <h3 className="ps2-problem-scene-title">With someone you love</h3>
-                <p className="ps2-problem-scene-body">You want them to come closer. Then they ask how you really feel and you say you&apos;re tired.</p>
-              </div>
-              <div className="ps2-problem-scene">
-                <h3 className="ps2-problem-scene-title">At work</h3>
-                <p className="ps2-problem-scene-body">You know what you think in the meeting. Then someone pushes back, and you hear yourself agreeing before you&apos;ve said what you came there to say.</p>
-              </div>
-              <div className="ps2-problem-scene">
-                <h3 className="ps2-problem-scene-title">Back with your family</h3>
-                <p className="ps2-problem-scene-body">You laugh at a comment that hurts. You only realize how angry you are on the way home.</p>
-              </div>
-            </div>
+      <section className="ps2-rt">
+        <div className="ps2-rt-wrap">
+          <div className="ps2-rt-main">
+            <p className="ps2-rt-eyebrow">Real talk</p>
+            <h2 className="ps2-rt-h">You&apos;ve probably been telling yourself the same story about who you are for years, and it might not even be the right one.</h2>
+            <p className="ps2-rt-body">Until you see what&apos;s actually driving your patterns, you keep working on the wrong thing. In fact, seeing your pattern is THE answer to finally knowing where to begin. Everything you try on the surface, new habits, new boundaries, new relationships, rests on something you haven&apos;t been able to see yet.</p>
           </div>
+          <div className="ps2-rt-side">
+            <p className="ps2-rt-lead">And if that wasn&apos;t reason enough to pay attention...</p>
+            <div className="ps2-rt-row">You get words for what you do and what it protects</div>
+            <div className="ps2-rt-row">You see where it started, and how it made sense back then</div>
+            <div className="ps2-rt-row">You notice where it&apos;s still running in your life today</div>
+            <div className="ps2-rt-row">You see where you have a choice, without blaming yourself</div>
+          </div>
+          <p className="ps2-rt-quote">And all in all? You stop fighting yourself and finally know where to begin.</p>
+        </div>
+      </section>
+      <section className="ps2-rt alt">
+        <div className="ps2-rt-wrap">
+          <div className="ps2-rt-main">
+            <h2 className="ps2-rt-h">But you keep ending up in the same place, and you still can&apos;t make sense of it...</h2>
+            <p className="ps2-rt-body">You&apos;ve read the books. You&apos;ve done the therapy. You&apos;ve journaled until the pages ran out. And somewhere underneath, you&apos;re still doing the same thing.</p>
+            <p className="ps2-rt-body">And you might be stuck in the same dynamic in love, at work or with your family. You might be experiencing that sinking moment when you realize you&apos;re doing it again. And really wanting to stop fighting yourself, but being unable to, because you still can&apos;t see what&apos;s underneath it.</p>
+          </div>
+          <div className="ps2-rt-side">
+            <p className="ps2-rt-lead">And all this?</p>
+            <div className="ps2-rt-row ps2-rt-arrow">Has probably got you feeling tired, frustrated and a little ashamed of yourself.</div>
+            <div className="ps2-rt-row ps2-rt-arrow">And not feeling the freedom you know you&apos;re capable of.</div>
+            <div className="ps2-rt-row ps2-rt-arrow">Or even worse? Quietly deciding this is just who you are, and that something is wrong with you.</div>
+          </div>
+          <p className="ps2-rt-quote">But it does not need to be this way!</p>
         </div>
       </section>
 
