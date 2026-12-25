@@ -1001,34 +1001,7 @@ export default function PatternSpotterSalespageV2() {
       {/* 7. SHOW WHAT'S INSIDE / SAMPLE READING */}
       <section className="ps2-section white">
         <div className="ps2-container" style={{ maxWidth: 1000 }}>
-          <div className="ps2-sample-grid">
-            <div className="ps2-sample-text">
-              <p className="ps2-eyebrow" style={{ textAlign: "left" }}>A reading, in practice</p>
-              <h2 className="ps2-h2 ps2-h">&quot;Why do I keep losing myself in relationships?&quot;</h2>
-              <p className="ps2-p">
-                In one Pattern Spotter reading, the person already knew what they did. They adapted so completely to the person they were with that after a while they missed themselves. They kept wondering whether they truly wanted to be alone or whether they were running away.
-              </p>
-              <p className="ps2-sample-line">Here&apos;s a line from the reading:</p>
-              <p className="ps2-quote" style={{ textAlign: "left", fontSize: 22, margin: "0 0 20px" }}>
-                &quot;The grief and longing you feel in relationships is not confusion. It is the cost you are paying to avoid the moment where you ask someone to stay with you as you actually are.&quot;
-              </p>
-              <p className="ps2-p">
-                There&apos;s a different question in that sentence. Imagine always making room for the other person&apos;s dreams, soothing their fears, becoming the person they&apos;d most want beside them. You can spend years doing that without having to find out what would happen if you brought your own dreams and needs into the relationship and waited to see how they responded.
-              </p>
-              <p className="ps2-p">
-                That changes what you can pay attention to the next time it happens. You might catch the moment you&apos;re about to make their disappointment your responsibility. For a second, you can feel what it would be like to let them have that feeling while you&apos;re still there with your own answer.
-              </p>
-              <p className="ps2-p" style={{ fontStyle: "italic", marginBottom: 0 }}>
-                Your reading will follow your situation. This is an example of how far one familiar question can take you.
-              </p>
-            </div>
-            <div className="ps2-sample-image">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/salespage/sample-pdf-crop.png" alt="A page from an example Pattern Spotter reading" />
-            </div>
-          </div>
-
-          <h3 className="ps2-h2 ps2-h center" style={{ marginTop: 64 }}>What you&apos;ll receive in your reading</h3>
+          <h3 className="ps2-h2 ps2-h center">What you&apos;ll receive in your reading</h3>
           <div className="ps2-steps" style={{ maxWidth: 680, marginLeft: "auto", marginRight: "auto" }}>
             {receiveItems.map((item, i) => (
               <div className="ps2-step" key={i}>
@@ -1038,22 +1011,6 @@ export default function PatternSpotterSalespageV2() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. SOCIAL PROOF */}
-      <section className="ps2-section cream">
-        <div className="ps2-container">
-          <h2 className="ps2-h2 ps2-h center">What readers recognized</h2>
-          <p className="ps2-quote" style={{ color: "var(--dark)", marginTop: 32 }}>
-            &quot;This isn&apos;t something you rush through. I really had to slow down and tune in to feel where it actually came from, especially since the options were so close to each other. There&apos;s so much nuance in how it spots the pattern and what&apos;s underneath it, it&apos;s brilliant. Your voice is woven through the whole thing. And the way it lands softly at the end, with something real to do next, felt really good.&quot;
-          </p>
-          <div className="ps2-testimonial">
-            <p className="ps2-p" style={{ fontStyle: "italic", marginBottom: 0 }}>&quot;The pattern spotter helped me get to the core of a wound I could not lay my finger on myself. Really helpful! I love how easy this is. Thank you!&quot;</p>
-          </div>
-          <div className="ps2-testimonial">
-            <p className="ps2-p" style={{ fontStyle: "italic", marginBottom: 0 }}>&quot;I was hesitant to trust an AI tool. What I liked is that you get multiple possible answers, two didn&apos;t land, the third did. It&apos;s clearly reasoned, so you can choose the one that actually fits you. I came out of it more self-aware.&quot;</p>
           </div>
         </div>
       </section>
