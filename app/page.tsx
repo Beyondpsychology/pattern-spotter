@@ -358,6 +358,8 @@ const PS2_STYLES = `
         @media (min-width: 900px) { .ps2-ft-from { font-size: 20px; } .ps2-ft-to { font-size: 21px; } }
         .ps2-ft-arrow { color: var(--eyebrow); font-size: 28px; line-height: 1; text-align: center; transform: rotate(90deg); }
         @media (min-width: 900px) { .ps2-ft-arrow { transform: none; } }
+        .ps2-ft-close { max-width: 760px; margin: 48px auto 0; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 26px; line-height: 1.4; color: var(--dark); }
+        @media (min-width: 900px) { .ps2-ft-close { font-size: 30px; margin-top: 56px; } }
         @media (max-width: 900px) {
           .ps2-steps3 { padding: 58px 20px 56px; }
           .ps2-steps3-h2 { font-size: 31px; }
@@ -565,6 +567,7 @@ export default function PatternSpotterSalespageV2() {
             <span className="ps2-ft-arrow" aria-hidden="true">→</span>
             <p className="ps2-ft-to">Knowing where you can start changing your pattern, and your life</p>
           </div>
+          <p className="ps2-ft-close">If that sounds exactly what you need, then...</p>
         </div>
       </section>
 
