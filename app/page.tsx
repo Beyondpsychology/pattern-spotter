@@ -550,6 +550,21 @@ const PS2_STYLES = `
         .ps2-gu-obj .ps2-gu-here { font-weight: 700; color: var(--dark); margin-bottom: 12px; }
         .ps2-gu-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #d9b48a, #c89878); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 20px 40px; border-radius: 6px; text-decoration: none; box-shadow: 0 10px 30px rgba(200,152,120,.45); transition: all 200ms ease; max-width: 100%; box-sizing: border-box; }
         .ps2-gu-btn:hover { background: #b9835f; }
+
+        /* CHECKLIST / PERFECT FIT block */
+        .ps2-ck { background: var(--cream); padding: 80px 0; }
+        @media (min-width: 900px) { .ps2-ck { padding: 112px 0; } }
+        .ps2-ck-wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; text-align: center; }
+        .ps2-ck-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--dark); margin: 0 0 40px; text-wrap: balance; }
+        @media (min-width: 900px) { .ps2-ck-h { font-size: 42px; margin-bottom: 48px; } }
+        .ps2-ck-list { list-style: none; margin: 0 0 40px; padding: 0; text-align: left; display: grid; gap: 14px; }
+        .ps2-ck-list li { position: relative; background: #fff; border-radius: 12px; padding: 20px 22px 20px 70px; font-size: 18px; line-height: 1.6; font-weight: 300; color: #3c3f3f; box-shadow: 0 6px 22px rgba(44,53,53,.06); }
+        .ps2-ck-list li::before { content: ""; position: absolute; left: 22px; top: 21px; width: 28px; height: 28px; border-radius: 50%; background: var(--mint); }
+        .ps2-ck-list li::after { content: ""; position: absolute; left: 31px; top: 27px; width: 6px; height: 12px; border: solid var(--dark); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+        .ps2-ck-end { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 22px; line-height: 1.35; color: var(--dark); margin: 0 0 32px; text-wrap: balance; }
+        @media (min-width: 900px) { .ps2-ck-end { font-size: 28px; } }
+        .ps2-ck-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #d9b48a, #c89878); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 20px 40px; border-radius: 6px; text-decoration: none; box-shadow: 0 10px 30px rgba(200,152,120,.45); transition: all 200ms ease; max-width: 100%; box-sizing: border-box; }
+        .ps2-ck-btn:hover { background: #b9835f; }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -1028,6 +1043,25 @@ export default function PatternSpotterSalespageV2() {
           </div>
 
           <a className="ps2-gu-btn" href="/tool">Yes, show me my pattern</a>
+        </div>
+      </section>
+
+      {/* CHECKLIST / PERFECT FIT */}
+      <section className="ps2-ck">
+        <div className="ps2-ck-wrap">
+          <h2 className="ps2-ck-h">Are you wondering if the Pattern Spotter is the right fit for you?</h2>
+
+          <ul className="ps2-ck-list">
+            <li>You keep ending up in the same kind of situation, and you can&apos;t quite say why.</li>
+            <li>You can explain your behavior perfectly, and it still doesn&apos;t change.</li>
+            <li>You know a reading is a starting point, not a diagnosis or a replacement for therapy.</li>
+            <li>You want to understand yourself with kindness, not with a list of what&apos;s wrong with you.</li>
+            <li>You&apos;re ready to answer honestly, even if you don&apos;t have the words yet.</li>
+          </ul>
+
+          <p className="ps2-ck-end">If you checked most of these boxes, the Pattern Spotter was made for you.</p>
+
+          <a className="ps2-ck-btn" href="/tool">Yes, show me my pattern</a>
         </div>
       </section>
 
