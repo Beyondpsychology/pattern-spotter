@@ -446,7 +446,6 @@ function ToolPageInner() {
         <div className="max-w-[680px] mx-auto">
           <ReadingResult
             reading={reading}
-            creditsRemaining={paymentsEnabled ? credits : null}
             email={email}
             isMember={!!membership}
           />
@@ -481,7 +480,6 @@ function ToolPageInner() {
               <QuestionForm
                 initialAnswers={answers ?? undefined}
                 onSubmit={handleQuestionsSubmit}
-                creditsRemaining={paymentsEnabled ? credits : null}
               />
             </>
           )}

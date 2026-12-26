@@ -7,12 +7,10 @@ import CopyButton from "./CopyButton";
 
 export default function ReadingResult({
   reading,
-  creditsRemaining,
   email,
   isMember,
 }: {
   reading: ReadingResultData;
-  creditsRemaining?: number | null;
   email?: string;
   isMember?: boolean;
 }) {
@@ -50,13 +48,6 @@ export default function ReadingResult({
 
   return (
     <div>
-      {typeof creditsRemaining === "number" && (
-        <div className="text-center mb-6">
-          <span className="eyebrow-chip">
-            {creditsRemaining} reading{creditsRemaining === 1 ? "" : "s"} left
-          </span>
-        </div>
-      )}
       <div className="flex flex-col gap-6">
         {sections.map((section, i) => (
           <div key={i} className="card relative pl-7">
