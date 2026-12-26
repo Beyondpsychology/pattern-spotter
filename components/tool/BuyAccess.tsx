@@ -51,8 +51,8 @@ export default function BuyAccess({
       <h1 className="font-display text-3xl mb-4 leading-tight">Unlock it now</h1>
       <div className="divider" />
       <p className="text-dark/80 leading-relaxed mb-10 max-w-[480px] mx-auto">
-        One pack, five readings to come back to for different situations,
-        different layers, the same pattern seen from a new angle each time.
+        One personalized reading, written from your own answers, the way
+        I&apos;d say it across the table.
       </p>
 
       {error && <p className="text-lavender text-sm mb-4">{error}</p>}

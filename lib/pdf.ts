@@ -207,7 +207,7 @@ export async function generateReadingPdf(reading: ReadingResultData): Promise<Bu
         .font("OpenSans")
         .fontSize(10.5)
         .text(
-          "If this is a pattern you keep circling back to, not a one-time feeling, and you wish to have access to all tools at once, explore the membership.",
+          "Want to look at another pattern, or come back to this one later? Unlimited readings are included in the membership, along with guided sessions and other tools.",
           MARGIN,
           y,
           { width: contentWidth }

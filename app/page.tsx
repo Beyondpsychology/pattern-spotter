@@ -13,9 +13,9 @@ const faqs = [
   { q: "Is this AI? Who puts the reading together?", a: "Yes. Pattern Spotter uses AI to generate a structured reading from your answers and the explanation you choose. I built it around my psychological framework and Unshame Yourself, so the way it looks at shame, attachment, and coping comes from my work. You can consider what resonates and take the reading back into your own life to see where it fits." },
   { q: "What if I don't know where it started?", a: "Begin with what you know. Describe the situation as it happens now, what you notice yourself doing, and what you usually tell yourself about it. You can be honest about what you're unsure of." },
   { q: "What can I bring to a reading?", a: "One situation you genuinely want to understand. It might be about a partner, your family, a friendship, your work, or a step you keep putting off. The more clearly you can picture one moment, the more your reading has to work with." },
-  { q: "What happens after I get my reading?", a: "You can read it at your own pace and try the practice it suggests. If it brings up something else you want to explore, you can use another of your five readings. Your report also points you toward guided somatic sessions if you'd like to work more directly with what came up." },
+  { q: "What happens after I get my reading?", a: "You can read it at your own pace and try the practice it suggests. If it brings up something else you want to explore, unlimited readings are included in the membership. Your report also points you toward guided somatic sessions if you'd like to work more directly with what came up." },
   { q: "Who can see what I share?", a: "We ask for your email so we can send you your reading, that's it. Your answers are processed by Anthropic's Claude AI only to generate the reading itself, never stored, and never seen by us. The finished reading is saved so you can come back to it, and a PDF copy is emailed to you." },
-  { q: "Can I get Pattern Spotter through the membership?", a: "Yes. You can buy five readings here for €27 as a one-time purchase. Beyond Psychology members get unlimited readings while their membership is active, along with guided somatic sessions and other tools to work with what they discover." },
+  { q: "Can I get Pattern Spotter through the membership?", a: "Yes. You can buy a reading here for €17.99 as a one-time purchase. Beyond Psychology members get unlimited readings while their membership is active, along with guided somatic sessions and other tools to work with what they discover." },
 ];
 
 function FaqItem({ item }: { item: { q: string; a: string } }) {
@@ -652,10 +652,10 @@ export default function PatternSpotterSalespageV2() {
               </p>
               <div className="ps2-cta-wrap">
                 <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
-                <p className="ps2-cta-subtext">€27 for five personalized readings · One-time purchase · Instant access · sent to your inbox as a PDF</p>
+                <p className="ps2-cta-subtext">€17.99 for your personalized reading · One-time purchase · Instant access · sent to your inbox as a PDF</p>
               </div>
               <div className="ps2-stat-grid">
-                <div className="ps2-stat-card"><div className="ps2-stat-num">€27</div><div className="ps2-stat-label">5 readings</div></div>
+                <div className="ps2-stat-card"><div className="ps2-stat-num">€17.99</div><div className="ps2-stat-label">1 reading</div></div>
                 <div className="ps2-stat-card"><div className="ps2-stat-num">5</div><div className="ps2-stat-label">Questions</div></div>
                 <div className="ps2-stat-card"><div className="ps2-stat-num">5</div><div className="ps2-stat-label">Sections</div></div>
                 <div className="ps2-stat-card"><div className="ps2-stat-num">Instant</div><div className="ps2-stat-label">Access</div></div>
@@ -732,7 +732,7 @@ export default function PatternSpotterSalespageV2() {
           </div>
           <p>That is why I built the Pattern Spotter. It asks you the right questions, and it is the mirror that sees what you can&apos;t. You answer five, and it writes you a reading the way I&apos;d say it across the table: what your pattern does, what it&apos;s protecting, where it started, where it&apos;s still running, and where you have a choice.</p>
           <p className="ps2-wi-key">And it is the KEY to working with what&apos;s underneath, and finally seeing that nothing was ever wrong with you.</p>
-          <p className="ps2-wi-ps"><strong>P.S.</strong> If your first reading doesn&apos;t feel true to you, tell me within 7 days and I&apos;ll refund you. You get five personalized readings for a one-time €27, so you can look at more than one pattern.</p>
+          <p className="ps2-wi-ps"><strong>P.S.</strong> If your reading doesn&apos;t feel true to you, tell me within 7 days and I&apos;ll refund you. It&apos;s a one-time €17.99, and you&apos;ll see your pattern in minutes.</p>
         </div>
       </section>
 
@@ -804,9 +804,9 @@ export default function PatternSpotterSalespageV2() {
         <div className="ps2-inv-wrap">
           <p className="ps2-inv-eyebrow">You&apos;re invited to:</p>
           <h2 className="ps2-inv-h">The Pattern Spotter</h2>
-          <p className="ps2-inv-promise">Five personalized readings that show you the pattern running your life, what it&apos;s protecting, and where you can finally start changing it.</p>
+          <p className="ps2-inv-promise">A personalized reading that shows you the pattern running your life, what it&apos;s protecting, and where you can finally start changing it.</p>
           <a href="/tool" className="ps2-inv-btn">Yes, show me my pattern</a>
-          <p className="ps2-inv-sub">€27 one time · 5 readings · sent to you as a PDF</p>
+          <p className="ps2-inv-sub">€17.99 one time · your reading as a PDF</p>
         </div>
         <div className="ps2-inv-fan" aria-hidden="true">
           <div className="ps2-inv-page cover p1">
@@ -883,10 +883,10 @@ export default function PatternSpotterSalespageV2() {
           <h2 className="ps2-in-eyebrow">Here&apos;s what&apos;s inside...</h2>
 
           <div className="ps2-in-card">
-            <h3 className="ps2-in-h">5 Personalized Pattern Readings</h3>
+            <h3 className="ps2-in-h">Your Personalized Pattern Reading</h3>
             <p className="ps2-in-value"><span>Value</span> €200 · what one session with me costs</p>
             <p className="ps2-in-lead">Say goodbye to wondering why you keep ending up in the same place!</p>
-            <p className="ps2-in-p">Each reading is written for you, from your own answers, the way I&apos;d say it across the table. You answer five questions, and you get five sections back:</p>
+            <p className="ps2-in-p">Your reading is written for you, from your own answers, the way I&apos;d say it across the table. You answer five questions, and you get five sections back:</p>
             <ul className="ps2-in-list">
               <li><strong>The pattern</strong>, named precisely, so you finally have words for what you do and what it&apos;s protecting.</li>
               <li><strong>Where it came from</strong>, so you can see it made sense back then.</li>
@@ -894,7 +894,7 @@ export default function PatternSpotterSalespageV2() {
               <li><strong>Where you&apos;re less of a victim than you think</strong>, so you see where you have a choice, without blaming yourself.</li>
               <li><strong>A practice to try</strong>, so you know where to begin.</li>
             </ul>
-            <p className="ps2-in-p">And because you get five readings, you can look at more than one pattern.</p>
+            <p className="ps2-in-p">Want to look at another pattern later? Unlimited readings are included in the membership.</p>
             <p className="ps2-in-deliver"><strong>Delivered instantly.</strong> The moment you&apos;ve answered, your reading appears on screen and lands in your inbox as a PDF to keep.</p>
           </div>
 
@@ -910,12 +910,12 @@ export default function PatternSpotterSalespageV2() {
       <section className="ps2-pr">
         <div className="ps2-pr-wrap">
           <div className="ps2-pr-box">
-            <p className="ps2-pr-eyebrow">One session with me costs €200. Your five readings?</p>
-            <p className="ps2-pr-price">Only €27</p>
+            <p className="ps2-pr-eyebrow">One session with me costs €200. Your reading?</p>
+            <p className="ps2-pr-price">Only €17.99</p>
             <p className="ps2-pr-once">one time</p>
             <a href="/tool" className="ps2-pr-btn">Yes, show me my pattern</a>
-            <p className="ps2-pr-urgency">Your first reading is ready minutes from now.</p>
-            <p className="ps2-pr-small">One time payment · 5 readings · PDF to keep · 7 day refund</p>
+            <p className="ps2-pr-urgency">Your reading is ready minutes from now.</p>
+            <p className="ps2-pr-small">One time payment · PDF to keep · 7 day refund</p>
           </div>
         </div>
       </section>
@@ -1128,13 +1128,13 @@ export default function PatternSpotterSalespageV2() {
           <h2 className="ps2-rc-h">You get all this instantly</h2>
 
           <ul className="ps2-rc-list">
-            <li><strong>5 personalized pattern readings</strong><span>Based on your own answers, for five situations in your life.</span></li>
-            <li><strong>Every reading on screen and as a PDF</strong><span>Sent to your inbox the moment it&apos;s ready, yours to keep.</span></li>
+            <li><strong>Your personalized pattern reading</strong><span>Based on your own answers, in five sections.</span></li>
+            <li><strong>Your reading on screen and as a PDF</strong><span>Sent to your inbox the moment it&apos;s ready, yours to keep.</span></li>
             <li><strong>Your next step, matched to your pattern</strong><span>A practice to try, and where to go from there if you want more.</span></li>
             <li><strong>A 7 day refund</strong><span>If your reading doesn&apos;t feel true, email me.</span></li>
           </ul>
 
-          <p className="ps2-rc-price">All of this for <span>&euro;27</span></p>
+          <p className="ps2-rc-price">All of this for <span>&euro;17.99</span></p>
           <p className="ps2-rc-once">one time</p>
           <a className="ps2-rc-btn" href="/tool">Yes, show me my pattern</a>
         </div>
