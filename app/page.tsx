@@ -1097,6 +1097,16 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
+      {/* 10. OBJECTIONS AND FAQ */}
+      <section className="ps2-section white">
+        <div className="ps2-container">
+          <h2 className="ps2-h2 ps2-h">Questions you might still have</h2>
+          <div style={{ marginTop: 24 }}>
+            {faqs.map((f, i) => <FaqItem key={i} item={f} />)}
+          </div>
+        </div>
+      </section>
+
       {/* CLOSING MESSAGE */}
       <section className="ps2-cl">
         <div className="ps2-cl-wrap">
@@ -1127,16 +1137,6 @@ export default function PatternSpotterSalespageV2() {
           <p className="ps2-rc-price">All of this for <span>&euro;27</span></p>
           <p className="ps2-rc-once">one time</p>
           <a className="ps2-rc-btn" href="/tool">Yes, show me my pattern</a>
-        </div>
-      </section>
-
-      {/* 10. OBJECTIONS AND FAQ */}
-      <section className="ps2-section white">
-        <div className="ps2-container">
-          <h2 className="ps2-h2 ps2-h">Questions you might still have</h2>
-          <div style={{ marginTop: 24 }}>
-            {faqs.map((f, i) => <FaqItem key={i} item={f} />)}
-          </div>
         </div>
       </section>
 
