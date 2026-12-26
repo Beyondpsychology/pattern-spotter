@@ -9,14 +9,6 @@ import { MEMBERSHIP_URL } from "@/lib/products";
 const MYRTHE_PHOTO_URL =
   "https://beyondpsychology.eu/wp-content/uploads/2025/07/Myrthe-team-photo-3.png";
 
-const receiveItems = [
-  { label: "The pattern", body: "A description of what you keep doing and what it may help you avoid, protect, or preserve." },
-  { label: "Where it came from", body: "A way to understand how you may have learned this response and why it made sense at the time." },
-  { label: "Where it's still running", body: "The places it may be shaping how you relate, what you ask for, what you put off, or what you assume will happen next." },
-  { label: "Where you have a say", body: "The part you can begin to work with, even when what another person does is outside your control." },
-  { label: "A practice to try", body: "One specific thing to pay attention to or do differently the next time you catch yourself in the pattern." },
-];
-
 const faqs = [
   { q: "What if I already know what my pattern is?", a: "Bring the situation where knowing hasn't helped you understand why you still do it. You might know you pull away when someone wants to get closer. A reading can help you look at what you expect would happen if you stayed in that conversation, and why pulling away might feel like your only option in the moment." },
   { q: "Is this AI? Who puts the reading together?", a: "Yes. Pattern Spotter uses AI to generate a structured reading from your answers and the explanation you choose. I built it around my psychological framework and Unshame Yourself, so the way it looks at shame, attachment, and coping comes from my work. You can consider what resonates and take the reading back into your own life to see where it fits." },
@@ -994,23 +986,6 @@ export default function PatternSpotterSalespageV2() {
                 Psychologist &amp; founder of Beyond Psychology
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. SHOW WHAT'S INSIDE / SAMPLE READING */}
-      <section className="ps2-section white">
-        <div className="ps2-container" style={{ maxWidth: 1000 }}>
-          <h3 className="ps2-h2 ps2-h center">What you&apos;ll receive in your reading</h3>
-          <div className="ps2-steps" style={{ maxWidth: 680, marginLeft: "auto", marginRight: "auto" }}>
-            {receiveItems.map((item, i) => (
-              <div className="ps2-step" key={i}>
-                <div>
-                  <p className="ps2-step-title">{item.label}</p>
-                  <p className="ps2-step-body">{item.body}</p>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
