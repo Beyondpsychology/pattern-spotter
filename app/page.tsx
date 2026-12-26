@@ -1140,23 +1140,6 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
-      {/* 11. FINAL CTA */}
-      <section className="ps2-section dark">
-        <div className="ps2-container">
-          <h2 className="ps2-h1 ps2-h" style={{ color: "var(--cream)" }}>Start with the thing you still can&apos;t quite explain.</h2>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(245,240,232,0.8)" }}>
-            You may already know what you usually do. What would it be like to finally understand why that particular moment has so much power over you?
-          </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(245,240,232,0.8)" }}>
-            Bring it to Pattern Spotter. I built it for the moment you recognize yourself in a sentence and suddenly see something you&apos;d been missing.
-          </p>
-          <div className="ps2-cta-wrap">
-            <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
-            <p className="ps2-cta-subtext">€27 for five personalized readings · One-time purchase · Instant access</p>
-          </div>
-        </div>
-      </section>
-
       <div className="ps2-footer-note">
         <p>Beyond Psychology · The Pattern Spotter</p>
         <p style={{ maxWidth: 560, margin: "12px auto 0" }}>{CRISIS_TEXT}</p>
