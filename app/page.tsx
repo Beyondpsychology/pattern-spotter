@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { Sparkles, Plus, Minus, Star } from "lucide-react";
 import { CRISIS_TEXT, DISCLAIMER_TEXT, AI_DISCLOSURE_TEXT } from "@/lib/legal";
 import { trackViewContent } from "@/lib/metaPixel";
-import { MEMBERSHIP_URL } from "@/lib/products";
 
 const MYRTHE_PHOTO_URL =
   "https://beyondpsychology.eu/wp-content/uploads/2025/07/Myrthe-team-photo-3.png";
@@ -1062,35 +1061,6 @@ export default function PatternSpotterSalespageV2() {
           <p className="ps2-ck-end">If you checked most of these boxes, the Pattern Spotter was made for you.</p>
 
           <a className="ps2-ck-btn" href="/tool">Yes, show me my pattern</a>
-        </div>
-      </section>
-
-      {/* 9. MAIN OFFER */}
-      <section className="ps2-section lavender" id="tool">
-        <div className="ps2-container">
-          <h2 className="ps2-h1 ps2-h" style={{ color: "#fff" }}>Five chances to look at something you&apos;ve been living with</h2>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.9)", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}>
-            Start with the situation you&apos;d want to tell me about if we sat down together.
-          </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.9)", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}>
-            You can use another reading when you notice the same thing happening somewhere you didn&apos;t expect. Or bring a completely different question. The thing you keep putting off. The kind of relationship you keep finding yourself in. The moment you feel yourself going quiet and can&apos;t quite say why.
-          </p>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.9)", maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}>
-            A package of three individual sessions with me costs €650. Pattern Spotter gives you five written readings for €27, built from the same way I listen for patterns and put words to what I see.
-          </p>
-          <div className="ps2-price-box">
-            <p className="ps2-eyebrow" style={{ color: "rgba(255,255,255,0.75)", marginBottom: 0 }}>One-time purchase</p>
-            <div className="ps2-price-big">€27</div>
-            <a href="/tool" className="ps2-btn on-mint">Get my five readings</a>
-            <p className="ps2-cta-subtext" style={{ color: "rgba(255,255,255,0.85)" }}>Five personalized readings · Instant access · A PDF of each reading to keep</p>
-          </div>
-          <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.75)", fontSize: 13, maxWidth: 480, marginLeft: "auto", marginRight: "auto", marginTop: 40 }}>
-            Pattern Spotter is also included in the{" "}
-            <a href={MEMBERSHIP_URL} target="_blank" rel="noopener noreferrer" style={{ color: "#fff", textDecoration: "underline" }}>
-              Beyond Psychology membership
-            </a>
-            , with unlimited readings and guided sessions to help you work with what you discover.
-          </p>
         </div>
       </section>
 
