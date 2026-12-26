@@ -320,11 +320,14 @@ function ToolPageInner() {
 
     if (data.paymentsEnabled) {
       setPaymentsEnabled(true);
-      setCredits(data.credits ?? 0);
-      // No paywall here even at 0 credits - questions and hypothesis
-      // selection are free; payment is only asked for right before the
-      // reading itself is generated (see generateReading below).
-      setStage("questions");
+      const creditsNow = data.credits ?? 0;
+      setCredits(creditsNow);
+      // Buy first, answer whenever you're ready: with no credits yet, the
+      // paywall shows immediately after the email gate, before the
+      // questions - not after filling them in. Returning later with credits
+      // already on the account (a past purchase, or just back from Stripe)
+      // skips straight to the questions.
+      setStage(creditsNow > 0 ? "questions" : "buy-access");
       return;
     }
 

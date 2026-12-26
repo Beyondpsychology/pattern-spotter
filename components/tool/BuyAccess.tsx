@@ -47,12 +47,14 @@ export default function BuyAccess({
 
   return (
     <div className="text-center">
-      <p className="eyebrow text-base mb-3">Your reading is ready</p>
-      <h1 className="font-display text-3xl mb-4 leading-tight">Unlock it now</h1>
+      <p className="eyebrow text-base mb-3">One step away</p>
+      <h1 className="font-display text-3xl mb-4 leading-tight">Unlock your reading</h1>
       <div className="divider" />
       <p className="text-dark/80 leading-relaxed mb-10 max-w-[480px] mx-auto">
         One personalized reading, written from your own answers, the way
-        I&apos;d say it across the table.
+        I&apos;d say it across the table. Once you&apos;re in, answer the five
+        questions whenever you&apos;re ready, today or next week, we&apos;ll
+        email you a link back.
       </p>
 
       {error && <p className="text-lavender text-sm mb-4">{error}</p>}

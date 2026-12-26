@@ -1,6 +1,7 @@
 const TAG_NAME = "patternspotter";
 const LIST_NAME = "Pattern Spotter";
 const READING_URL_FIELD_TITLE = "Pattern Spotter Reading URL";
+const START_URL_FIELD_TITLE = "Pattern Spotter Start URL";
 const SALE_NOTIFICATION_FIELD_TITLE = "Pattern Spotter New Sale";
 const RECOMMENDED_PRODUCTS_FIELD_TITLE = "Pattern Spotter Recommended Products";
 const PATTERN_TAG_PREFIX = "pattern-";
@@ -177,6 +178,47 @@ export async function sendReadingPdfLink(email: string, pdfUrl: string): Promise
     await setContactFieldValue(config, contactId, fieldId, pdfUrl);
   } catch (err) {
     console.error("ActiveCampaign PDF link sync failed", err);
+  }
+}
+
+/**
+ * Pushes a link straight back into the tool (email and name already
+ * prefilled, credits already waiting) into the "Pattern Spotter Start URL"
+ * custom field on the contact, right after a purchase completes. An
+ * ActiveCampaign automation (set up in the AC dashboard, triggered on this
+ * field changing) is what actually sends the purchase-confirmation email —
+ * this function only supplies the data for that automation to use. The URL
+ * carries the Stripe checkout session id as a trailing param purely to make
+ * each purchase's value unique, since AC's "field changed" trigger doesn't
+ * fire when a field is set to the same value it already had (e.g. a second
+ * purchase by the same person with the same email/name).
+ * Never throws: a failure here should never block the purchase flow.
+ */
+export async function sendPurchaseStartLink(
+  email: string,
+  name: string,
+  startUrl: string
+): Promise<void> {
+  const config = getConfig();
+  if (!config) {
+    console.error("ActiveCampaign purchase start link sync skipped: missing env vars");
+    return;
+  }
+
+  try {
+    const contactId = await syncContact(config, email, name);
+    const fieldId = await getFieldId(config, START_URL_FIELD_TITLE);
+
+    if (!fieldId) {
+      console.error(
+        `ActiveCampaign field "${START_URL_FIELD_TITLE}" not found. Create it in ActiveCampaign first.`
+      );
+      return;
+    }
+
+    await setContactFieldValue(config, contactId, fieldId, startUrl);
+  } catch (err) {
+    console.error("ActiveCampaign purchase start link sync failed", err);
   }
 }
 

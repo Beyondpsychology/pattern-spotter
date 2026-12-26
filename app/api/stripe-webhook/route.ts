@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
 import { getSupabaseAdmin, normalizeEmail } from "@/lib/supabaseAdmin";
 import { trackPurchaseServer } from "@/lib/metaCapi";
-import { notifyNewSale } from "@/lib/activeCampaign";
+import { notifyNewSale, sendPurchaseStartLink } from "@/lib/activeCampaign";
 import { createWooCommerceOrder } from "@/lib/woocommerce";
 
 export async function POST(req: NextRequest) {
@@ -85,6 +85,13 @@ export async function POST(req: NextRequest) {
       await trackPurchaseServer(email, session.id, amountEuros, packCredits);
       await notifyNewSale(email, packCredits, amountEuros);
       await createWooCommerceOrder(email, name, packCredits, amountEuros);
+
+      // Lets the purchase-confirmation email link straight back into the
+      // tool with email/name prefilled and the credit already waiting, so
+      // whoever just bought can start the five questions right away or come
+      // back to the same link whenever they're ready.
+      const startUrl = `${req.nextUrl.origin}/tool?email=${encodeURIComponent(email)}&name=${encodeURIComponent(name)}&purchase=${session.id}`;
+      await sendPurchaseStartLink(email, name, startUrl);
     }
 
     return NextResponse.json({ received: true });
