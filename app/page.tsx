@@ -518,6 +518,38 @@ const PS2_STYLES = `
         .ps2-me-key { font-weight: 700 !important; color: var(--dark) !important; }
         .ps2-me-q { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500 !important; font-size: 27px !important; line-height: 1.3 !important; color: #7a73b8 !important; margin-top: 30px !important; }
         .ps2-me-close { margin-top: 30px !important; padding-top: 24px; border-top: 1px solid rgba(44,53,53,.16); color: var(--dark) !important; font-weight: 400 !important; }
+
+        /* ARE YOU READY block */
+        .ps2-rd { background: var(--cream); padding: 80px 0; }
+        @media (min-width: 900px) { .ps2-rd { padding: 112px 0; } }
+        .ps2-rd-wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+        .ps2-rd-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 26px; line-height: 1.25; color: var(--dark); text-align: center; margin: 0 auto 16px; max-width: 840px; text-wrap: balance; }
+        @media (min-width: 900px) { .ps2-rd-h { font-size: 38px; } }
+        .ps2-rd-sub { text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 22px; color: var(--brown); margin: 0 0 44px; }
+        .ps2-rd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+        @media (min-width: 900px) { .ps2-rd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+        :where(.ps2-rd-card) { margin: 0; background: #fff; border-radius: 12px; padding: 32px 26px; box-shadow: 0 8px 28px rgba(44,53,53,.08); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+        :where(.ps2-rd-card) blockquote { margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 24px; line-height: 1.4; color: var(--dark); }
+        .ps2-rd-card figcaption { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--eyebrow); }
+        .ps2-rd-card figcaption::before { content: "\\2726  "; }
+
+        /* MONEY BACK GUARANTEE block */
+        .ps2-gu { background: #fff; padding: 80px 0; }
+        @media (min-width: 900px) { .ps2-gu { padding: 112px 0; } }
+        .ps2-gu-wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; text-align: center; }
+        .ps2-gu-label { margin: 0 0 16px; text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px; font-weight: 700; color: var(--eyebrow); }
+        .ps2-gu-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--dark); margin: 0 0 14px; text-wrap: balance; }
+        @media (min-width: 900px) { .ps2-gu-h { font-size: 42px; } }
+        .ps2-gu-lead { margin: 0 0 36px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 26px; color: var(--brown); }
+        .ps2-gu-text p, .ps2-gu-obj p { margin: 0 0 20px; font-size: 18px; line-height: 1.75; font-weight: 300; color: #3c3f3f; }
+        .ps2-gu-key { font-weight: 700 !important; color: var(--dark) !important; }
+        .ps2-gu-obj { margin: 44px 0 40px; background: var(--mint); border-radius: 12px; padding: 36px 24px; text-align: left; }
+        @media (min-width: 900px) { .ps2-gu-obj { padding: 44px 48px; } }
+        .ps2-gu-obj p:last-child { margin-bottom: 0; }
+        .ps2-gu-obj .ps2-gu-but { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 26px; line-height: 1.3; color: var(--dark); margin-bottom: 18px; }
+        .ps2-gu-obj .ps2-gu-here { font-weight: 700; color: var(--dark); margin-bottom: 12px; }
+        .ps2-gu-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #d9b48a, #c89878); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 20px 40px; border-radius: 6px; text-decoration: none; box-shadow: 0 10px 30px rgba(200,152,120,.45); transition: all 200ms ease; max-width: 100%; box-sizing: border-box; }
+        .ps2-gu-btn:hover { background: #b9835f; }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -949,6 +981,53 @@ export default function PatternSpotterSalespageV2() {
               <p className="ps2-me-close">So come as you are, and answer honestly. You don&apos;t need the words yet. That&apos;s what the questions are for.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ARE YOU READY */}
+      <section className="ps2-rd">
+        <div className="ps2-rd-wrap">
+          <h2 className="ps2-rd-h">Ready to see what your pattern is really protecting&hellip; even if you&apos;ve already done years of inner work and still end up in the same place?</h2>
+          <p className="ps2-rd-sub">Here&apos;s what it was like for other people.</p>
+
+          <div className="ps2-rd-grid">
+            <figure className="ps2-rd-card">
+              <blockquote>&ldquo;The pattern spotter helped me get to the core of a wound I could not lay my finger on myself.&rdquo;</blockquote>
+              <figcaption>A Pattern Spotter reader</figcaption>
+            </figure>
+            <figure className="ps2-rd-card">
+              <blockquote>&ldquo;The story I might be telling myself really resonated. A beautiful insight came out of it.&rdquo;</blockquote>
+              <figcaption>A Pattern Spotter reader</figcaption>
+            </figure>
+            <figure className="ps2-rd-card">
+              <blockquote>&ldquo;You don&apos;t get the feeling you did something wrong, but you do get complete honesty.&rdquo;</blockquote>
+              <figcaption>A Pattern Spotter reader</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* MONEY BACK GUARANTEE */}
+      <section className="ps2-gu">
+        <div className="ps2-gu-wrap">
+          <p className="ps2-gu-label">7 day guarantee</p>
+          <h2 className="ps2-gu-h">And in case you were worried: this is risk free.</h2>
+          <p className="ps2-gu-lead">You&apos;re protected by a 7 day refund.</p>
+
+          <div className="ps2-gu-text">
+            <p>If you&apos;re not sure a reading can show you something new, I want you to be able to try it without a worry.</p>
+            <p>Because I&apos;m so sure you&apos;ll recognize yourself in your reading, you have 7 days to try it. If your reading doesn&apos;t feel true, email me and I&apos;ll refund you.</p>
+            <p className="ps2-gu-key">There&apos;s nothing to lose. You stand only to gain a clearer look at what has been running your life.</p>
+          </div>
+
+          <div className="ps2-gu-obj">
+            <p className="ps2-gu-but">But wait, &ldquo;I&apos;ve already done so much work on myself. What could this show me that I don&apos;t know yet?&rdquo;</p>
+            <p className="ps2-gu-here">Here&apos;s what&apos;s different:</p>
+            <p>You can understand your pattern perfectly and still not see it. It&apos;s hard to read your own handwriting from inside your own head. A close read from the outside catches what you&apos;ve stopped noticing: the sentence that stops halfway, the thing you always explain away.</p>
+            <p>In fact, many people tell me the reading put words to something they had felt for years but never said out loud. You answer five questions, you choose what feels most true, and you get your reading in minutes.</p>
+          </div>
+
+          <a className="ps2-gu-btn" href="/tool">Yes, show me my pattern</a>
         </div>
       </section>
 
