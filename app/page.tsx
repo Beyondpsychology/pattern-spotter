@@ -867,13 +867,6 @@ export default function PatternSpotterSalespageV2() {
               </blockquote>
             </div>
           </div>
-          <div className="ps2-seen2-second">
-            <span className="ps2-seen2-mark" />
-            <h3 className="ps2-seen2-quote-title">When someone finally puts it into words</h3>
-            <p className="ps2-seen2-second-p">
-              A woman in a senior management role told me how much it meant to hear me describe what she was going through. I&apos;d found words for something she knew from the inside, but couldn&apos;t quite put a finger on.
-            </p>
-          </div>
         </div>
       </section>
 
