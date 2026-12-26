@@ -452,9 +452,9 @@ const PS2_STYLES = `
         .ps2-tm-feature { max-width: 860px; margin: 0 auto 56px; text-align: center; }
         .ps2-tm-feature blockquote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.45; color: #fff; margin-bottom: 24px; }
         @media (min-width: 900px) { .ps2-tm-feature blockquote { font-size: 30px; } }
-        .ps2-tm-grid { columns: 1; column-gap: 24px; }
-        @media (min-width: 900px) { .ps2-tm-grid { columns: 2; } }
-        .ps2-tm-card { break-inside: avoid; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 28px 26px; margin: 0 0 24px; }
+        .ps2-tm-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+        @media (min-width: 900px) { .ps2-tm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+        .ps2-tm-card { break-inside: avoid; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 28px 26px; margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
         .ps2-tm-card blockquote { font-size: 17px; line-height: 1.7; font-weight: 300; color: rgba(245,240,232,.95); margin-bottom: 18px; }
 
         /* PEEK INSIDE block */
@@ -900,18 +900,6 @@ export default function PatternSpotterSalespageV2() {
           <div className="ps2-tm-grid">
             <figure className="ps2-tm-card">
               <blockquote>&ldquo;I was hesitant to trust an AI tool. What I liked is that you get multiple possible answers, two didn&apos;t land, the third did. It&apos;s clearly reasoned, so you can choose the one that actually fits you. I came out of it more self-aware.&rdquo;</blockquote>
-              <figcaption>A Pattern Spotter reader</figcaption>
-            </figure>
-            <figure className="ps2-tm-card">
-              <blockquote>&ldquo;You don&apos;t get the feeling you did something wrong, but you do get complete honesty.&rdquo;</blockquote>
-              <figcaption>A Pattern Spotter reader</figcaption>
-            </figure>
-            <figure className="ps2-tm-card">
-              <blockquote>&ldquo;The pattern spotter helped me get to the core of a wound I could not lay my finger on myself. Really helpful! I love how easy this is. Thank you!&rdquo;</blockquote>
-              <figcaption>A Pattern Spotter reader</figcaption>
-            </figure>
-            <figure className="ps2-tm-card">
-              <blockquote>&ldquo;The story I might be telling myself really resonated. A beautiful insight came out of it.&rdquo;</blockquote>
               <figcaption>A Pattern Spotter reader</figcaption>
             </figure>
             <figure className="ps2-tm-card">
