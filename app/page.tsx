@@ -564,6 +564,39 @@ const PS2_STYLES = `
         @media (min-width: 900px) { .ps2-ck-end { font-size: 28px; } }
         .ps2-ck-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #d9b48a, #c89878); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 20px 40px; border-radius: 6px; text-decoration: none; box-shadow: 0 10px 30px rgba(200,152,120,.45); transition: all 200ms ease; max-width: 100%; box-sizing: border-box; }
         .ps2-ck-btn:hover { background: #b9835f; }
+
+        /* CLOSING MESSAGE block */
+        .ps2-cl { background: var(--dark); padding: 80px 0; }
+        @media (min-width: 900px) { .ps2-cl { padding: 112px 0; } }
+        .ps2-cl-wrap { max-width: 680px; margin: 0 auto; padding: 0 24px; text-align: center; }
+        .ps2-cl-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--cream); margin: 0 0 28px; text-wrap: balance; }
+        @media (min-width: 900px) { .ps2-cl-h { font-size: 44px; margin-bottom: 36px; } }
+        .ps2-cl-wrap p { margin: 0 0 22px; font-size: 18px; line-height: 1.75; font-weight: 300; color: rgba(245,240,232,.92); }
+        .ps2-cl-wrap .ps2-cl-big { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 26px; line-height: 1.4; color: #e6c590; margin-bottom: 28px; }
+        @media (min-width: 900px) { .ps2-cl-wrap .ps2-cl-big { font-size: 32px; } }
+        .ps2-cl-wrap .ps2-cl-sign { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 30px; color: #fff; margin: 32px 0 36px; }
+        .ps2-cl-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #d9b48a, #c89878); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 20px 40px; border-radius: 6px; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: all 200ms ease; max-width: 100%; box-sizing: border-box; }
+        .ps2-cl-btn:hover { background: #b9835f; }
+
+        /* RECAP block */
+        .ps2-rc { background: var(--cream); padding: 80px 0; }
+        @media (min-width: 900px) { .ps2-rc { padding: 112px 0; } }
+        .ps2-rc-wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; text-align: center; }
+        .ps2-rc-label { margin: 0 0 14px; text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px; font-weight: 700; color: var(--eyebrow); }
+        .ps2-rc-h { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 28px; line-height: 1.2; color: var(--dark); margin: 0 0 36px; text-wrap: balance; }
+        @media (min-width: 900px) { .ps2-rc-h { font-size: 40px; margin-bottom: 44px; } }
+        .ps2-rc-list { list-style: none; margin: 0 0 40px; padding: 0; text-align: left; display: grid; gap: 12px; }
+        .ps2-rc-list li { position: relative; background: #fff; border-radius: 12px; padding: 18px 22px 18px 68px; box-shadow: 0 6px 22px rgba(44,53,53,.06); }
+        .ps2-rc-list li::before { content: ""; position: absolute; left: 22px; top: 20px; width: 28px; height: 28px; border-radius: 50%; background: var(--mint); }
+        .ps2-rc-list li::after { content: ""; position: absolute; left: 31px; top: 26px; width: 6px; height: 12px; border: solid var(--dark); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+        .ps2-rc-list strong { display: block; font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--dark); }
+        .ps2-rc-list span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.55; font-weight: 300; color: #5a5d5d; }
+        .ps2-rc-price { margin: 0; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--eyebrow); }
+        .ps2-rc-price span { display: block; margin-top: 6px; font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 64px; line-height: 1.05; letter-spacing: 0; text-transform: none; color: var(--dark); }
+        @media (min-width: 900px) { .ps2-rc-price span { font-size: 80px; } }
+        .ps2-rc-once { margin: 4px 0 28px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 22px; color: var(--brown); }
+        .ps2-rc-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #d9b48a, #c89878); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; padding: 20px 40px; border-radius: 6px; text-decoration: none; box-shadow: 0 10px 30px rgba(200,152,120,.45); transition: all 200ms ease; max-width: 100%; box-sizing: border-box; }
+        .ps2-rc-btn:hover { background: #b9835f; }
 `;
 
 export default function PatternSpotterSalespageV2() {
@@ -1061,6 +1094,39 @@ export default function PatternSpotterSalespageV2() {
           <p className="ps2-ck-end">If you checked most of these boxes, the Pattern Spotter was made for you.</p>
 
           <a className="ps2-ck-btn" href="/tool">Yes, show me my pattern</a>
+        </div>
+      </section>
+
+      {/* CLOSING MESSAGE */}
+      <section className="ps2-cl">
+        <div className="ps2-cl-wrap">
+          <h2 className="ps2-cl-h">One last thing before you go.</h2>
+          <p className="ps2-cl-big">Whatever you decide, don&apos;t let this be another thing you meant to look at someday.</p>
+          <p>Because your pattern doesn&apos;t wait. It&apos;s running right now, in your next conversation, your next decision, your next &ldquo;I&apos;m fine.&rdquo;</p>
+          <p>And you don&apos;t have to figure it out alone in your own head. Your reading is minutes away. Your part is simple: answer five questions honestly, and choose what feels most true.</p>
+          <p>That&apos;s why I built the Pattern Spotter. To help you see what you&apos;ve been protecting, and where you can finally begin.</p>
+          <p>So if you&apos;re ready, this is your invitation. Come as you are. I can&apos;t wait for you to meet your pattern.</p>
+          <p className="ps2-cl-sign">Myrthe</p>
+          <a className="ps2-cl-btn" href="/tool">Yes, show me my pattern</a>
+        </div>
+      </section>
+
+      {/* RECAP */}
+      <section className="ps2-rc">
+        <div className="ps2-rc-wrap">
+          <p className="ps2-rc-label">Recap</p>
+          <h2 className="ps2-rc-h">You get all this instantly</h2>
+
+          <ul className="ps2-rc-list">
+            <li><strong>5 personalized pattern readings</strong><span>Based on your own answers, for five situations in your life.</span></li>
+            <li><strong>Every reading on screen and as a PDF</strong><span>Sent to your inbox the moment it&apos;s ready, yours to keep.</span></li>
+            <li><strong>Your next step, matched to your pattern</strong><span>A practice to try, and where to go from there if you want more.</span></li>
+            <li><strong>A 7 day refund</strong><span>If your reading doesn&apos;t feel true, email me.</span></li>
+          </ul>
+
+          <p className="ps2-rc-price">All of this for <span>&euro;27</span></p>
+          <p className="ps2-rc-once">one time</p>
+          <a className="ps2-rc-btn" href="/tool">Yes, show me my pattern</a>
         </div>
       </section>
 
