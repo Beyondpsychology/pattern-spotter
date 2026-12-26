@@ -964,32 +964,6 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
-      {/* 6. PORTRAIT QUOTE INTERLUDE */}
-      <section className="ps2-section dark">
-        <div className="ps2-container">
-          <div className="ps2-portrait-wrap">
-            <div>
-              <p className="ps2-quote" style={{ color: "var(--cream)" }}>
-                There&apos;s a moment in my sessions I love. I put something into words and the person in front of me says,{" "}
-                <span className="ps2-quote-highlight">&quot;Yes. That&apos;s exactly what&apos;s going on inside me.&quot;</span>
-              </p>
-              <p className="ps2-p" style={{ textAlign: "center", color: "rgba(255,255,255,0.85)", maxWidth: 480, marginLeft: "auto", marginRight: "auto", marginTop: 20 }}>
-                I wanted you to have that moment with Pattern Spotter, too.
-              </p>
-            </div>
-            <div className="ps2-portrait-byline">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="ps2-portrait-photo" src={MYRTHE_PHOTO_URL} alt="Myrthe Glasbergen" />
-              <p className="ps2-portrait-name">
-                Myrthe Glasbergen, MSc.
-                <br />
-                Psychologist &amp; founder of Beyond Psychology
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 9. MAIN OFFER */}
       <section className="ps2-section lavender" id="tool">
         <div className="ps2-container">
