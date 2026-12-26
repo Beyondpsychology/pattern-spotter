@@ -1060,17 +1060,6 @@ export default function PatternSpotterSalespageV2() {
         </div>
       </section>
 
-      {/* GUARANTEE */}
-      <section className="ps2-section cream">
-        <div className="ps2-container" style={{ maxWidth: 640 }}>
-          <p className="ps2-eyebrow">No risk</p>
-          <h2 className="ps2-h2 ps2-h center">Not what you hoped for?</h2>
-          <p className="ps2-p" style={{ textAlign: "center" }}>
-            If your reading doesn&apos;t land, or doesn&apos;t feel like it&apos;s actually you, email us within 7 days and we&apos;ll refund it, no questions asked. You have nothing to lose by finding out.
-          </p>
-        </div>
-      </section>
-
       {/* 10. OBJECTIONS AND FAQ */}
       <section className="ps2-section white">
         <div className="ps2-container">
