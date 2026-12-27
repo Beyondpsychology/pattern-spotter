@@ -137,16 +137,20 @@ off, the tool behaves exactly like the original free, one-reading-per-email
 version. Nothing changes until you deliberately turn it on.
 
 **How it works once turned on:** every reading requires a credit. New emails
-start at 0 credits — no free reading. The 5 questions and hypothesis
-selection are always free to fill in regardless of credits; the paywall only
-appears right before the reading itself would be generated (the actual
-Anthropic call), when someone has 0 credits at that moment. This is
-deliberate — asking for payment after someone has already invested a few
-minutes answering the questions converts better than asking upfront. The
-paywall (`components/tool/BuyAccess.tsx`) offers a single pack, configured in
-`lib/stripe.ts` (`CREDIT_PACKS`): 5 readings for €27. The "X readings left"
-count shows on the question form and the reading itself once you have any
-credits.
+start at 0 credits — no free reading. Buy first, answer whenever you're
+ready: the paywall (`components/tool/BuyAccess.tsx`) appears immediately
+after the email gate when someone has 0 credits, before the 5 questions —
+not after filling them in. Returning later with credits already on the
+account (a past purchase, or fresh back from Stripe) skips straight to the
+questions, so someone who's already paid can genuinely take their time and
+come back whenever. The paywall offers a single pack, configured in
+`lib/stripe.ts` (`CREDIT_PACKS`): 1 reading for €17.99.
+
+There's still a safety-net paywall check right before the reading itself is
+generated (the actual Anthropic call) in `app/api/generate/route.ts` — this
+only matters for an edge case like two tabs open at once, since the earlier
+gate above already means nobody normally reaches the questions with 0
+credits in the first place.
 
 **Currency:** the charge is always in EUR via Stripe, shown as such
 everywhere - not localized per visitor.
@@ -239,6 +243,19 @@ first use.
   already happened. Get the consumer key/secret from WooCommerce →
   Settings → Advanced → REST API on beyondpsychology.eu; `WOOCOMMERCE_API_URL`
   is just the site's base URL (`https://beyondpsychology.eu`).
+- The same webhook also pushes a link straight back into the tool — email and
+  name prefilled, the credit already waiting — into a custom field called
+  **"Pattern Spotter Start URL"** (`sendPurchaseStartLink` in
+  `lib/activeCampaign.ts`), every time `checkout.session.completed` fires.
+  Create that field once in ActiveCampaign (same as the other Pattern Spotter
+  fields), then build an automation triggered on "Contact's field Pattern
+  Spotter Start URL changes" that emails the field's value as a link — this
+  is the purchase-confirmation email, since under the buy-first flow someone
+  may not touch the questions until days later. The link always ends in
+  `&purchase=<stripe checkout session id>`, so the field value is guaranteed
+  to be different on every purchase (AC's "field changed" trigger doesn't
+  fire when a field is set to the same value it already had), including a
+  second purchase by someone who already bought once before.
 - Since a trip to Stripe's checkout page is a full browser navigation away
   and back, all React state is lost — `app/tool/page.tsx` reconstructs
   everything from the `?checkout=success&email=...&name=...` (or
