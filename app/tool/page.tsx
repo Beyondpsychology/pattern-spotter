@@ -6,6 +6,7 @@ import type { Answers, ReadingResultData, Stage } from "@/lib/toolTypes";
 import EmailGate from "@/components/tool/EmailGate";
 import AlreadyUsed from "@/components/tool/AlreadyUsed";
 import BuyAccess from "@/components/tool/BuyAccess";
+import PurchaseConfirmed from "@/components/tool/PurchaseConfirmed";
 import QuestionForm, { clearDraftAnswers } from "@/components/tool/QuestionForm";
 import HypothesisSelection from "@/components/tool/HypothesisSelection";
 import ReadingResult from "@/components/tool/ReadingResult";
@@ -280,7 +281,11 @@ function ToolPageInner() {
             setAnswers(pending.answers);
             await generateReading(pending.answers, pending.belief, targetEmail, "questions");
           } else {
-            setStage("questions");
+            // Fresh back from Stripe with nothing in progress yet - confirm
+            // the purchase and let them choose to start now or come back
+            // later, rather than dropping them straight into the questions.
+            setName(targetName);
+            setStage("purchase-confirmed");
           }
           return;
         }
@@ -474,6 +479,10 @@ function ToolPageInner() {
           {stage === "buy-access" && <BuyAccess name={name} email={email} />}
 
           {stage === "verifying-purchase" && <SpinnerVerifyingPurchase />}
+
+          {stage === "purchase-confirmed" && (
+            <PurchaseConfirmed email={email} onStart={() => setStage("questions")} />
+          )}
 
           {stage === "questions" && (
             <>
