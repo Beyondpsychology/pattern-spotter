@@ -95,11 +95,15 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Segments people who've left their email but never completed a paid
-    // reading, so an ActiveCampaign automation can follow up with them.
-    // Both functions swallow their own errors, so a tagging hiccup can never
-    // block someone from using the tool.
-    if (existing?.has_completed) {
+    // Segments people who've left their email but never paid, so an
+    // ActiveCampaign automation can follow up with them. Checks "ever paid
+    // or completed" (credits > 0 covers someone who bought but, under the
+    // buy-first flow, hasn't answered the questions yet - has_completed
+    // alone would wrongly keep tagging them abandoned in that gap) rather
+    // than "completed a reading" alone. Both functions swallow their own
+    // errors, so a tagging hiccup can never block someone from using the
+    // tool.
+    if (existing?.has_completed || credits > 0) {
       await clearAbandonedBeforePayment(normalized);
     } else {
       await tagAbandonedBeforePayment(normalized, name);

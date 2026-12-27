@@ -180,12 +180,19 @@ text file" link under the submit button, so someone can keep their own copy
 of what they wrote - a plain client-side download, not something we store.
 
 **Tracking who never converts:** anyone who leaves their email but has never
-completed a paid reading gets tagged `abandoned-before-payment` in
-ActiveCampaign (`tagAbandonedBeforePayment` in `lib/activeCampaign.ts`,
-called from `app/api/email-capture/route.ts`). The tag is removed the moment
-they actually complete a paid reading (`clearAbandonedBeforePayment`, called
-from `app/api/generate/route.ts`), so the segment only ever contains people
-who genuinely never converted, not returning customers between purchases.
+paid gets tagged `abandoned-before-payment` in ActiveCampaign
+(`tagAbandonedBeforePayment` in `lib/activeCampaign.ts`, called from
+`app/api/email-capture/route.ts`). The check is "ever paid or completed a
+reading" (`credits_remaining > 0` or `has_completed`), not "completed a
+reading" alone — under the buy-first flow there can be a real gap between
+paying and actually answering the questions, and that gap should never look
+like an abandoned purchase. The tag is removed the instant a purchase
+succeeds (`clearAbandonedBeforePayment`, called from both
+`app/api/stripe-webhook/route.ts` right when credits are granted, and
+`app/api/email-capture/route.ts` on the next check either way), so the
+segment only ever contains people who genuinely never converted, not
+returning customers between purchases or someone who paid but hasn't
+started their questions yet.
 Build an ActiveCampaign automation on the trigger "tag added:
 abandoned-before-payment" (with a wait step, then a check that the tag is
 still present before sending) to follow up with this segment. Nothing to

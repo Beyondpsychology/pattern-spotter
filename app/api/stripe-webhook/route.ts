@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
 import { getSupabaseAdmin, normalizeEmail } from "@/lib/supabaseAdmin";
 import { trackPurchaseServer } from "@/lib/metaCapi";
-import { notifyNewSale, sendPurchaseStartLink } from "@/lib/activeCampaign";
+import { notifyNewSale, sendPurchaseStartLink, clearAbandonedBeforePayment } from "@/lib/activeCampaign";
 import { createWooCommerceOrder } from "@/lib/woocommerce";
 
 export async function POST(req: NextRequest) {
@@ -85,6 +85,13 @@ export async function POST(req: NextRequest) {
       await trackPurchaseServer(email, session.id, amountEuros, packCredits);
       await notifyNewSale(email, packCredits, amountEuros);
       await createWooCommerceOrder(email, name, packCredits, amountEuros);
+
+      // Clear the "never paid" segment the instant payment succeeds, rather
+      // than waiting for the client's next /api/email-capture call to catch
+      // up - under the buy-first flow there can be a real gap between paying
+      // and actually finishing the reading, and that gap should never look
+      // like an abandoned purchase.
+      await clearAbandonedBeforePayment(email);
 
       // Lets the purchase-confirmation email link straight back into the
       // tool with email/name prefilled and the credit already waiting, so
