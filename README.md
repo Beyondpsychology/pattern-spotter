@@ -287,6 +287,14 @@ first use.
   tool link. A cancelled checkout still returns to
   `/tool?checkout=cancelled&email=...&name=...`, which polls
   `/api/email-capture` and drops back onto the paywall.
+- That personal tool link (`?email=...&name=...&purchase=<session id>`,
+  whether clicked from `/thank-you` or from the purchase-confirmation email)
+  skips the email gate entirely — `hasStartLinkParams` in `app/tool/page.tsx`
+  recognizes the three params together and runs the same email-capture
+  check `handleEmailSubmit` does, automatically, landing straight on the
+  questions. Someone who already paid and already clicked a personal link
+  never sees a name/email form, let alone has to click through it. Falls
+  back to the (pre-filled) email gate only if that check itself fails.
 - The old in-tool "purchase confirmed" screen is gone — every successful
   payment now lands on `/thank-you` instead, regardless of which paywall
   screen triggered the purchase (the normal buy-first flow, or the rare

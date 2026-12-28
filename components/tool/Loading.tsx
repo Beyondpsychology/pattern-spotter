@@ -32,3 +32,12 @@ export function SpinnerRedirectingToCheckout() {
     </div>
   );
 }
+
+export function SpinnerResumingPurchase() {
+  return (
+    <div className="flex flex-col items-center justify-center py-24">
+      <div className="w-10 h-10 border-4 border-dark/10 border-t-lavender rounded-full animate-spin mb-6" />
+      <p className="eyebrow text-lg">Getting your reading ready...</p>
+    </div>
+  );
+}

@@ -12,6 +12,7 @@ import ReadingResult from "@/components/tool/ReadingResult";
 import {
   SkeletonHypotheses,
   SpinnerRedirectingToCheckout,
+  SpinnerResumingPurchase,
   SpinnerWritingReading,
 } from "@/components/tool/Loading";
 import { CREDIT_PACKS } from "@/lib/stripe";
@@ -102,9 +103,28 @@ function clearInProgressSession() {
   }
 }
 
+// The post-purchase "Start my reading" link (from /thank-you, and from the
+// "Pattern Spotter Start URL" ActiveCampaign field used in the
+// purchase-confirmation email) always carries email, name, and a Stripe
+// session id as &purchase=. When all three are present, the email gate is
+// skipped entirely instead of just pre-filling it - someone who already
+// paid and already clicked a personal link shouldn't have to see a
+// name/email form again, let alone click through it a second time.
+function hasStartLinkParams(searchParams: URLSearchParams) {
+  return (
+    !searchParams.get("checkout") &&
+    !searchParams.get("token") &&
+    !!searchParams.get("email") &&
+    !!searchParams.get("name") &&
+    !!searchParams.get("purchase")
+  );
+}
+
 function ToolPageInner() {
   const searchParams = useSearchParams();
-  const [stage, setStage] = useState<Stage>("email");
+  const [stage, setStage] = useState<Stage>(() =>
+    hasStartLinkParams(searchParams) ? "resuming-purchase" : "email"
+  );
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [answers, setAnswers] = useState<Answers | null>(null);
@@ -236,6 +256,30 @@ function ToolPageInner() {
         setStage("questions");
       } catch {
         // stay on the email gate if this fails for any reason
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // The post-purchase start link (see hasStartLinkParams above) already set
+  // the initial stage to "resuming-purchase" so the email gate never
+  // flashes - this runs the same email-capture check handleEmailSubmit does
+  // manually, landing on the questions (or, in the rare case the webhook
+  // hasn't caught up yet, back on checkout) without any form to click
+  // through.
+  useEffect(() => {
+    if (!hasStartLinkParams(searchParams)) return;
+
+    const linkEmail = searchParams.get("email") ?? "";
+    const linkName = searchParams.get("name") ?? "";
+
+    (async () => {
+      try {
+        await handleEmailSubmit(linkName, linkEmail, "");
+      } catch {
+        // fall back to the (pre-filled) email gate so there's still a
+        // manual way in
+        setStage("email");
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -460,6 +504,8 @@ function ToolPageInner() {
           {stage === "buy-access" && <BuyAccess name={name} email={email} />}
 
           {stage === "redirecting-checkout" && <SpinnerRedirectingToCheckout />}
+
+          {stage === "resuming-purchase" && <SpinnerResumingPurchase />}
 
           {stage === "questions" && (
             <>
