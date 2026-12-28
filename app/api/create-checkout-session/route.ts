@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
       // it share an eventID with the server-side Conversions API Purchase
       // event (fired from this same checkout in the webhook), so Meta
       // dedupes them instead of double-counting the sale.
-      success_url: `${origin}/tool?checkout=success&email=${encodeURIComponent(normalizedEmail)}&name=${encodeURIComponent(name)}&session_id={CHECKOUT_SESSION_ID}&credits=${pack.credits}&amount=${pack.priceCents}`,
+      success_url: `${origin}/thank-you?email=${encodeURIComponent(normalizedEmail)}&name=${encodeURIComponent(name)}&session_id={CHECKOUT_SESSION_ID}&credits=${pack.credits}&amount=${pack.priceCents}`,
       cancel_url: `${origin}/tool?checkout=cancelled&email=${encodeURIComponent(normalizedEmail)}&name=${encodeURIComponent(name)}`,
     });
 

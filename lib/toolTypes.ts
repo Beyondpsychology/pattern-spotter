@@ -26,8 +26,6 @@ export type Stage =
   | "email"
   | "already-used"
   | "buy-access"
-  | "verifying-purchase"
-  | "purchase-confirmed"
   | "questions"
   | "loading-hypotheses"
   | "hypotheses"

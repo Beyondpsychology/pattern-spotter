@@ -6,26 +6,21 @@ import type { Answers, ReadingResultData, Stage } from "@/lib/toolTypes";
 import EmailGate from "@/components/tool/EmailGate";
 import AlreadyUsed from "@/components/tool/AlreadyUsed";
 import BuyAccess from "@/components/tool/BuyAccess";
-import PurchaseConfirmed from "@/components/tool/PurchaseConfirmed";
 import QuestionForm, { clearDraftAnswers } from "@/components/tool/QuestionForm";
 import HypothesisSelection from "@/components/tool/HypothesisSelection";
 import ReadingResult from "@/components/tool/ReadingResult";
-import {
-  SkeletonHypotheses,
-  SpinnerVerifyingPurchase,
-  SpinnerWritingReading,
-} from "@/components/tool/Loading";
-import { trackPurchase } from "@/lib/metaPixel";
+import { SkeletonHypotheses, SpinnerWritingReading } from "@/components/tool/Loading";
 import { captureTrafficSource } from "@/lib/trafficSource";
-
-const VERIFY_PURCHASE_MAX_ATTEMPTS = 5;
-const VERIFY_PURCHASE_DELAY_MS = 2000;
 
 // Holds the answers + chosen hypothesis right before a /api/generate call
 // that turned out to need payment, so that after a round trip through
 // Stripe's hosted checkout (a full page navigation that wipes all React
 // state) the reading can be generated straight away instead of sending
-// someone all the way back to the 5 questions.
+// someone all the way back to the 5 questions. Purchases now redirect to
+// /thank-you, not back here, but this stays for the rare mid-flow
+// safety-net paywall (see /api/generate) - picked back up in
+// handleEmailSubmit when someone returns with credits already on the
+// account.
 const PENDING_GENERATION_KEY = "pattern-spotter:pending-generation";
 
 type PendingGeneration = { email: string; answers: Answers; belief: string };
@@ -116,9 +111,11 @@ function ToolPageInner() {
   const [membership, setMembership] = useState<{ token: string; exp: number } | null>(null);
 
   // Lets a link like /tool?email=%EMAIL% (e.g. from the reading-delivery
-  // email, so someone with credits left doesn't have to retype their
-  // email) prefill the gate. Not used for checkout=success/cancelled
-  // returns - those are handled entirely by the effect below.
+  // email, or the "start my reading" link on /thank-you, so someone with
+  // credits left doesn't have to retype their email) prefill the gate. Not
+  // used for a checkout=cancelled return - that's handled entirely by the
+  // effect below. A successful checkout now redirects to /thank-you, never
+  // back here.
   const prefillEmail = searchParams.get("checkout") ? "" : searchParams.get("email") ?? "";
   const prefillName = searchParams.get("checkout") ? "" : searchParams.get("name") ?? "";
 
@@ -129,23 +126,17 @@ function ToolPageInner() {
   }, []);
 
   // A trip to Stripe's hosted checkout is a full page navigation away and
-  // back, which wipes all React state — so the return trip has to be
-  // reconstructed entirely from the URL (see success_url/cancel_url in
-  // /api/create-checkout-session), never from anything held in memory.
+  // back, which wipes all React state. A successful purchase redirects to
+  // /thank-you, not back here, so the only round trip handled here is
+  // someone backing out of checkout (see cancel_url in
+  // /api/create-checkout-session) - reconstructed from the URL, never from
+  // anything held in memory.
   useEffect(() => {
     const checkout = searchParams.get("checkout");
     const qpEmail = searchParams.get("email");
     const qpName = searchParams.get("name") ?? "";
-    const qpSessionId = searchParams.get("session_id") ?? "";
-    const qpCredits = Number(searchParams.get("credits"));
-    const qpAmount = Number(searchParams.get("amount"));
 
-    if (checkout === "success" && qpEmail) {
-      setEmail(qpEmail);
-      setName(qpName);
-      setStage("verifying-purchase");
-      verifyPurchase(qpEmail, qpName, qpSessionId, qpCredits || 0, qpAmount || 0, 0);
-    } else if (checkout === "cancelled" && qpEmail) {
+    if (checkout === "cancelled" && qpEmail) {
       setEmail(qpEmail);
       setName(qpName);
       setPaymentsEnabled(true);
@@ -244,70 +235,6 @@ function ToolPageInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The Stripe webhook usually lands within a second or two of the redirect
-  // back, but isn't guaranteed to have run yet, so poll briefly rather than
-  // assuming it's instant.
-  async function verifyPurchase(
-    targetEmail: string,
-    targetName: string,
-    sessionId: string,
-    packCredits: number,
-    packAmountCents: number,
-    attempt: number
-  ) {
-    try {
-      const res = await fetch("/api/email-capture", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: targetName, email: targetEmail }),
-      });
-      const data = await res.json().catch(() => null);
-
-      if (data?.paymentsEnabled) {
-        setPaymentsEnabled(true);
-        const creditsNow = data.credits ?? 0;
-        if (creditsNow > 0) {
-          setCredits(creditsNow);
-          if (sessionId && packCredits > 0) {
-            trackPurchase(sessionId, { credits: packCredits, priceCents: packAmountCents });
-          }
-
-          // If they'd already answered the questions and picked a
-          // hypothesis before hitting the paywall, finish generating the
-          // reading right away instead of sending them all the way back.
-          const pending = loadPendingGeneration();
-          if (pending && pending.email === targetEmail) {
-            setName(targetName);
-            setAnswers(pending.answers);
-            await generateReading(pending.answers, pending.belief, targetEmail, "questions");
-          } else {
-            // Fresh back from Stripe with nothing in progress yet - confirm
-            // the purchase and let them choose to start now or come back
-            // later, rather than dropping them straight into the questions.
-            setName(targetName);
-            setStage("purchase-confirmed");
-          }
-          return;
-        }
-      }
-    } catch {
-      // fall through to retry
-    }
-
-    if (attempt < VERIFY_PURCHASE_MAX_ATTEMPTS) {
-      setTimeout(
-        () =>
-          verifyPurchase(targetEmail, targetName, sessionId, packCredits, packAmountCents, attempt + 1),
-        VERIFY_PURCHASE_DELAY_MS
-      );
-    } else {
-      // Payment likely went through but the webhook hasn't caught up yet -
-      // send them to the buy screen rather than stall forever; credits will
-      // be there the next time they re-enter their email regardless.
-      setStage("buy-access");
-    }
-  }
-
   async function handleEmailSubmit(submittedName: string, submittedEmail: string, code: string) {
     const res = await fetch("/api/email-capture", {
       method: "POST",
@@ -327,12 +254,26 @@ function ToolPageInner() {
       setPaymentsEnabled(true);
       const creditsNow = data.credits ?? 0;
       setCredits(creditsNow);
+
+      if (creditsNow > 0) {
+        // If they'd already answered the questions and picked a hypothesis
+        // before hitting the rare mid-flow safety-net paywall, finish
+        // generating the reading right away instead of sending them all
+        // the way back to the 5 questions.
+        const pending = loadPendingGeneration();
+        if (pending && pending.email === submittedEmail) {
+          setAnswers(pending.answers);
+          await generateReading(pending.answers, pending.belief, submittedEmail, "questions");
+          return;
+        }
+        setStage("questions");
+        return;
+      }
+
       // Buy first, answer whenever you're ready: with no credits yet, the
       // paywall shows immediately after the email gate, before the
-      // questions - not after filling them in. Returning later with credits
-      // already on the account (a past purchase, or just back from Stripe)
-      // skips straight to the questions.
-      setStage(creditsNow > 0 ? "questions" : "buy-access");
+      // questions - not after filling them in.
+      setStage("buy-access");
       return;
     }
 
@@ -477,12 +418,6 @@ function ToolPageInner() {
           {stage === "already-used" && <AlreadyUsed />}
 
           {stage === "buy-access" && <BuyAccess name={name} email={email} />}
-
-          {stage === "verifying-purchase" && <SpinnerVerifyingPurchase />}
-
-          {stage === "purchase-confirmed" && (
-            <PurchaseConfirmed email={email} onStart={() => setStage("questions")} />
-          )}
 
           {stage === "questions" && (
             <>

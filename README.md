@@ -263,12 +263,31 @@ first use.
   to be different on every purchase (AC's "field changed" trigger doesn't
   fire when a field is set to the same value it already had), including a
   second purchase by someone who already bought once before.
-- Since a trip to Stripe's checkout page is a full browser navigation away
-  and back, all React state is lost — `app/tool/page.tsx` reconstructs
-  everything from the `?checkout=success&email=...&name=...` (or
-  `cancelled`) query string on the redirect back, then polls
-  `/api/email-capture` briefly (the webhook can take a second or two to
-  land) before continuing.
+- A successful payment redirects to `/thank-you` (not back into `/tool`) —
+  `app/api/create-checkout-session/route.ts`'s `success_url` carries
+  `email`, `name`, `session_id`, `credits`, and `amount` as query params,
+  since the Stripe round trip is a full browser navigation that wipes all
+  React state. `/thank-you` fires the client-side Meta Pixel Purchase event
+  from those params, then shows a "Start my reading" button linking to
+  `/tool?email=...&name=...&purchase=<session id>` (opened in a new tab, so
+  the thank-you page stays open) alongside a one-time membership upsell —
+  yearly plan, discount code `SPOTTER` covering the price of the reading
+  just paid for. The membership's own checkout can't take a prefilled
+  discount code via URL, so `components/tool/PatternSpotterThankYou.tsx`
+  copies the code to the clipboard when either the "copy" button or the
+  membership CTA itself is clicked, and prints it on the page as a fallback.
+  Declining ("No thanks, start my reading") leads to the same personal
+  tool link. A cancelled checkout still returns to
+  `/tool?checkout=cancelled&email=...&name=...`, which polls
+  `/api/email-capture` and drops back onto the paywall.
+- The old in-tool "purchase confirmed" screen is gone — every successful
+  payment now lands on `/thank-you` instead, regardless of which paywall
+  screen triggered the purchase (the normal buy-first flow, or the rare
+  mid-flow safety-net paywall in `/api/generate`). For that safety-net case,
+  `app/tool/page.tsx`'s `handleEmailSubmit` checks for a pending generation
+  saved in `localStorage` before the payment and, if found, finishes
+  generating the reading immediately instead of sending them back to the 5
+  questions.
 - `lib/trafficSource.ts` captures UTM params, `document.referrer`, and the
   landing URL into `sessionStorage` on `/tool`'s first load (once per
   session, never overwritten by later in-site navigation), and
