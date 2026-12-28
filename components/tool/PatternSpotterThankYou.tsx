@@ -55,7 +55,7 @@ export default function PatternSpotterThankYou({ startUrl }: { startUrl: string 
             <ul className="ps2-ty-math">
               <li>
                 <span>Yearly membership</span>
-                <b>&euro;77</b>
+                <b>&euro;99</b>
               </li>
               <li className="minus">
                 <span>Your reading today</span>
@@ -63,7 +63,7 @@ export default function PatternSpotterThankYou({ startUrl }: { startUrl: string 
               </li>
               <li className="total">
                 <span>You pay for your first year</span>
-                <b>&euro;59.01</b>
+                <b>&euro;81.01</b>
               </li>
             </ul>
             <div className="ps2-ty-code">
