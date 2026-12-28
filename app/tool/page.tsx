@@ -9,8 +9,14 @@ import BuyAccess from "@/components/tool/BuyAccess";
 import QuestionForm, { clearDraftAnswers } from "@/components/tool/QuestionForm";
 import HypothesisSelection from "@/components/tool/HypothesisSelection";
 import ReadingResult from "@/components/tool/ReadingResult";
-import { SkeletonHypotheses, SpinnerWritingReading } from "@/components/tool/Loading";
-import { captureTrafficSource } from "@/lib/trafficSource";
+import {
+  SkeletonHypotheses,
+  SpinnerRedirectingToCheckout,
+  SpinnerWritingReading,
+} from "@/components/tool/Loading";
+import { CREDIT_PACKS } from "@/lib/stripe";
+import { trackInitiateCheckout } from "@/lib/metaPixel";
+import { captureTrafficSource, loadTrafficSource } from "@/lib/trafficSource";
 
 // Holds the answers + chosen hypothesis right before a /api/generate call
 // that turned out to need payment, so that after a round trip through
@@ -235,6 +241,40 @@ function ToolPageInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Redirects straight to Stripe once someone has 0 credits, instead of
+  // making them click a second "unlock now" button after already entering
+  // their email - stage stays "buy-access" underneath so a failure (or
+  // someone navigating back after cancelling) still shows BuyAccess's own
+  // manual button as a fallback.
+  async function startCheckout(targetName: string, targetEmail: string) {
+    setStage("redirecting-checkout");
+    const pack = CREDIT_PACKS[0];
+    try {
+      const res = await fetch("/api/create-checkout-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: targetName,
+          email: targetEmail,
+          packId: pack.id,
+          trafficSource: loadTrafficSource(),
+        }),
+      });
+
+      if (!res.ok) throw new Error();
+
+      const data = await res.json();
+      if (!data.url) throw new Error();
+
+      trackInitiateCheckout(pack);
+      window.location.href = data.url;
+    } catch {
+      // fall back to the manual buy-access screen so there's still a way
+      // to retry
+      setStage("buy-access");
+    }
+  }
+
   async function handleEmailSubmit(submittedName: string, submittedEmail: string, code: string) {
     const res = await fetch("/api/email-capture", {
       method: "POST",
@@ -270,10 +310,10 @@ function ToolPageInner() {
         return;
       }
 
-      // Buy first, answer whenever you're ready: with no credits yet, the
-      // paywall shows immediately after the email gate, before the
-      // questions - not after filling them in.
-      setStage("buy-access");
+      // Buy first, answer whenever you're ready: with no credits yet, go
+      // straight to Stripe right after the email gate rather than making
+      // them click a second "unlock now" button first.
+      await startCheckout(submittedName, submittedEmail);
       return;
     }
 
@@ -418,6 +458,8 @@ function ToolPageInner() {
           {stage === "already-used" && <AlreadyUsed />}
 
           {stage === "buy-access" && <BuyAccess name={name} email={email} />}
+
+          {stage === "redirecting-checkout" && <SpinnerRedirectingToCheckout />}
 
           {stage === "questions" && (
             <>

@@ -138,13 +138,18 @@ version. Nothing changes until you deliberately turn it on.
 
 **How it works once turned on:** every reading requires a credit. New emails
 start at 0 credits — no free reading. Buy first, answer whenever you're
-ready: the paywall (`components/tool/BuyAccess.tsx`) appears immediately
-after the email gate when someone has 0 credits, before the 5 questions —
-not after filling them in. Returning later with credits already on the
-account (a past purchase, or fresh back from Stripe) skips straight to the
-questions, so someone who's already paid can genuinely take their time and
-come back whenever. The paywall offers a single pack, configured in
-`lib/stripe.ts` (`CREDIT_PACKS`): 1 reading for €17.99.
+ready: with 0 credits, `app/tool/page.tsx`'s `handleEmailSubmit` goes
+straight from the email gate to Stripe checkout (`startCheckout`, same
+request `components/tool/BuyAccess.tsx` makes) — no extra "unlock now"
+click in between, just a brief "Taking you to checkout..." spinner
+(`redirecting-checkout` stage) while the Checkout Session is created.
+`BuyAccess`'s own screen only shows as a fallback: if that request fails,
+or after someone backs out of Stripe and lands back on
+`?checkout=cancelled`, so there's still a manual way to retry. Returning
+later with credits already on the account (a past purchase) skips straight
+to the questions, so someone who's already paid can genuinely take their
+time and come back whenever. The paywall offers a single pack, configured
+in `lib/stripe.ts` (`CREDIT_PACKS`): 1 reading for €17.99.
 
 There's still a safety-net paywall check right before the reading itself is
 generated (the actual Anthropic call) in `app/api/generate/route.ts` — this
@@ -226,12 +231,14 @@ first use.
 - `lib/payments.ts` — the `PAYMENTS_ENABLED` flag and the coupon-code check.
   Every route branches on this flag: unset/false keeps the original
   `has_completed` logic untouched; `true` switches to `credits_remaining`.
-- `components/tool/BuyAccess.tsx` — shown right before generating the reading
-  when someone has 0 credits, offering the single pack from `CREDIT_PACKS`.
-  Buying it calls `/api/create-checkout-session` with that pack's `id`,
-  which creates a Stripe Checkout Session (storing the pack's credit count in
-  the session's own metadata, not re-derived from price later) and redirects
-  to Stripe's hosted payment page.
+- `components/tool/BuyAccess.tsx` — the manual fallback screen for someone
+  with 0 credits, offering the single pack from `CREDIT_PACKS`. The normal
+  path (`startCheckout` in `app/tool/page.tsx`) skips this and goes straight
+  from the email gate to checkout; this screen's own "Unlock now" button
+  makes the same `/api/create-checkout-session` call for the retry case.
+  Either way, that call creates a Stripe Checkout Session (storing the
+  pack's credit count in the session's own metadata, not re-derived from
+  price later) and redirects to Stripe's hosted payment page.
 - `/api/stripe-webhook` — Stripe calls this after a successful payment
   (`checkout.session.completed`) and it adds that pack's credits to that
   email (read from the session metadata), fires the Meta Conversions API
