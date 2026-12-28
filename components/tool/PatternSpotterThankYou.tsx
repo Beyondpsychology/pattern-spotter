@@ -40,11 +40,9 @@ export default function PatternSpotterThankYou({ startUrl }: { startUrl: string 
             spoken. What you write is private, never stored, and never seen
             by us.
           </p>
-        </div>
-      </section>
 
-      <section className="ps2-ty-offer">
-        <div className="ps2-ty-offer-wrap">
+          <hr className="ps2-ty-divider" />
+
           <p className="ps2-ty-offer-eyebrow">But wait, before you start</p>
           <h2 className="ps2-ty-offer-h">Your reading can be on us.</h2>
           <p className="ps2-ty-offer-lead">
