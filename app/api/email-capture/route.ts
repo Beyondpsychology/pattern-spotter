@@ -13,6 +13,7 @@ import {
   clearAbandonedBeforePayment,
 } from "@/lib/activeCampaign";
 import { PAYMENTS_ENABLED, checkTesterCoupon, TESTER_COUPON_CREDITS } from "@/lib/payments";
+import { detectCurrency } from "@/lib/currency";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -109,7 +110,15 @@ export async function POST(req: NextRequest) {
       await tagAbandonedBeforePayment(normalized, name);
     }
 
-    return NextResponse.json({ paymentsEnabled: true, status: "ok", credits });
+    // Same detection /api/create-checkout-session uses, so the price shown
+    // here on the paywall always matches what that endpoint will actually
+    // charge for the same visitor.
+    return NextResponse.json({
+      paymentsEnabled: true,
+      status: "ok",
+      credits,
+      currency: detectCurrency(req),
+    });
   } catch (err) {
     console.error("email-capture unhandled error", err);
     return NextResponse.json({ error: "unexpected_error" }, { status: 500 });

@@ -12,12 +12,12 @@ function fbq(...args: any[]) {
   }
 }
 
-type PackInfo = { credits: number; priceCents: number };
+type PackInfo = { credits: number; priceCents: number; currency: "eur" | "usd" };
 
 function contentDataFor(pack: PackInfo) {
   return {
     value: pack.priceCents / 100,
-    currency: "EUR",
+    currency: pack.currency.toUpperCase(),
     content_ids: [`pattern-spotter-${pack.credits}-pack`],
     content_name: `The Pattern Spotter — ${pack.credits} Reading${pack.credits === 1 ? "" : "s"}`,
   };

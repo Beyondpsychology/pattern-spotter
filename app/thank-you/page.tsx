@@ -78,13 +78,14 @@ function ThankYouPageInner() {
   const sessionId = searchParams.get("session_id") ?? "";
   const credits = Number(searchParams.get("credits"));
   const amountCents = Number(searchParams.get("amount"));
+  const currency = searchParams.get("currency") === "usd" ? "usd" : "eur";
 
   // Client-side Meta Pixel Purchase event, deduped against the server-side
   // Conversions API Purchase event (fired from the Stripe webhook) via the
   // shared eventID - see lib/metaPixel.ts.
   useEffect(() => {
     if (sessionId && credits > 0) {
-      trackPurchase(sessionId, { credits, priceCents: amountCents || 0 });
+      trackPurchase(sessionId, { credits, priceCents: amountCents || 0, currency });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

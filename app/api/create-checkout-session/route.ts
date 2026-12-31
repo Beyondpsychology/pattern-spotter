@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getStripe, getCreditPack } from "@/lib/stripe";
+import { getStripe, getCreditPack, getPackPriceCents } from "@/lib/stripe";
 import { normalizeEmail } from "@/lib/supabaseAdmin";
+import { detectCurrency } from "@/lib/currency";
 
 const TRAFFIC_METADATA_FIELDS = [
   "utm_source",
@@ -48,6 +49,12 @@ export async function POST(req: NextRequest) {
     const trafficMetadata = buildTrafficMetadata(body?.trafficSource);
     const hasTrafficMetadata = Object.keys(trafficMetadata).length > 0;
 
+    // Detected from the request itself (Vercel's IP geolocation header),
+    // never trusted from the client, so what's actually charged can't be
+    // spoofed by whatever currency the page happened to display.
+    const currency = detectCurrency(req);
+    const unitAmount = getPackPriceCents(pack, currency);
+
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       customer_email: normalizedEmail,
@@ -59,8 +66,8 @@ export async function POST(req: NextRequest) {
       line_items: [
         {
           price_data: {
-            currency: "eur",
-            unit_amount: pack.priceCents,
+            currency,
+            unit_amount: unitAmount,
             product_data: {
               name: `The Pattern Spotter — ${pack.label}`,
               description: `${pack.credits} use${pack.credits === 1 ? "" : "s"} of the Pattern Spotter reading tool`,
@@ -78,12 +85,12 @@ export async function POST(req: NextRequest) {
       // that's what's visible directly on the payment in the Stripe
       // dashboard without extra clicks, so traffic source goes there too.
       ...(hasTrafficMetadata ? { payment_intent_data: { metadata: trafficMetadata } } : {}),
-      // credits/amount on the success redirect let the client-side Meta
-      // Pixel Purchase event report the actual pack bought; session_id lets
-      // it share an eventID with the server-side Conversions API Purchase
-      // event (fired from this same checkout in the webhook), so Meta
-      // dedupes them instead of double-counting the sale.
-      success_url: `${origin}/thank-you?email=${encodeURIComponent(normalizedEmail)}&name=${encodeURIComponent(name)}&session_id={CHECKOUT_SESSION_ID}&credits=${pack.credits}&amount=${pack.priceCents}`,
+      // credits/amount/currency on the success redirect let the client-side
+      // Meta Pixel Purchase event report the actual pack and currency bought;
+      // session_id lets it share an eventID with the server-side Conversions
+      // API Purchase event (fired from this same checkout in the webhook),
+      // so Meta dedupes them instead of double-counting the sale.
+      success_url: `${origin}/thank-you?email=${encodeURIComponent(normalizedEmail)}&name=${encodeURIComponent(name)}&session_id={CHECKOUT_SESSION_ID}&credits=${pack.credits}&amount=${unitAmount}&currency=${currency}`,
       cancel_url: `${origin}/tool?checkout=cancelled&email=${encodeURIComponent(normalizedEmail)}&name=${encodeURIComponent(name)}`,
     });
 

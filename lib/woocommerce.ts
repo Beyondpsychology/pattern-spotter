@@ -1,3 +1,5 @@
+import type { Currency } from "@/lib/currency";
+
 const ORDER_STATUS = "completed";
 
 function getConfig() {
@@ -24,7 +26,8 @@ export async function createWooCommerceOrder(
   email: string,
   name: string,
   credits: number,
-  priceEuros: number
+  priceMajor: number,
+  currency: Currency = "eur"
 ): Promise<void> {
   const config = getConfig();
   if (!config) {
@@ -36,6 +39,13 @@ export async function createWooCommerceOrder(
     const auth = Buffer.from(`${config.consumerKey}:${config.consumerSecret}`).toString(
       "base64"
     );
+
+    // The WooCommerce REST API order endpoint doesn't take a per-order
+    // currency - it always displays in the store's own configured currency
+    // (presumably EUR), so a USD sale would otherwise show up mislabeled
+    // with the wrong symbol. "(USD)" in the line item name at least makes
+    // that visible in the dashboard rather than silent.
+    const currencyNote = currency === "usd" ? " (USD)" : "";
 
     const res = await fetch(`${config.apiUrl}/wp-json/wc/v3/orders`, {
       method: "POST",
@@ -54,13 +64,16 @@ export async function createWooCommerceOrder(
         },
         line_items: [
           {
-            name: `The Pattern Spotter — ${credits} Reading${credits === 1 ? "" : "s"}`,
+            name: `The Pattern Spotter — ${credits} Reading${credits === 1 ? "" : "s"}${currencyNote}`,
             quantity: 1,
-            total: priceEuros.toFixed(2),
-            subtotal: priceEuros.toFixed(2),
+            total: priceMajor.toFixed(2),
+            subtotal: priceMajor.toFixed(2),
           },
         ],
-        meta_data: [{ key: "source", value: "pattern-spotter" }],
+        meta_data: [
+          { key: "source", value: "pattern-spotter" },
+          { key: "pattern_spotter_currency", value: currency },
+        ],
       }),
     });
 

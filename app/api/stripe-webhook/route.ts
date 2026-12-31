@@ -77,14 +77,18 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "database_error" }, { status: 500 });
       }
 
-      const amountEuros = (session.amount_total ?? 0) / 100;
+      // session.currency reflects whichever currency was actually charged
+      // (see lib/currency.ts / /api/create-checkout-session) - never assume
+      // EUR, since US visitors now pay in USD.
+      const currency = session.currency === "usd" ? "usd" : "eur";
+      const amountMajor = (session.amount_total ?? 0) / 100;
 
       // event_id = the checkout session id, shared with the client-side
       // trackPurchase() call on the success redirect, so Meta dedupes the
       // two instead of double-counting the sale.
-      await trackPurchaseServer(email, session.id, amountEuros, packCredits);
-      await notifyNewSale(email, packCredits, amountEuros);
-      await createWooCommerceOrder(email, name, packCredits, amountEuros);
+      await trackPurchaseServer(email, session.id, amountMajor, packCredits, currency);
+      await notifyNewSale(email, packCredits, amountMajor, currency);
+      await createWooCommerceOrder(email, name, packCredits, amountMajor, currency);
 
       // Clear the "never paid" segment the instant payment succeeds, rather
       // than waiting for the client's next /api/email-capture call to catch

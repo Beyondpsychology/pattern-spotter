@@ -1,7 +1,6 @@
 import crypto from "crypto";
 import { META_PIXEL_ID } from "@/lib/metaPixel";
-
-const CURRENCY = "EUR";
+import type { Currency } from "@/lib/currency";
 
 function hashSha256(value: string): string {
   return crypto.createHash("sha256").update(value.trim().toLowerCase()).digest("hex");
@@ -9,14 +8,15 @@ function hashSha256(value: string): string {
 
 // eventId must match the client-side trackPurchase() eventID (the Stripe
 // checkout session id) so Meta dedupes this server-side event against the
-// browser one instead of double-counting the sale. valueEuros/credits
-// reflect whichever pack was actually bought (prices are set dynamically at
-// checkout, not fixed).
+// browser one instead of double-counting the sale. valueMajor/credits/currency
+// reflect whichever pack was actually bought and whatever currency it was
+// actually charged in (prices are set dynamically at checkout, not fixed).
 export async function trackPurchaseServer(
   email: string,
   eventId: string,
-  valueEuros: number,
-  credits: number
+  valueMajor: number,
+  credits: number,
+  currency: Currency
 ) {
   const accessToken = process.env.META_CAPI_ACCESS_TOKEN;
   if (!accessToken) {
@@ -35,8 +35,8 @@ export async function trackPurchaseServer(
           em: [hashSha256(email)],
         },
         custom_data: {
-          value: valueEuros,
-          currency: CURRENCY,
+          value: valueMajor,
+          currency: currency.toUpperCase(),
           content_ids: [`pattern-spotter-${credits}-pack`],
           content_name: `The Pattern Spotter — ${credits} Reading${credits === 1 ? "" : "s"}`,
         },

@@ -1,3 +1,5 @@
+import type { Currency } from "@/lib/currency";
+
 const TAG_NAME = "patternspotter";
 const LIST_NAME = "Pattern Spotter";
 const READING_URL_FIELD_TITLE = "Pattern Spotter Reading URL";
@@ -360,7 +362,8 @@ export async function clearAbandonedBeforePayment(email: string): Promise<void> 
 export async function notifyNewSale(
   buyerEmail: string,
   credits: number,
-  priceEuros: number
+  priceMajor: number,
+  currency: Currency = "eur"
 ): Promise<void> {
   const config = getConfig();
   const ownerEmail = process.env.SALE_NOTIFICATION_EMAIL;
@@ -380,7 +383,8 @@ export async function notifyNewSale(
       return;
     }
 
-    const value = `${buyerEmail} bought ${credits} reading${credits === 1 ? "" : "s"} (€${priceEuros.toFixed(2)}) at ${new Date().toISOString()}`;
+    const symbol = currency === "usd" ? "$" : "€";
+    const value = `${buyerEmail} bought ${credits} reading${credits === 1 ? "" : "s"} (${symbol}${priceMajor.toFixed(2)}) at ${new Date().toISOString()}`;
     await setContactFieldValue(config, contactId, fieldId, value);
   } catch (err) {
     console.error("New sale notification failed", err);

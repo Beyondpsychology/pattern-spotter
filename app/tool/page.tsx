@@ -15,9 +15,10 @@ import {
   SpinnerResumingPurchase,
   SpinnerWritingReading,
 } from "@/components/tool/Loading";
-import { CREDIT_PACKS } from "@/lib/stripe";
+import { CREDIT_PACKS, getPackPriceCents } from "@/lib/stripe";
 import { trackInitiateCheckout } from "@/lib/metaPixel";
 import { captureTrafficSource, loadTrafficSource } from "@/lib/trafficSource";
+import type { Currency } from "@/lib/currency";
 
 // Holds the answers + chosen hypothesis right before a /api/generate call
 // that turned out to need payment, so that after a round trip through
@@ -134,6 +135,7 @@ function ToolPageInner() {
   const [hypothesesError, setHypothesesError] = useState<string | null>(null);
   const [paymentsEnabled, setPaymentsEnabled] = useState(false);
   const [credits, setCredits] = useState<number | null>(null);
+  const [currency, setCurrency] = useState<Currency>("eur");
   const [membership, setMembership] = useState<{ token: string; exp: number } | null>(null);
 
   // Lets a link like /tool?email=%EMAIL% (e.g. from the reading-delivery
@@ -214,6 +216,7 @@ function ToolPageInner() {
         if (data.paymentsEnabled) {
           setPaymentsEnabled(true);
           setCredits(data.credits ?? 0);
+          if (data.currency) setCurrency(data.currency);
         }
 
         setStage("hypotheses");
@@ -310,7 +313,11 @@ function ToolPageInner() {
       const data = await res.json();
       if (!data.url) throw new Error();
 
-      trackInitiateCheckout(pack);
+      trackInitiateCheckout({
+        credits: pack.credits,
+        priceCents: getPackPriceCents(pack, currency),
+        currency,
+      });
       window.location.href = data.url;
     } catch {
       // fall back to the manual buy-access screen so there's still a way
@@ -338,6 +345,8 @@ function ToolPageInner() {
       setPaymentsEnabled(true);
       const creditsNow = data.credits ?? 0;
       setCredits(creditsNow);
+      const currencyNow: Currency = data.currency === "usd" ? "usd" : "eur";
+      setCurrency(currencyNow);
 
       if (creditsNow > 0) {
         // If they'd already answered the questions and picked a hypothesis
@@ -501,7 +510,7 @@ function ToolPageInner() {
 
           {stage === "already-used" && <AlreadyUsed />}
 
-          {stage === "buy-access" && <BuyAccess name={name} email={email} />}
+          {stage === "buy-access" && <BuyAccess name={name} email={email} currency={currency} />}
 
           {stage === "redirecting-checkout" && <SpinnerRedirectingToCheckout />}
 

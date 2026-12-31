@@ -157,8 +157,26 @@ only matters for an edge case like two tabs open at once, since the earlier
 gate above already means nobody normally reaches the questions with 0
 credits in the first place.
 
-**Currency:** the charge is always in EUR via Stripe, shown as such
-everywhere - not localized per visitor.
+**Currency:** EUR everywhere by default, except visitors Vercel's IP
+geolocation detects as being in the US, who see and pay $19.99 instead of
+€17.99 - a fixed US price point, not a live FX conversion. See
+`lib/currency.ts` (`detectCurrency`, reads the `x-vercel-ip-country` header
+Vercel's edge network adds automatically; absent in local dev or on other
+hosts, which defaults to EUR) and `lib/stripe.ts`'s `priceCentsUsd` on
+`CREDIT_PACKS`. The actual Stripe charge always matches what's displayed -
+`/api/create-checkout-session` detects currency itself from the request,
+never trusting a client-supplied value, so what gets charged can't be
+spoofed. The salespage (`app/page.tsx`) shows EUR on first paint (it's
+statically prerendered) and swaps to USD after mount via a small
+`/api/currency` fetch, for US visitors only - everyone else never sees a
+flash. The €200 "what one session costs" comparison also gets a USD
+equivalent ($220, a round number based on the same ratio - confirm/adjust
+if that's not the actual number). The membership upsell on `/thank-you`
+(yearly price, SPOTTER discount math) stays in EUR regardless of visitor
+currency, since that checkout lives on the separate WordPress/membership
+site and may not support USD - the `amount`/`currency` query params on
+`success_url` only drive this page's own price display and Meta Pixel
+event, not the membership block.
 
 If someone already answered the questions and picked a hypothesis before
 hitting the paywall, their answers + chosen belief are stashed in
@@ -256,7 +274,13 @@ first use.
   WooCommerce, it's a record-only order for the real Stripe charge that
   already happened. Get the consumer key/secret from WooCommerce →
   Settings → Advanced → REST API on beyondpsychology.eu; `WOOCOMMERCE_API_URL`
-  is just the site's base URL (`https://beyondpsychology.eu`).
+  is just the site's base URL (`https://beyondpsychology.eu`). For a USD
+  sale, the order's numeric total is still just the raw amount (e.g. `19.99`)
+  — the WooCommerce REST API has no per-order currency override, so it'll
+  display with whatever symbol the store itself is configured for (likely
+  €). `createWooCommerceOrder` appends "(USD)" to the line item name and a
+  `pattern_spotter_currency` meta field so that's at least visible in the
+  dashboard rather than silently mislabeled.
 - The same webhook also pushes a link straight back into the tool — email and
   name prefilled, the credit already waiting — into a custom field called
   **"Pattern Spotter Start URL"** (`sendPurchaseStartLink` in

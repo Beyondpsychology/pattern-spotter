@@ -8,15 +8,20 @@ import { trackViewContent } from "@/lib/metaPixel";
 const MYRTHE_PHOTO_URL =
   "https://beyondpsychology.eu/wp-content/uploads/2025/07/Myrthe-team-photo-3.png";
 
-const faqs = [
-  { q: "What if I already know what my pattern is?", a: "Bring the situation where knowing hasn't helped you understand why you still do it. You might know you pull away when someone wants to get closer. A reading can help you look at what you expect would happen if you stayed in that conversation, and why pulling away might feel like your only option in the moment." },
-  { q: "Is this AI? Who puts the reading together?", a: "Yes. Pattern Spotter uses AI to generate a structured reading from your answers and the explanation you choose. I built it around my psychological framework and Unshame Yourself, so the way it looks at shame, attachment, and coping comes from my work. You can consider what resonates and take the reading back into your own life to see where it fits." },
-  { q: "What if I don't know where it started?", a: "Begin with what you know. Describe the situation as it happens now, what you notice yourself doing, and what you usually tell yourself about it. You can be honest about what you're unsure of." },
-  { q: "What can I bring to a reading?", a: "One situation you genuinely want to understand. It might be about a partner, your family, a friendship, your work, or a step you keep putting off. The more clearly you can picture one moment, the more your reading has to work with." },
-  { q: "What happens after I get my reading?", a: "You can read it at your own pace and try the practice it suggests. If it brings up something else you want to explore, unlimited readings are included in the membership. Your report also points you toward guided somatic sessions if you'd like to work more directly with what came up." },
-  { q: "Who can see what I share?", a: "We ask for your email so we can send you your reading, that's it. Your answers are processed by Anthropic's Claude AI only to generate the reading itself, never stored, and never seen by us. The finished reading is saved so you can come back to it, and a PDF copy is emailed to you." },
-  { q: "Can I get Pattern Spotter through the membership?", a: "Yes. You can buy a reading here for €17.99 as a one-time purchase. Beyond Psychology members get unlimited readings while their membership is active, along with guided somatic sessions and other tools to work with what they discover." },
-];
+// One FAQ answer mentions the reading's price, so it's built from the
+// detected currency (see PatternSpotterSalespageV2 below) rather than a
+// plain constant like the others.
+function getFaqs(readingPrice: string) {
+  return [
+    { q: "What if I already know what my pattern is?", a: "Bring the situation where knowing hasn't helped you understand why you still do it. You might know you pull away when someone wants to get closer. A reading can help you look at what you expect would happen if you stayed in that conversation, and why pulling away might feel like your only option in the moment." },
+    { q: "Is this AI? Who puts the reading together?", a: "Yes. Pattern Spotter uses AI to generate a structured reading from your answers and the explanation you choose. I built it around my psychological framework and Unshame Yourself, so the way it looks at shame, attachment, and coping comes from my work. You can consider what resonates and take the reading back into your own life to see where it fits." },
+    { q: "What if I don't know where it started?", a: "Begin with what you know. Describe the situation as it happens now, what you notice yourself doing, and what you usually tell yourself about it. You can be honest about what you're unsure of." },
+    { q: "What can I bring to a reading?", a: "One situation you genuinely want to understand. It might be about a partner, your family, a friendship, your work, or a step you keep putting off. The more clearly you can picture one moment, the more your reading has to work with." },
+    { q: "What happens after I get my reading?", a: "You can read it at your own pace and try the practice it suggests. If it brings up something else you want to explore, unlimited readings are included in the membership. Your report also points you toward guided somatic sessions if you'd like to work more directly with what came up." },
+    { q: "Who can see what I share?", a: "We ask for your email so we can send you your reading, that's it. Your answers are processed by Anthropic's Claude AI only to generate the reading itself, never stored, and never seen by us. The finished reading is saved so you can come back to it, and a PDF copy is emailed to you." },
+    { q: "Can I get Pattern Spotter through the membership?", a: `Yes. You can buy a reading here for ${readingPrice} as a one-time purchase. Beyond Psychology members get unlimited readings while their membership is active, along with guided somatic sessions and other tools to work with what they discover.` },
+  ];
+}
 
 function FaqItem({ item }: { item: { q: string; a: string } }) {
   const [open, setOpen] = useState(false);
@@ -599,10 +604,36 @@ const PS2_STYLES = `
         .ps2-rc-btn:hover { background: #b9835f; }
 `;
 
+// $19.99 is a fixed US price point (not a live FX conversion), matching
+// lib/stripe.ts's CREDIT_PACKS. $220 for the session-value comparison is a
+// round number based on the same ~1.1x ratio, not Myrthe's actual quoted
+// USD session price - flagged for her to confirm/adjust.
+const READING_PRICE = { eur: "€17.99", usd: "$19.99" };
+const SESSION_VALUE_PRICE = { eur: "€200", usd: "$220" };
+
 export default function PatternSpotterSalespageV2() {
+  const [currency, setCurrency] = useState<"eur" | "usd">("eur");
+
   useEffect(() => {
     trackViewContent();
   }, []);
+
+  // Prerendered statically (so everyone gets a fast first paint), then
+  // swapped to USD after mount for US visitors - see /api/currency and
+  // lib/currency.ts for how detection works. Fails silently to EUR, the
+  // default, if the request ever fails.
+  useEffect(() => {
+    fetch("/api/currency")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.currency === "usd") setCurrency("usd");
+      })
+      .catch(() => {});
+  }, []);
+
+  const readingPrice = READING_PRICE[currency];
+  const sessionValuePrice = SESSION_VALUE_PRICE[currency];
+  const faqs = getFaqs(readingPrice);
 
   return (
     <div className="ps2-root">
@@ -652,10 +683,10 @@ export default function PatternSpotterSalespageV2() {
               </p>
               <div className="ps2-cta-wrap">
                 <a href="/tool" className="ps2-btn on-mint">Show me my pattern</a>
-                <p className="ps2-cta-subtext">€17.99 for your personalized reading · One-time purchase · Instant access · sent to your inbox as a PDF</p>
+                <p className="ps2-cta-subtext">{readingPrice} for your personalized reading · One-time purchase · Instant access · sent to your inbox as a PDF</p>
               </div>
               <div className="ps2-stat-grid">
-                <div className="ps2-stat-card"><div className="ps2-stat-num">€17.99</div><div className="ps2-stat-label">1 reading</div></div>
+                <div className="ps2-stat-card"><div className="ps2-stat-num">{readingPrice}</div><div className="ps2-stat-label">1 reading</div></div>
                 <div className="ps2-stat-card"><div className="ps2-stat-num">5</div><div className="ps2-stat-label">Questions</div></div>
                 <div className="ps2-stat-card"><div className="ps2-stat-num">5</div><div className="ps2-stat-label">Sections</div></div>
                 <div className="ps2-stat-card"><div className="ps2-stat-num">Instant</div><div className="ps2-stat-label">Access</div></div>
@@ -732,7 +763,7 @@ export default function PatternSpotterSalespageV2() {
           </div>
           <p>That is why I built the Pattern Spotter. It asks you the right questions, and it is the mirror that sees what you can&apos;t. You answer five, and it writes you a reading the way I&apos;d say it across the table: what your pattern does, what it&apos;s protecting, where it started, where it&apos;s still running, and where you have a choice.</p>
           <p className="ps2-wi-key">And it is the KEY to working with what&apos;s underneath, and finally seeing that nothing was ever wrong with you.</p>
-          <p className="ps2-wi-ps"><strong>P.S.</strong> If your reading doesn&apos;t feel true to you, tell me within 7 days and I&apos;ll refund you. It&apos;s a one-time €17.99, and you&apos;ll see your pattern in minutes.</p>
+          <p className="ps2-wi-ps"><strong>P.S.</strong> If your reading doesn&apos;t feel true to you, tell me within 7 days and I&apos;ll refund you. It&apos;s a one-time {readingPrice}, and you&apos;ll see your pattern in minutes.</p>
         </div>
       </section>
 
@@ -806,7 +837,7 @@ export default function PatternSpotterSalespageV2() {
           <h2 className="ps2-inv-h">The Pattern Spotter</h2>
           <p className="ps2-inv-promise">A personalized reading that shows you the pattern running your life, what it&apos;s protecting, and where you can finally start changing it.</p>
           <a href="/tool" className="ps2-inv-btn">Yes, show me my pattern</a>
-          <p className="ps2-inv-sub">€17.99 one time · your reading as a PDF</p>
+          <p className="ps2-inv-sub">{readingPrice} one time · your reading as a PDF</p>
         </div>
         <div className="ps2-inv-fan" aria-hidden="true">
           <div className="ps2-inv-page cover p1">
@@ -877,7 +908,7 @@ export default function PatternSpotterSalespageV2() {
 
           <div className="ps2-in-card">
             <h3 className="ps2-in-h">Your Personalized Pattern Reading</h3>
-            <p className="ps2-in-value"><span>Value</span> €200 · what one session with me costs</p>
+            <p className="ps2-in-value"><span>Value</span> {sessionValuePrice} · what one session with me costs</p>
             <p className="ps2-in-lead">Say goodbye to wondering why you keep ending up in the same place!</p>
             <p className="ps2-in-p">Your reading is written for you, from your own answers, the way I&apos;d say it across the table. You answer five questions, and you get five sections back:</p>
             <ul className="ps2-in-list">
@@ -903,8 +934,8 @@ export default function PatternSpotterSalespageV2() {
       <section className="ps2-pr">
         <div className="ps2-pr-wrap">
           <div className="ps2-pr-box">
-            <p className="ps2-pr-eyebrow">One session with me costs €200. Your reading?</p>
-            <p className="ps2-pr-price">Only €17.99</p>
+            <p className="ps2-pr-eyebrow">One session with me costs {sessionValuePrice}. Your reading?</p>
+            <p className="ps2-pr-price">Only {readingPrice}</p>
             <p className="ps2-pr-once">one time</p>
             <a href="/tool" className="ps2-pr-btn">Yes, show me my pattern</a>
             <p className="ps2-pr-urgency">Your reading is ready minutes from now.</p>
@@ -1127,7 +1158,7 @@ export default function PatternSpotterSalespageV2() {
             <li><strong>A 7 day refund</strong><span>If your reading doesn&apos;t feel true, email me.</span></li>
           </ul>
 
-          <p className="ps2-rc-price">All of this for <span>&euro;17.99</span></p>
+          <p className="ps2-rc-price">All of this for <span>{readingPrice}</span></p>
           <p className="ps2-rc-once">one time</p>
           <a className="ps2-rc-btn" href="/tool">Yes, show me my pattern</a>
         </div>

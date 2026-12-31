@@ -1,26 +1,31 @@
 "use client";
 
 import { useState } from "react";
-import { CREDIT_PACKS } from "@/lib/stripe";
+import { CREDIT_PACKS, getPackPriceCents } from "@/lib/stripe";
 import { trackInitiateCheckout } from "@/lib/metaPixel";
 import { loadTrafficSource } from "@/lib/trafficSource";
+import type { Currency } from "@/lib/currency";
 
 const PACK = CREDIT_PACKS[0];
 
-function formatEuros(cents: number) {
-  const euros = cents / 100;
-  return Number.isInteger(euros) ? `€${euros}` : `€${euros.toFixed(2)}`;
+function formatPrice(cents: number, currency: Currency) {
+  const amount = cents / 100;
+  const symbol = currency === "usd" ? "$" : "€";
+  return Number.isInteger(amount) ? `${symbol}${amount}` : `${symbol}${amount.toFixed(2)}`;
 }
 
 export default function BuyAccess({
   name,
   email,
+  currency = "eur",
 }: {
   name: string;
   email: string;
+  currency?: Currency;
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const priceCents = getPackPriceCents(PACK, currency);
 
   async function handleBuy() {
     setError(null);
@@ -37,7 +42,7 @@ export default function BuyAccess({
       const data = await res.json();
       if (!data.url) throw new Error();
 
-      trackInitiateCheckout(PACK);
+      trackInitiateCheckout({ credits: PACK.credits, priceCents, currency });
       window.location.href = data.url;
     } catch {
       setError("Something went wrong. Please try again.");
@@ -66,7 +71,7 @@ export default function BuyAccess({
         className="card text-center disabled:opacity-50 disabled:cursor-not-allowed max-w-xs mx-auto block w-full"
       >
         <p className="eyebrow text-lg mb-1">{PACK.label}</p>
-        <p className="font-display text-4xl mb-4 text-dark">{formatEuros(PACK.priceCents)}</p>
+        <p className="font-display text-4xl mb-4 text-dark">{formatPrice(priceCents, currency)}</p>
         <p className="text-sm font-semibold text-brown">
           {loading ? "Redirecting..." : "Unlock now"}
         </p>
