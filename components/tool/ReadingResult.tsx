@@ -113,9 +113,8 @@ export default function ReadingResult({
           <>
             {(sessions.length > 0 || toolkit) && <div className="border-t border-cream/15 my-6" />}
             <p className="text-cream/80 mb-4">
-              Want to look at another pattern, or come back to this one later?
-              Unlimited readings are included in the membership, along with
-              guided sessions and other tools.
+              There&apos;s often something deeper underneath this pattern.
+              You can explore that further in the membership.
             </p>
             <a
               href={MEMBERSHIP_URL}
